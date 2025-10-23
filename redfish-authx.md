@@ -1,5 +1,7 @@
 # Redfish Authorization and Authentication support in DMT
 
+## Requirements Overview
+
 Redfish Authentication and Authorization requires compliance with the DMTF Redfish Specification, specifically sections on Authentication and Authorization as described below:
 
 1. [DSP0266 - 13.3 Authentication](<https://redfish.dmtf.org/schemas/DSP0266_1.15.1.html#authentication>)
@@ -28,7 +30,7 @@ Below is a quick summary of what the Redfish Specification mentions w.r.t Author
     - Bearer tokens can convey roles/privileges via scope claims (Redfish.Role.<RoleId>, Redfish.Privilege.<PrivilegeId>).
 1. Compliance: Services must enforce least-privilege access and prevent privilege escalation across all authorization paths.
 
-## Authentication and Authorization Support Publication
+### Authentication and Authorization Support Publication
 
 1. Discovery via Service Root :  The service's Service Root (/redfish/v1/) resource shall advertise authentication and session capabilities through its links. It typically contains:
     - Links/Sessions → points to the SessionService or directly to the Sessions Collection (/redfish/v1/SessionService/Sessions).
@@ -78,11 +80,11 @@ Below is a quick summary of what the Redfish Specification mentions w.r.t Author
    - /redfish/v1/AccountService/OAuth2 (lists supported grant types, token URLs, scopes, etc.)
    - /redfish/v1/AccountService/ExternalAccountProviders (for linking external identity sources).
 
-## Overview
+## Solution Overview
 
 The DMT Console implements a unified, simple authentication architecture using configuration-based credentials and JWT tokens for all client types, maintaining DMTF Redfish specification compliance.
 
-## Unified Authentication Flow
+### Unified Authentication Flow
 
 ```text
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
@@ -109,9 +111,9 @@ The DMT Console implements a unified, simple authentication architecture using c
                └─────────────────────────────────────┘
 ```
 
-## Authentication Sequence Diagrams
+### Authentication Sequence Diagrams
 
-### 1. Current Login Flow (Configuration-Based Authentication)
+#### 1. Current Login Flow (Configuration-Based Authentication)
 
 ```mermaid
 sequenceDiagram
@@ -144,7 +146,7 @@ sequenceDiagram
 - Same JWT token used for both web UI and API access
 - No session management - stateless JWT only
 
-### 2. Future Enhanced Authentication Flow (Design Goal)
+#### 2. Future Enhanced Authentication Flow (Design Goal)
 
 ```mermaid
 sequenceDiagram
@@ -179,7 +181,7 @@ sequenceDiagram
 - No separate authentication systems to maintain
 - Universal JWT token works everywhere
 
-### 4. Unified Configuration Example
+#### 3. Unified Configuration Example
 
 **config.yml:**
 
@@ -201,7 +203,7 @@ AUTH_JWT_KEY=your-256-bit-secret-key
 AUTH_JWT_EXPIRATION=24h
 ```
 
-## 5. Client Examples
+#### 4. Client Examples
 
 **Web UI Login:**
 
@@ -271,7 +273,7 @@ sequenceDiagram
     Gateway-->>API2: Response with JWT context B
 ```
 
-### 7. Simplified Authentication Gateway Components
+#### 5. Simplified Authentication Gateway Components
 
 ```mermaid
 graph TB
@@ -320,7 +322,7 @@ graph TB
     JWT_MW --> DEVICE_API
 ```
 
-### 8. Authentication with In-Memory Rate Limiting
+#### 6. Authentication with In-Memory Rate Limiting
 
 ```mermaid
 sequenceDiagram
