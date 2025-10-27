@@ -2,17 +2,16 @@
 
 ## Table of Contents
 
+- [Category - Device-Specific](#category---device-specific)
 - [Overview](#overview)
-  - [Category](#category)
-  - [Key Topics Covered](#key-topics-covered)
-    - [Physical Chassis Information](#physical-chassis-information)
-    - [Thermal Sensor Data](#thermal-sensor-data)
-    - [Power Supply and Consumption](#power-supply-and-consumption)
-    - [Fan Control and Monitoring](#fan-control-and-monitoring)
-    - [Physical Security Settings](#physical-security-settings)
-    - [Asset Tracking and Inventory](#asset-tracking-and-inventory)
-    - [Environmental Monitoring](#environmental-monitoring)
-    - [Chassis-Level Actions](#chassis-level-actions)
+  - [Physical Chassis Information](#physical-chassis-information)
+  - [Thermal Sensor Data](#thermal-sensor-data)
+  - [Power Supply and Consumption](#power-supply-and-consumption)
+  - [Fan Control and Monitoring](#fan-control-and-monitoring)
+  - [Physical Security Settings](#physical-security-settings)
+  - [Asset Tracking and Inventory](#asset-tracking-and-inventory)
+  - [Environmental Monitoring](#environmental-monitoring)
+  - [Chassis-Level Actions](#chassis-level-actions)
 - [Implementation Details](#implementation-details)
   - [Core WS-Man Interface Mapping](#core-ws-man-interface-mapping)
     - [Physical Chassis Information (`CIM_Chassis`)](#physical-chassis-information-cim_chassis)
@@ -25,13 +24,15 @@
   - [Asset Tracking and Inventory](#asset-tracking-and-inventory-1)
   - [Data Aggregation Strategy](#data-aggregation-strategy)
   - [Error Handling and Availability](#error-handling-and-availability)
-- [API Endpoints](#api-endpoints)
+- [URIs - Supported](#uris---supported)
   - [GET /redfish/v1/Chassis - Chassis Collection Endpoint](#get-redfishv1chassis---chassis-collection-endpoint)
   - [GET /redfish/v1/Chassis/{device-guid} - Individual Chassis Endpoint](#get-redfishv1chassisdevice-guid---individual-chassis-endpoint)
   - [GET /redfish/v1/Chassis/{device-guid}/Power - Power Subsystem Endpoint](#get-redfishv1chassisdevice-guidpower---power-subsystem-endpoint)
   - [GET /redfish/v1/Chassis/{device-guid}/Thermal - Thermal Subsystem Endpoint](#get-redfishv1chassisdevice-guidthermal---thermal-subsystem-endpoint)
   - [POST /redfish/v1/Chassis/{device-guid}/Actions/Chassis.Reset - Chassis Actions](#post-redfishv1chassisdevice-guidactionschassisreset---chassis-actions)
   - [Error Responses](#error-responses)
+- [URIs - Not Supported](#uris---not-supported)
+- [URIs - To be Analysed](#uris---to-be-analysed)
 - [Examples](#examples)
   - [Example 1: Getting Chassis Collection](#example-1-getting-chassis-collection)
   - [Example 2: Getting Individual Chassis Details](#example-2-getting-individual-chassis-details)
@@ -44,59 +45,55 @@
     - [Automated Power Management](#automated-power-management)
     - [Inventory Collection](#inventory-collection)
 
+## Category - Device-Specific
+
 ## Overview
 
 The Chassis resource represents physical hardware inventory in the Redfish data model, providing comprehensive information about the physical chassis and environmental aspects of managed devices. This resource is device-specific and handles the aggregation of thermal, power, and physical security data from Intel Active Management Technology (AMT) enabled devices.
 
-### Category
-
-Device-Specific
-
-### Key Topics Covered
-
-#### Physical Chassis Information
+### Physical Chassis Information
 
 - Physical chassis information mapping
 - Chassis identification and asset information
 - Physical form factor and enclosure details
 
-#### Thermal Sensor Data
+### Thermal Sensor Data
 
 - Thermal sensor data aggregation
 - Temperature monitoring across chassis components
 - Thermal threshold management and alerts
 
-#### Power Supply and Consumption
+### Power Supply and Consumption
 
 - Power supply and consumption metrics
 - Power usage monitoring and reporting
 - Power efficiency and capacity information
 
-#### Fan Control and Monitoring
+### Fan Control and Monitoring
 
 - Fan control and monitoring
 - Fan speed regulation and status
 - Cooling system performance metrics
 
-#### Physical Security Settings
+### Physical Security Settings
 
 - Physical security settings
 - Intrusion detection capabilities
 - Chassis lock and tamper detection
 
-#### Asset Tracking and Inventory
+### Asset Tracking and Inventory
 
 - Asset tracking and inventory data
 - Serial numbers and asset tags
 - Hardware component inventory
 
-#### Environmental Monitoring
+### Environmental Monitoring
 
 - Environmental monitoring capabilities
 - Ambient temperature and humidity sensing
 - Environmental threshold management
 
-#### Chassis-Level Actions
+### Chassis-Level Actions
 
 - Chassis-level actions and controls
 - Physical reset capabilities
@@ -107,6 +104,9 @@ Device-Specific
 The Redfish Chassis resource implementation leverages several WS-Man interfaces from the wsman-messages repository to aggregate physical hardware inventory and environmental data from Intel AMT enabled devices. The implementation maps Redfish chassis properties to underlying CIM and AMT WS-Man classes.
 
 ### Core WS-Man Interface Mapping
+
+The following table shows the mapping between Redfish Chassis properties, their categories, and the corresponding CIM objects:
+
 
 #### Physical Chassis Information (`CIM_Chassis`)
 - **Class**: `CIM_Chassis` extends `CIM_PhysicalFrame`
@@ -203,7 +203,7 @@ The Redfish Chassis implementation aggregates data from multiple WS-Man sources:
 - Event-based monitoring for real-time chassis status updates
 - Retry mechanisms for transient WS-Man communication failures
 
-## API Endpoints
+## URIs - Supported
 
 The Redfish Chassis resource implementation provides several endpoints for accessing and managing physical chassis information through the Intel DMT Console API. These endpoints follow the Redfish specification and map to underlying WS-Man interfaces.
 
@@ -240,6 +240,27 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_Chassis.Get()` - Retrieves chassis physical properties
   - `CIM_PhysicalFrame.Get()` - Gets physical dimensions and security info
   - `CIM_PhysicalPackage.Get()` - Retrieves packaging information
+
+
+| Name Property | Category | CIM Object |
+|---------------|----------|------------|
+| ChassisType | Physical | CIM_Chassis.ChassisPackageType |
+| Manufacturer | Asset | CIM_Chassis.Manufacturer |
+| Model | Asset | CIM_Chassis.Model |
+| SerialNumber | Asset | CIM_Chassis.SerialNumber |
+| PartNumber | Asset | CIM_Chassis.PartNumber |
+| AssetTag | Asset | CIM_Chassis.Tag |
+| SKU | Asset | CIM_Chassis.VendorEquipmentType |
+| PowerState | Power | CIM_PowerManagementService.PowerState |
+| IndicatorLED | Physical | CIM_PhysicalFrame.VisibleAlarm |
+| LocationIndicatorActive | Physical | CIM_PhysicalFrame.AudibleAlarm |
+| PhysicalSecurity.IntrusionSensor | Security | CIM_PhysicalFrame.SecurityBreach |
+| PhysicalSecurity.IntrusionSensorNumber | Security | CIM_PhysicalFrame.SecurityBreachDescription |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+| PowerConsumedWatts | Power | IPS_PowerManagementService.PowerConsumedWatts |
+| EnvironmentalClass | Environmental | AMT_EnvironmentDetectionSettingData.DetectionAlgorithm |
+
 
 **Response Structure:**
 ```json
@@ -451,6 +472,11 @@ All endpoints follow standard Redfish error response format:
   }
 }
 ```
+
+## URIs - Not Supported
+
+## URIs - To be Analysed
+
 
 ## Examples
 
@@ -978,3 +1004,4 @@ curl -H "Authorization: Bearer $TOKEN" \
        asset_tag: .AssetTag
      }'
 ```
+
