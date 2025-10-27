@@ -1,62 +1,102 @@
 # Redfish Chassis Resource
 
+## Table of Contents
+
+- [Overview](#overview)
+  - [Category](#category)
+  - [Key Topics Covered](#key-topics-covered)
+    - [Physical Chassis Information](#physical-chassis-information)
+    - [Thermal Sensor Data](#thermal-sensor-data)
+    - [Power Supply and Consumption](#power-supply-and-consumption)
+    - [Fan Control and Monitoring](#fan-control-and-monitoring)
+    - [Physical Security Settings](#physical-security-settings)
+    - [Asset Tracking and Inventory](#asset-tracking-and-inventory)
+    - [Environmental Monitoring](#environmental-monitoring)
+    - [Chassis-Level Actions](#chassis-level-actions)
+- [Implementation Details](#implementation-details)
+  - [Core WS-Man Interface Mapping](#core-ws-man-interface-mapping)
+    - [Physical Chassis Information (`CIM_Chassis`)](#physical-chassis-information-cim_chassis)
+    - [Physical Frame and Packaging (`CIM_PhysicalFrame`, `CIM_PhysicalPackage`)](#physical-frame-and-packaging-cim_physicalframe-cim_physicalpackage)
+    - [Power Management (`CIM_PowerManagementService`, `IPS_PowerManagementService`)](#power-management-cim_powermanagementservice-ips_powermanagementservice)
+    - [Environmental Monitoring (`AMT_EnvironmentDetectionSettingData`)](#environmental-monitoring-amt_environmentdetectionsettingdata)
+    - [Hardware Components (`CIM_PhysicalMemory`, `CIM_Processor`, `CIM_Chip`)](#hardware-components-cim_physicalmemory-cim_processor-cim_chip)
+  - [Event and Sensor Data (`AMT_EVENT_DATA`)](#event-and-sensor-data-amt_event_data)
+  - [Physical Security Features (`AMT_BootCapabilities`)](#physical-security-features-amt_bootcapabilities)
+  - [Asset Tracking and Inventory](#asset-tracking-and-inventory-1)
+  - [Data Aggregation Strategy](#data-aggregation-strategy)
+  - [Error Handling and Availability](#error-handling-and-availability)
+- [API Endpoints](#api-endpoints)
+  - [GET /redfish/v1/Chassis - Chassis Collection Endpoint](#get-redfishv1chassis---chassis-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid} - Individual Chassis Endpoint](#get-redfishv1chassisdevice-guid---individual-chassis-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/Power - Power Subsystem Endpoint](#get-redfishv1chassisdevice-guidpower---power-subsystem-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/Thermal - Thermal Subsystem Endpoint](#get-redfishv1chassisdevice-guidthermal---thermal-subsystem-endpoint)
+  - [POST /redfish/v1/Chassis/{device-guid}/Actions/Chassis.Reset - Chassis Actions](#post-redfishv1chassisdevice-guidactionschassisreset---chassis-actions)
+  - [Error Responses](#error-responses)
+- [Examples](#examples)
+  - [Example 1: Getting Chassis Collection](#example-1-getting-chassis-collection)
+  - [Example 2: Getting Individual Chassis Details](#example-2-getting-individual-chassis-details)
+  - [Example 3: Getting Power Information](#example-3-getting-power-information)
+  - [Example 4: Getting Thermal Information](#example-4-getting-thermal-information)
+  - [Example 5: Performing Chassis Reset](#example-5-performing-chassis-reset)
+  - [Example 6: Error Handling](#example-6-error-handling)
+  - [Usage Patterns](#usage-patterns)
+    - [Polling for Thermal Changes](#polling-for-thermal-changes)
+    - [Automated Power Management](#automated-power-management)
+    - [Inventory Collection](#inventory-collection)
+
 ## Overview
 
 The Chassis resource represents physical hardware inventory in the Redfish data model, providing comprehensive information about the physical chassis and environmental aspects of managed devices. This resource is device-specific and handles the aggregation of thermal, power, and physical security data from Intel Active Management Technology (AMT) enabled devices.
 
-## Category
+### Category
 
 Device-Specific
 
-## Implementation Scope
+### Key Topics Covered
 
-Physical hardware inventory
-
-## Key Topics Covered
-
-### Physical Chassis Information
+#### Physical Chassis Information
 
 - Physical chassis information mapping
 - Chassis identification and asset information
 - Physical form factor and enclosure details
 
-### Thermal Sensor Data
+#### Thermal Sensor Data
 
 - Thermal sensor data aggregation
 - Temperature monitoring across chassis components
 - Thermal threshold management and alerts
 
-### Power Supply and Consumption
+#### Power Supply and Consumption
 
 - Power supply and consumption metrics
 - Power usage monitoring and reporting
 - Power efficiency and capacity information
 
-### Fan Control and Monitoring
+#### Fan Control and Monitoring
 
 - Fan control and monitoring
 - Fan speed regulation and status
 - Cooling system performance metrics
 
-### Physical Security Settings
+#### Physical Security Settings
 
 - Physical security settings
 - Intrusion detection capabilities
 - Chassis lock and tamper detection
 
-### Asset Tracking and Inventory
+#### Asset Tracking and Inventory
 
 - Asset tracking and inventory data
 - Serial numbers and asset tags
 - Hardware component inventory
 
-### Environmental Monitoring
+#### Environmental Monitoring
 
 - Environmental monitoring capabilities
 - Ambient temperature and humidity sensing
 - Environmental threshold management
 
-### Chassis-Level Actions
+#### Chassis-Level Actions
 
 - Chassis-level actions and controls
 - Physical reset capabilities
@@ -167,9 +207,8 @@ The Redfish Chassis implementation aggregates data from multiple WS-Man sources:
 
 The Redfish Chassis resource implementation provides several endpoints for accessing and managing physical chassis information through the Intel DMT Console API. These endpoints follow the Redfish specification and map to underlying WS-Man interfaces.
 
-### Chassis Collection Endpoint
+### GET /redfish/v1/Chassis - Chassis Collection Endpoint
 
-#### GET /redfish/v1/Chassis
 - **Description**: Retrieves a collection of chassis resources available in the system
 - **Authentication**: Required (Bearer token or session-based)
 - **Parameters**: None
@@ -192,9 +231,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 }
 ```
 
-### Individual Chassis Endpoint
-
-#### GET /redfish/v1/Chassis/{device-guid}
+### GET /redfish/v1/Chassis/{device-guid} - Individual Chassis Endpoint
 - **Description**: Retrieves detailed information about a specific chassis
 - **Authentication**: Required
 - **Parameters**:
@@ -254,9 +291,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 }
 ```
 
-### Power Subsystem Endpoint
-
-#### GET /redfish/v1/Chassis/{device-guid}/Power
+### GET /redfish/v1/Chassis/{device-guid}/Power - Power Subsystem Endpoint
 - **Description**: Retrieves power consumption and supply information for the chassis
 - **Authentication**: Required
 - **WS-Man Operations**:
@@ -313,9 +348,8 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 }
 ```
 
-### Thermal Subsystem Endpoint
+### GET /redfish/v1/Chassis/{device-guid}/Thermal - Thermal Subsystem Endpoint
 
-#### GET /redfish/v1/Chassis/{device-guid}/Thermal
 - **Description**: Retrieves thermal sensor data and fan information for the chassis
 - **Authentication**: Required
 - **WS-Man Operations**:
@@ -378,9 +412,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 }
 ```
 
-### Chassis Actions
-
-#### POST /redfish/v1/Chassis/{device-guid}/Actions/Chassis.Reset
+### POST /redfish/v1/Chassis/{device-guid}/Actions/Chassis.Reset - Chassis Actions
 - **Description**: Performs chassis-level reset operations
 - **Authentication**: Required
 - **Request Body**:
@@ -419,15 +451,6 @@ All endpoints follow standard Redfish error response format:
   }
 }
 ```
-
-### Implementation Notes
-
-- **Device Discovery**: Chassis endpoints automatically discover available devices through the device management subsystem
-- **WS-Man Fallback**: When specific WS-Man interfaces are unavailable, the implementation gracefully degrades functionality
-- **Caching**: Chassis data is cached with appropriate TTL to balance performance and data freshness
-- **Authentication**: All endpoints require valid authentication tokens or established sessions
-- **Rate Limiting**: API calls are subject to rate limiting to protect backend WS-Man resources
-- **Async Operations**: Power operations may be executed asynchronously with task monitoring capabilities
 
 ## Examples
 
