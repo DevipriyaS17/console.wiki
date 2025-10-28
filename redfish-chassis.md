@@ -161,7 +161,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis - Chassis Collection Endpoint
 
 - **Description**: Retrieves a collection of chassis resources available in the system
-- **Authentication**: Required (Bearer token or session-based)
 - **Parameters**: None
 - **WS-Man Operations**:
   - `CIM_Chassis.Enumerate()` - Discovers available chassis instances
@@ -175,21 +174,22 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Members@odata.count | Collection | CIM_Chassis.Enumerate() Result Count |
 | Members[@odata.id] | Collection | CIM_Chassis Instance References |
 
-**Implementation Details:**
-- Uses `CIM_Chassis` class to enumerate all available chassis instances
-- Aggregates data from multiple WS-Man sources for comprehensive chassis inventory
-- Graceful handling when chassis enumeration fails or returns no results
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#ChassisCollection.ChassisCollection",
   "@odata.id": "/redfish/v1/Chassis",
   "Name": "Chassis Collection",
-  "Members@odata.count": 1,
+  "Members@odata.count": 3,
   "Members": [
     {
-      "@odata.id": "/redfish/v1/Chassis/{device-guid}"
+      "@odata.id": "/redfish/v1/Chassis/12345678-9abc-def0-1234-56789abcdef0"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/87654321-cdef-0123-4567-89abcdef0123"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/abcdef01-2345-6789-abcd-ef0123456789"
     }
   ]
 }
@@ -197,7 +197,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 
 ### GET /redfish/v1/Chassis/{device-guid} - Individual Chassis Endpoint
 - **Description**: Retrieves detailed information about a specific chassis
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -225,14 +224,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | PowerConsumedWatts | Power | IPS_PowerManagementService.PowerConsumedWatts |
 | EnvironmentalClass | Environmental | AMT_EnvironmentDetectionSettingData.DetectionAlgorithm |
 
-**Implementation Details:**
-- **Physical Chassis Information**: Uses `CIM_Chassis` extending `CIM_PhysicalFrame` for chassis identification, form factor, and asset information
-- **Asset Tracking**: Leverages `CIM_PhysicalElement` hierarchy for comprehensive asset management including serial numbers, part numbers, and FRU status
-- **Physical Security**: Integrates `AMT_BootCapabilities` for power button locks, reset button security, and physical access control
-- **Data Aggregation**: Combines multiple WS-Man sources: `CIM_Chassis` → `CIM_PhysicalFrame` → `CIM_PhysicalElement` for complete chassis information
-
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#Chassis.v1_14_0.Chassis",
@@ -284,7 +276,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 
 ### GET /redfish/v1/Chassis/{device-guid}/Power - Power Subsystem Endpoint
 - **Description**: Retrieves power consumption and supply information for the chassis
-- **Authentication**: Required
 - **WS-Man Operations**:
   - `CIM_PowerManagementService.Get()` - Power management capabilities
   - `IPS_PowerManagementService.Get()` - Intel-specific power features
@@ -308,13 +299,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Power Management**: Combines `CIM_PowerManagementService` for standard power operations with `IPS_PowerManagementService` for Intel-specific extensions
-- **Power Control Operations**: Supports `RequestPowerStateChange` for Power On, Power Off, Reset operations
-- **Power State Monitoring**: Provides OS-level power saving states and power management capabilities
-- **Power Associations**: Uses `AssociatedPowerManagementService` for power state relationships
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#Power.v1_5_0.Power",
@@ -366,7 +351,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/Thermal - Thermal Subsystem Endpoint
 
 - **Description**: Retrieves thermal sensor data and fan information for the chassis
-- **Authentication**: Required
 - **WS-Man Operations**:
   - `AMT_EVENT_DATA.Pull()` - Sensor event data with `EventSensorType` filtering
   - `CIM_PhysicalPackage.Pull()` - Physical components with `PackageType` = Fan/Sensor
@@ -392,13 +376,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Event and Sensor Data**: Uses `AMT_EVENT_DATA` structure for sensor event monitoring with properties like `EventSensorType`, `SensorNumber`, and event classification
-- **Environmental Monitoring**: Leverages `AMT_EnvironmentDetectionSettingData` for environmental detection methods and monitoring configuration
-- **Physical Components**: Filters `CIM_PhysicalPackage` components by `PackageType` to identify Fan and Sensor components
-- **Hardware Component Integration**: Provides detailed component information including memory modules, processors, and chip-level components with power status
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#Thermal.v1_6_0.Thermal",
@@ -456,7 +434,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/Assembly - Assembly Endpoint
 
 - **Description**: Retrieves assembly information and component details for the chassis
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -480,13 +457,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Physical Components**: Uses `CIM_PhysicalElement` hierarchy to enumerate all physical components within the chassis
-- **Component Relationships**: Leverages `CIM_Realizes` associations to map physical components to logical elements
-- **Assembly Hierarchy**: Provides detailed component information including sub-assemblies and replaceable units
-- **Binary Data**: References to component firmware, documentation, or configuration data through `CIM_SoftwareElement`
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#Assembly.v1_2_0.Assembly",
@@ -518,7 +489,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/Certificates - Certificates Collection Endpoint
 
 - **Description**: Retrieves a collection of certificates for device identity and attestation
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -542,13 +512,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Certificate Management**: Uses `AMT_X509Certificate` class to access device certificates for identity and attestation
-- **TLS Context**: Leverages `AMT_TLSCredentialContext` for TLS certificate associations and usage context
-- **Key Management**: Integrates with `AMT_KeyManagementService` for certificate lifecycle management
-- **Certificate Validation**: Provides certificate chain validation and trust store management
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#CertificateCollection.CertificateCollection",
@@ -569,7 +533,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/Controls - Controls Collection Endpoint
 
 - **Description**: Retrieves a collection of controls located in the chassis for managing system behavior
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -594,13 +557,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Physical Controls**: Uses `CIM_PhysicalElement` hierarchy to identify controllable chassis elements like fans, LEDs, and power buttons
-- **Boot Controls**: Leverages `AMT_BootCapabilities` for boot-related controls including power button locks and boot options
-- **Control Associations**: Uses `CIM_ControlledBy` associations to map controls to their controllable elements
-- **Control Parameters**: Provides control ranges, set points, and operational modes for each controllable element
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#ControlCollection.ControlCollection",
@@ -624,7 +581,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/Drives - Drives Collection Endpoint
 
 - **Description**: Retrieves a collection of drives within the chassis
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -651,13 +607,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Drive Discovery**: Uses `CIM_DiskDrive` class to enumerate all physical drives within the chassis
-- **Storage Extents**: Leverages `CIM_StorageExtent` for logical storage representation and capacity information
-- **Device Associations**: Uses `CIM_SystemDevice` to associate drives with the system and chassis
-- **Drive Health**: Provides SMART data and predictive failure information through CIM health properties
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#DriveCollection.DriveCollection",
@@ -678,7 +628,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/EnvironmentMetrics - Environment Metrics Endpoint
 
 - **Description**: Retrieves environmental metrics for the chassis including power and thermal data
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -702,13 +651,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Environmental Detection**: Uses `AMT_EnvironmentDetectionSettingData` for environmental monitoring configuration and detection algorithms
-- **Power Metrics**: Leverages `IPS_PowerManagementService` for real-time and historical power consumption data
-- **Sensor Integration**: Integrates with `AMT_EVENT_DATA` for environmental sensor readings and event-based monitoring
-- **Aggregated Metrics**: Provides chassis-level aggregation of environmental data from all contained components
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#EnvironmentMetrics.v1_3_0.EnvironmentMetrics",
@@ -743,7 +686,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/FabricAdapters - Fabric Adapters Collection Endpoint
 
 - **Description**: Retrieves a collection of fabric adapters within the chassis for high-speed interconnect management
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -770,13 +712,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Fabric Types**: Supports multiple fabric types including InfiniBand, Fibre Channel, and Ethernet-based fabrics
-- **High-Speed Interconnects**: Uses `CIM_NetworkAdapter` filtered by network connection mode to identify fabric-capable adapters
-- **Fibre Channel**: Leverages `CIM_FibreChannelAdapter` for FC-specific properties like WWN, WWNN, and WWPN
-- **InfiniBand Support**: Integrates `CIM_InfiniBandController` for InfiniBand-specific GUID and port information
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#FabricAdapterCollection.FabricAdapterCollection",
@@ -797,7 +733,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/LogServices - Log Services Collection Endpoint
 
 - **Description**: Retrieves a collection of log services available for the chassis
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -822,13 +757,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **AMT Message Logs**: Uses `AMT_MessageLog` class to access Intel AMT system and event logs
-- **Audit Logging**: Leverages `AMT_AuditLog` for security-related audit trail and access logging
-- **Log Management**: Provides log rotation, retention policies, and remote log forwarding capabilities
-- **Event Integration**: Integrates with chassis-level events and environmental monitoring data
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#LogServiceCollection.LogServiceCollection",
@@ -849,7 +778,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/Memory - Memory Collection Endpoint
 
 - **Description**: Retrieves a collection of memory modules within the chassis
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -879,13 +807,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Memory Enumeration**: Uses `CIM_PhysicalMemory` class to discover all memory modules installed in the chassis
-- **Memory Types**: Supports various memory types including DDR3, DDR4, DDR5, and specialty memory modules
-- **DIMM Details**: Provides comprehensive DIMM information including capacity, speed, manufacturer, and physical location
-- **Error Correction**: Reports ECC capabilities and memory error correction status
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#MemoryCollection.MemoryCollection",
@@ -912,7 +834,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/NetworkAdapters - Network Adapters Collection Endpoint
 
 - **Description**: Retrieves a collection of network adapters within the chassis
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -940,13 +861,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Network Discovery**: Uses `CIM_NetworkAdapter` to enumerate all network adapters including Ethernet, WiFi, and other network interfaces
-- **Port Management**: Leverages `CIM_NetworkPort` for detailed port information including link status and capabilities
-- **Ethernet Specific**: Integrates `CIM_EthernetAdapter` for Ethernet-specific properties and configuration
-- **Multi-Function Support**: Supports network adapters with multiple functions and virtual interfaces
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#NetworkAdapterCollection.NetworkAdapterCollection",
@@ -967,7 +882,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/PCIeDevices - PCIe Devices Collection Endpoint
 
 - **Description**: Retrieves a collection of PCIe devices within the chassis
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -997,13 +911,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **PCIe Discovery**: Uses `CIM_PCIDevice` to enumerate all PCIe devices including expansion cards, integrated controllers, and add-in cards
-- **Controller Integration**: Leverages `CIM_PCIController` for PCIe controller-specific information and slot details
-- **Multi-Function Devices**: Supports PCIe devices with multiple functions and virtual devices
-- **Interface Details**: Provides comprehensive PCIe interface information including lane configuration and speed capabilities
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#PCIeDeviceCollection.PCIeDeviceCollection",
@@ -1033,7 +941,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/Sensors - Sensors Collection Endpoint
 
 - **Description**: Retrieves a collection of sensors located in the chassis and sub-components
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -1059,13 +966,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Comprehensive Sensors**: Uses `AMT_EVENT_DATA` to enumerate all types of sensors including temperature, voltage, current, and fan sensors
-- **Physical Sensors**: Leverages `CIM_Sensor` hierarchy for physical sensor information and capabilities
-- **Numeric Readings**: Integrates `CIM_NumericSensor` for precise numeric sensor readings with units and ranges
-- **Real-time Monitoring**: Provides real-time sensor data with configurable sensing intervals and event thresholds
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#SensorCollection.SensorCollection",
@@ -1089,7 +990,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/PowerSubsystem - Power Subsystem Endpoint
 
 - **Description**: Retrieves detailed power subsystem information for the chassis (preferred over deprecated Power endpoint)
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -1114,13 +1014,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Modern Power Management**: Replaces deprecated Power endpoint with comprehensive power subsystem information
-- **Intel Power Services**: Leverages `IPS_PowerManagementService` for Intel-specific power management and monitoring
-- **Power Supply Details**: Uses `CIM_PowerSupply` for detailed power supply information including efficiency and capabilities
-- **Power Allocation**: Provides power budgeting and allocation management for chassis components
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#PowerSubsystem.v1_1_0.PowerSubsystem",
@@ -1153,7 +1047,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 ### GET /redfish/v1/Chassis/{device-guid}/ThermalSubsystem - Thermal Subsystem Endpoint
 
 - **Description**: Retrieves detailed thermal subsystem information for the chassis (preferred over deprecated Thermal endpoint)
-- **Authentication**: Required
 - **Parameters**:
   - `device-guid` (path): The unique identifier of the device/chassis
 - **WS-Man Operations**:
@@ -1180,13 +1073,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.State | Status | CIM_ManagedSystemElement.EnabledState |
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 
-**Implementation Details:**
-- **Modern Thermal Management**: Replaces deprecated Thermal endpoint with comprehensive thermal subsystem information
-- **Environmental Integration**: Uses `AMT_EnvironmentDetectionSettingData` for environmental monitoring and thermal policies
-- **Fan Management**: Leverages `CIM_Fan` for detailed fan control, monitoring, and redundancy management
-- **Temperature Monitoring**: Integrates `CIM_TemperatureSensor` for comprehensive temperature monitoring across chassis components
-
-**Response Structure:**
+**Example Response Structure:**
 ```json
 {
   "@odata.type": "#ThermalSubsystem.v1_3_0.ThermalSubsystem",
@@ -1219,7 +1106,6 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 
 ### POST /redfish/v1/Chassis/{device-guid}/Actions/Chassis.Reset - Chassis Actions
 - **Description**: Performs chassis-level reset operations
-- **Authentication**: Required
 - **Request Body**:
 ```json
 {
@@ -1240,35 +1126,3 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | MessageArgs | Response | Action Parameters |
 | Severity | Response | Result Severity Level |
 
-**Implementation Details:**
-- **Power State Management**: Integrates both standard `CIM_PowerManagementService` and Intel-specific `IPS_PowerManagementService` for comprehensive power control
-- **Reset Operations**: Supports PowerCycle (Power State 5) and ForceRestart operations through WS-Man power state change requests
-- **Security Integration**: Leverages `AMT_BootCapabilities` for physical security features like power button locks and reset button security
-- **Async Operations**: Power operations may be executed asynchronously with task monitoring capabilities
-
-**Supported Reset Types:**
-- `PowerCycle`: Power cycle the chassis
-- `ForceRestart`: Force system restart
-
-### Error Responses
-
-All endpoints follow standard Redfish error response format:
-
-```json
-{
-  "error": {
-    "@Message.ExtendedInfo": [
-      {
-        "@odata.type": "#Message.v1_0_0.Message",
-        "MessageId": "Base.1.4.ResourceNotFound",
-        "Message": "The requested resource of type Chassis named '{device-guid}' was not found.",
-        "MessageArgs": [
-          "{device-guid}"
-        ],
-        "Severity": "Critical",
-        "Resolution": "Provide a valid resource identifier and resubmit the request."
-      }
-    ]
-  }
-}
-```
