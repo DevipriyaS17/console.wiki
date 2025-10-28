@@ -61,23 +61,25 @@ The Chassis resource represents physical hardware inventory in the Redfish data 
 - Physical chassis information mapping
 - Chassis identification and asset information
 - Physical form factor and enclosure details
-- Assembly and component inventory management
+- Assembly and component inventory management through Assembly endpoint
 - Physical component relationships and hierarchy
+- Certificate-based device identity and attestation via Certificates collection
 
 ### Thermal Sensor Data
 
 - Thermal sensor data aggregation
 - Temperature monitoring across chassis components
 - Thermal threshold management and alerts
-- Modern thermal subsystem monitoring with enhanced capabilities
+- Modern thermal subsystem monitoring with enhanced capabilities via ThermalSubsystem endpoint
 - Real-time thermal metrics and environmental data collection
+- Comprehensive sensor collection and monitoring through Sensors endpoint
 
 ### Power Supply and Consumption
 
-- Power supply and consumption metrics
+- Power supply and consumption metrics via Power endpoint
 - Power usage monitoring and reporting
 - Power efficiency and capacity information
-- Advanced power subsystem management with redundancy support
+- Advanced power subsystem management with redundancy support through PowerSubsystem endpoint
 - Power allocation and budgeting capabilities
 
 ### Fan Control and Monitoring
@@ -92,15 +94,15 @@ The Chassis resource represents physical hardware inventory in the Redfish data 
 - Physical security settings
 - Intrusion detection capabilities
 - Chassis lock and tamper detection
-- Certificate-based device identity and attestation
+- Certificate-based device identity and attestation through Certificates collection
 - Secure boot and hardware security features
 
 ### Asset Tracking and Inventory
 
 - Asset tracking and inventory data
 - Serial numbers and asset tags
-- Hardware component inventory
-- Drive and storage device enumeration
+- Hardware component inventory through Assembly endpoint
+- Drive and storage device enumeration via Drives collection
 - Physical assembly and sub-component tracking
 
 ### Environmental Monitoring
@@ -108,39 +110,39 @@ The Chassis resource represents physical hardware inventory in the Redfish data 
 - Environmental monitoring capabilities
 - Ambient temperature and humidity sensing
 - Environmental threshold management
-- Comprehensive sensor collection and monitoring
-- Environmental metrics aggregation and reporting
+- Comprehensive sensor collection and monitoring through Sensors endpoint
+- Environmental metrics aggregation and reporting via EnvironmentMetrics endpoint
 
 ### System Control and Management
 
-- Controllable chassis elements (fans, LEDs, power buttons)
+- Controllable chassis elements (fans, LEDs, power buttons) via Controls collection
 - Physical control mechanisms and automation
 - Boot control capabilities and security settings
 - Control parameter ranges and operational modes
 
 ### Logging and Diagnostics
 
-- System and security log collection
+- System and security log collection through LogServices endpoint
 - Event logging and audit trail management
 - Log retention policies and remote forwarding
 - Chassis-level diagnostic capabilities
 
 ### Network and Connectivity
 
-- Network adapter inventory and management
-- Fabric adapter connectivity and status monitoring
+- Network adapter inventory and management via NetworkAdapters collection
+- Fabric adapter connectivity and status monitoring through FabricAdapters endpoint
 - Network interface configuration and statistics
 - High-speed interconnect management (InfiniBand, Ethernet, Fibre Channel)
 - Network topology discovery and mapping
 
 ### Memory and Storage Components
 
-- Memory module inventory and health monitoring
+- Memory module inventory and health monitoring through Memory collection
 - Memory configuration and capacity reporting
 - DIMM-level error detection and reporting
-- PCIe device enumeration and management
+- PCIe device enumeration and management via PCIeDevices collection
 - Expansion card inventory and status
-- Storage device integration and monitoring
+- Storage device integration and monitoring through Drives collection
 
 ### Chassis-Level Actions
 
@@ -177,7 +179,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_Chassis.Pull()` - Retrieves chassis collection data
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | @odata.type | Metadata | Collection Type Identifier |
 | @odata.id | Metadata | Collection Resource URI |
 | Name | Collection | Static Collection Name |
@@ -216,7 +218,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 
 
 | Name Property | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | ChassisType | Physical | CIM_Chassis.ChassisPackageType |
 | Manufacturer | Asset | CIM_Chassis.Manufacturer |
 | Model | Asset | CIM_Chassis.Model |
@@ -300,7 +302,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_AssociatedPowerManagementService.Pull()` - Power state associations
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | PowerConsumedWatts | Power | IPS_PowerManagementService.PowerConsumedWatts |
 | PowerRequestedWatts | Power | CIM_PowerManagementService.RequestedPowerState |
 | PowerAvailableWatts | Power | CIM_PowerManagementService.AvailableRequestedPowerStates |
@@ -382,7 +384,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `AMT_EnvironmentDetectionSettingData.Get()` - Environmental monitoring settings
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | Temperatures.Name | Sensor | AMT_EVENT_DATA.EventSensorType |
 | Temperatures.SensorNumber | Sensor | AMT_EVENT_DATA.SensorNumber |
 | Temperatures.ReadingCelsius | Sensor | AMT_EVENT_DATA.EventData |
@@ -474,7 +476,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_PhysicalComponent.Get()` - Individual component details
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | Assemblies.Name | Assembly | CIM_PhysicalElement.Name |
 | Assemblies.Description | Assembly | CIM_PhysicalElement.Description |
 | Assemblies.Model | Assembly | CIM_PhysicalElement.Model |
@@ -536,7 +538,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `AMT_KeyManagementService.Get()` - Key management information
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | Members[@odata.id] | Collection | AMT_X509Certificate Instance References |
 | Members@odata.count | Collection | AMT_X509Certificate.Enumerate() Result Count |
 | Certificate.CertificateString | Certificate | AMT_X509Certificate.X509Certificate |
@@ -587,7 +589,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_PowerManagementService.Get()` - Power control capabilities
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | Members[@odata.id] | Collection | CIM_PhysicalElement Instance References |
 | Members@odata.count | Collection | CIM_PhysicalElement.Enumerate() Result Count |
 | Control.Name | Control | CIM_PhysicalElement.Name |
@@ -642,7 +644,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_SystemDevice.Pull()` - Device associations with the system
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | Members[@odata.id] | Collection | CIM_DiskDrive Instance References |
 | Members@odata.count | Collection | CIM_DiskDrive.Enumerate() Result Count |
 | Drive.Name | Drive | CIM_DiskDrive.Name |
@@ -696,7 +698,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `AMT_EVENT_DATA.Pull()` - Environmental sensor event data
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | TemperatureCelsius.Reading | Temperature | AMT_EVENT_DATA.EventData (Temperature) |
 | TemperatureCelsius.DataSourceUri | Temperature | AMT_EVENT_DATA.EventSensorType Reference |
 | HumiditPercent.Reading | Humidity | AMT_EnvironmentDetectionSettingData.HumidityDetection |
@@ -749,6 +751,60 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 }
 ```
 
+### GET /redfish/v1/Chassis/{device-guid}/FabricAdapters - Fabric Adapters Collection Endpoint
+
+- **Description**: Retrieves a collection of fabric adapters within the chassis for high-speed interconnect management
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_NetworkAdapter.Enumerate()` - Retrieves network adapter instances with fabric capabilities
+  - `CIM_FibreChannelAdapter.Pull()` - Gets Fibre Channel adapter information
+  - `CIM_InfiniBandController.Pull()` - InfiniBand controller data
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members[@odata.id] | Collection | CIM_NetworkAdapter Instance References (Fabric) |
+| Members@odata.count | Collection | CIM_NetworkAdapter.Enumerate() Result Count |
+| FabricAdapter.Name | Adapter | CIM_NetworkAdapter.Name |
+| FabricAdapter.Manufacturer | Adapter | CIM_NetworkAdapter.Manufacturer |
+| FabricAdapter.Model | Adapter | CIM_NetworkAdapter.ProductName |
+| FabricAdapter.SerialNumber | Adapter | CIM_NetworkAdapter.SerialNumber |
+| FabricAdapter.PartNumber | Adapter | CIM_NetworkAdapter.PartNumber |
+| FabricAdapter.SpeedGbps | Performance | CIM_NetworkAdapter.MaxSpeed |
+| FabricAdapter.FirmwareVersion | Firmware | CIM_NetworkAdapter.DriverVersion |
+| FabricAdapter.FabricType | Fabric | CIM_NetworkAdapter.NetworkConnectionMode |
+| FabricAdapter.WWN | Fabric | CIM_FibreChannelAdapter.PermanentAddress |
+| FabricAdapter.WWNN | Fabric | CIM_FibreChannelAdapter.NodeWWN |
+| FabricAdapter.WWPN | Fabric | CIM_FibreChannelAdapter.PortWWN |
+| FabricAdapter.InfiniBandGUID | Fabric | CIM_InfiniBandController.SystemName |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Fabric Types**: Supports multiple fabric types including InfiniBand, Fibre Channel, and Ethernet-based fabrics
+- **High-Speed Interconnects**: Uses `CIM_NetworkAdapter` filtered by network connection mode to identify fabric-capable adapters
+- **Fibre Channel**: Leverages `CIM_FibreChannelAdapter` for FC-specific properties like WWN, WWNN, and WWPN
+- **InfiniBand Support**: Integrates `CIM_InfiniBandController` for InfiniBand-specific GUID and port information
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#FabricAdapterCollection.FabricAdapterCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/FabricAdapters",
+  "Name": "Fabric Adapter Collection",
+  "Members@odata.count": 2,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/FabricAdapters/FabricAdapter1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/FabricAdapters/FabricAdapter2"
+    }
+  ]
+}
+```
+
 ### GET /redfish/v1/Chassis/{device-guid}/LogServices - Log Services Collection Endpoint
 
 - **Description**: Retrieves a collection of log services available for the chassis
@@ -761,7 +817,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `AMT_AuditLog.Get()` - Security audit logs
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | Members[@odata.id] | Collection | AMT_MessageLog Instance References |
 | Members@odata.count | Collection | AMT_MessageLog.Enumerate() Result Count |
 | LogService.Name | LogService | AMT_MessageLog.Name |
@@ -801,6 +857,190 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 }
 ```
 
+### GET /redfish/v1/Chassis/{device-guid}/Memory - Memory Collection Endpoint
+
+- **Description**: Retrieves a collection of memory modules within the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_PhysicalMemory.Enumerate()` - Retrieves physical memory modules
+  - `CIM_MemoryDevice.Pull()` - Gets memory device information
+  - `CIM_SystemDevice.Pull()` - Memory associations with the system
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members[@odata.id] | Collection | CIM_PhysicalMemory Instance References |
+| Members@odata.count | Collection | CIM_PhysicalMemory.Enumerate() Result Count |
+| Memory.Name | Memory | CIM_PhysicalMemory.Name |
+| Memory.MemoryType | Memory | CIM_PhysicalMemory.MemoryType |
+| Memory.MemoryDeviceType | Memory | CIM_PhysicalMemory.FormFactor |
+| Memory.CapacityMiB | Memory | CIM_PhysicalMemory.Capacity |
+| Memory.DataWidthBits | Memory | CIM_PhysicalMemory.DataWidth |
+| Memory.BusWidthBits | Memory | CIM_PhysicalMemory.TotalWidth |
+| Memory.SpeedMHz | Memory | CIM_PhysicalMemory.Speed |
+| Memory.Manufacturer | Memory | CIM_PhysicalMemory.Manufacturer |
+| Memory.SerialNumber | Memory | CIM_PhysicalMemory.SerialNumber |
+| Memory.PartNumber | Memory | CIM_PhysicalMemory.PartNumber |
+| Memory.DeviceLocator | Physical | CIM_PhysicalMemory.DeviceLocator |
+| Memory.BankLocator | Physical | CIM_PhysicalMemory.BankLabel |
+| Memory.RankCount | Memory | CIM_PhysicalMemory.Attributes |
+| Memory.ErrorCorrection | Memory | CIM_PhysicalMemory.ErrorCorrection |
+| Memory.VolatileRegionSizeLimitMiB | Memory | CIM_PhysicalMemory.MaxMemorySpeed |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Memory Enumeration**: Uses `CIM_PhysicalMemory` class to discover all memory modules installed in the chassis
+- **Memory Types**: Supports various memory types including DDR3, DDR4, DDR5, and specialty memory modules
+- **DIMM Details**: Provides comprehensive DIMM information including capacity, speed, manufacturer, and physical location
+- **Error Correction**: Reports ECC capabilities and memory error correction status
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#MemoryCollection.MemoryCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory",
+  "Name": "Memory Collection",
+  "Members@odata.count": 4,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory/DIMM1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory/DIMM2"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory/DIMM3"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory/DIMM4"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/NetworkAdapters - Network Adapters Collection Endpoint
+
+- **Description**: Retrieves a collection of network adapters within the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_NetworkAdapter.Enumerate()` - Retrieves network adapter instances
+  - `CIM_NetworkPort.Pull()` - Gets network port information
+  - `CIM_EthernetAdapter.Get()` - Ethernet-specific adapter details
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members[@odata.id] | Collection | CIM_NetworkAdapter Instance References |
+| Members@odata.count | Collection | CIM_NetworkAdapter.Enumerate() Result Count |
+| NetworkAdapter.Name | Adapter | CIM_NetworkAdapter.Name |
+| NetworkAdapter.Manufacturer | Adapter | CIM_NetworkAdapter.Manufacturer |
+| NetworkAdapter.Model | Adapter | CIM_NetworkAdapter.ProductName |
+| NetworkAdapter.SerialNumber | Adapter | CIM_NetworkAdapter.SerialNumber |
+| NetworkAdapter.PartNumber | Adapter | CIM_NetworkAdapter.PartNumber |
+| NetworkAdapter.SpeedMbps | Performance | CIM_NetworkAdapter.MaxSpeed |
+| NetworkAdapter.FirmwareVersion | Firmware | CIM_NetworkAdapter.DriverVersion |
+| NetworkAdapter.NetworkPorts | Ports | CIM_NetworkPort Collection References |
+| NetworkAdapter.NetworkDeviceFunctions | Functions | CIM_NetworkAdapter.DeviceFunctions |
+| NetworkPorts.LinkStatus | Port | CIM_NetworkPort.LinkTechnology |
+| NetworkPorts.SupportedLinkCapabilities | Port | CIM_NetworkPort.SupportedMaximumTransmissionUnit |
+| NetworkPorts.AssociatedNetworkAddresses | Port | CIM_NetworkPort.PermanentAddress |
+| NetworkPorts.PhysicalPortNumber | Physical | CIM_NetworkPort.PortNumber |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Network Discovery**: Uses `CIM_NetworkAdapter` to enumerate all network adapters including Ethernet, WiFi, and other network interfaces
+- **Port Management**: Leverages `CIM_NetworkPort` for detailed port information including link status and capabilities
+- **Ethernet Specific**: Integrates `CIM_EthernetAdapter` for Ethernet-specific properties and configuration
+- **Multi-Function Support**: Supports network adapters with multiple functions and virtual interfaces
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#NetworkAdapterCollection.NetworkAdapterCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/NetworkAdapters",
+  "Name": "Network Adapter Collection",
+  "Members@odata.count": 2,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/NetworkAdapters/NetworkAdapter1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/NetworkAdapters/NetworkAdapter2"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/PCIeDevices - PCIe Devices Collection Endpoint
+
+- **Description**: Retrieves a collection of PCIe devices within the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_PCIDevice.Enumerate()` - Retrieves PCIe device instances
+  - `CIM_PCIController.Pull()` - Gets PCIe controller information
+  - `CIM_SystemDevice.Pull()` - PCIe device associations
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members[@odata.id] | Collection | CIM_PCIDevice Instance References |
+| Members@odata.count | Collection | CIM_PCIDevice.Enumerate() Result Count |
+| PCIeDevice.Name | Device | CIM_PCIDevice.Name |
+| PCIeDevice.Manufacturer | Device | CIM_PCIDevice.Manufacturer |
+| PCIeDevice.Model | Device | CIM_PCIDevice.ProductName |
+| PCIeDevice.SerialNumber | Device | CIM_PCIDevice.SerialNumber |
+| PCIeDevice.PartNumber | Device | CIM_PCIDevice.PartNumber |
+| PCIeDevice.SKU | Device | CIM_PCIDevice.VendorEquipmentType |
+| PCIeDevice.DeviceType | Device | CIM_PCIDevice.ClassCode |
+| PCIeDevice.FirmwareVersion | Firmware | CIM_PCIDevice.DriverVersion |
+| PCIeDevice.PCIeInterface.MaxPCIeType | Interface | CIM_PCIDevice.MaxDataWidth |
+| PCIeDevice.PCIeInterface.MaxLanes | Interface | CIM_PCIDevice.MaxNumberOfPorts |
+| PCIeDevice.PCIeInterface.PCIeType | Interface | CIM_PCIDevice.DataWidth |
+| PCIeDevice.PCIeInterface.LanesInUse | Interface | CIM_PCIDevice.NumberOfPorts |
+| PCIeDevice.PCIeFunctions | Functions | CIM_PCIDevice Collection References |
+| PCIeDevice.SlotType | Physical | CIM_PCIController.AdapterType |
+| PCIeDevice.SlotNumber | Physical | CIM_PCIController.DeviceNumber |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **PCIe Discovery**: Uses `CIM_PCIDevice` to enumerate all PCIe devices including expansion cards, integrated controllers, and add-in cards
+- **Controller Integration**: Leverages `CIM_PCIController` for PCIe controller-specific information and slot details
+- **Multi-Function Devices**: Supports PCIe devices with multiple functions and virtual devices
+- **Interface Details**: Provides comprehensive PCIe interface information including lane configuration and speed capabilities
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#PCIeDeviceCollection.PCIeDeviceCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices",
+  "Name": "PCIe Device Collection",
+  "Members@odata.count": 5,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice2"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice3"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice4"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice5"
+    }
+  ]
+}
+```
+
 ### GET /redfish/v1/Chassis/{device-guid}/Sensors - Sensors Collection Endpoint
 
 - **Description**: Retrieves a collection of sensors located in the chassis and sub-components
@@ -813,7 +1053,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_NumericSensor.Get()` - Numeric sensor readings
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | Members[@odata.id] | Collection | AMT_EVENT_DATA Instance References |
 | Members@odata.count | Collection | AMT_EVENT_DATA.Enumerate() Result Count |
 | Sensor.Name | Sensor | AMT_EVENT_DATA.EventSensorType |
@@ -869,7 +1109,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_PowerManagementCapabilities.Get()` - Power management features
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | PowerSupplies[@odata.id] | Collection | CIM_PowerSupply Instance References |
 | PowerSupplies@odata.count | Collection | CIM_PowerSupply.Enumerate() Result Count |
 | PowerSupplyRedundancy | Redundancy | CIM_RedundancySet.RedundancyStatus |
@@ -933,7 +1173,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_TemperatureSensor.Pull()` - Temperature sensor data
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | ThermalMetrics[@odata.id] | Metrics | AMT_EnvironmentDetectionSettingData Reference |
 | Fans[@odata.id] | Collection | CIM_Fan Instance References |
 | Fans@odata.count | Collection | CIM_Fan.Enumerate() Result Count |
@@ -1002,7 +1242,7 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `IPS_PowerManagementService.RequestOSPowerSavingStateChange()` - OS power states
 
 | Property Name | Category | CIM Object |
-|---------------|----------|------------|
+|:--------------|:---------|:-----------|
 | ResetType | Action | CIM_PowerManagementService.PowerState |
 | PowerCycle | Action | CIM_PowerManagementService.RequestPowerStateChange(PowerState=5) |
 | ForceRestart | Action | CIM_PowerManagementService.RequestPowerStateChange(PowerState=11) |
@@ -1570,4 +1810,3 @@ curl -H "Authorization: Bearer $TOKEN" \
        asset_tag: .AssetTag
      }'
 ```
-
