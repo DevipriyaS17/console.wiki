@@ -12,27 +12,15 @@
   - [Asset Tracking and Inventory](#asset-tracking-and-inventory)
   - [Environmental Monitoring](#environmental-monitoring)
   - [Chassis-Level Actions](#chassis-level-actions)
-- [Implementation Details](#implementation-details)
-  - [Core WS-Man Interface Mapping](#core-ws-man-interface-mapping)
-    - [Physical Chassis Information (`CIM_Chassis`)](#physical-chassis-information-cim_chassis)
-    - [Physical Frame and Packaging (`CIM_PhysicalFrame`, `CIM_PhysicalPackage`)](#physical-frame-and-packaging-cim_physicalframe-cim_physicalpackage)
-    - [Power Management (`CIM_PowerManagementService`, `IPS_PowerManagementService`)](#power-management-cim_powermanagementservice-ips_powermanagementservice)
-    - [Environmental Monitoring (`AMT_EnvironmentDetectionSettingData`)](#environmental-monitoring-amt_environmentdetectionsettingdata)
-    - [Hardware Components (`CIM_PhysicalMemory`, `CIM_Processor`, `CIM_Chip`)](#hardware-components-cim_physicalmemory-cim_processor-cim_chip)
-  - [Event and Sensor Data (`AMT_EVENT_DATA`)](#event-and-sensor-data-amt_event_data)
-  - [Physical Security Features (`AMT_BootCapabilities`)](#physical-security-features-amt_bootcapabilities)
-  - [Asset Tracking and Inventory](#asset-tracking-and-inventory-1)
-  - [Data Aggregation Strategy](#data-aggregation-strategy)
-  - [Error Handling and Availability](#error-handling-and-availability)
 - [URIs - Supported](#uris---supported)
+- [URIs - Not Supported](#uris---not-supported)
+- [URIs - To be Analysed](#uris---to-be-analysed)
   - [GET /redfish/v1/Chassis - Chassis Collection Endpoint](#get-redfishv1chassis---chassis-collection-endpoint)
   - [GET /redfish/v1/Chassis/{device-guid} - Individual Chassis Endpoint](#get-redfishv1chassisdevice-guid---individual-chassis-endpoint)
   - [GET /redfish/v1/Chassis/{device-guid}/Power - Power Subsystem Endpoint](#get-redfishv1chassisdevice-guidpower---power-subsystem-endpoint)
   - [GET /redfish/v1/Chassis/{device-guid}/Thermal - Thermal Subsystem Endpoint](#get-redfishv1chassisdevice-guidthermal---thermal-subsystem-endpoint)
   - [POST /redfish/v1/Chassis/{device-guid}/Actions/Chassis.Reset - Chassis Actions](#post-redfishv1chassisdevice-guidactionschassisreset---chassis-actions)
   - [Error Responses](#error-responses)
-- [URIs - Not Supported](#uris---not-supported)
-- [URIs - To be Analysed](#uris---to-be-analysed)
 - [Examples](#examples)
   - [Example 1: Getting Chassis Collection](#example-1-getting-chassis-collection)
   - [Example 2: Getting Individual Chassis Details](#example-2-getting-individual-chassis-details)
@@ -99,113 +87,23 @@ The Chassis resource represents physical hardware inventory in the Redfish data 
 - Physical reset capabilities
 - Environmental control operations
 
-## Implementation Details
+## URIs - Supported
 
-The Redfish Chassis resource implementation leverages several WS-Man interfaces from the wsman-messages repository to aggregate physical hardware inventory and environmental data from Intel AMT enabled devices. The implementation maps Redfish chassis properties to underlying CIM and AMT WS-Man classes.
+The Redfish Chassis resource implementation provides several endpoints for accessing and managing physical chassis information through the Intel DMT Console API. These endpoints follow the Redfish specification and map to underlying WS-Man interfaces from the wsman-messages repository to aggregate physical hardware inventory and environmental data from Intel AMT enabled devices.
 
-### Core WS-Man Interface Mapping
-
-The following table shows the mapping between Redfish Chassis properties, their categories, and the corresponding CIM objects:
-
-
-#### Physical Chassis Information (`CIM_Chassis`)
-- **Class**: `CIM_Chassis` extends `CIM_PhysicalFrame`
-- **Implementation**: Provides physical chassis identification, form factor, and asset information
-- **Key Properties**:
-  - `ChassisPackageType`: Maps to chassis form factors (Desktop, Tower, Laptop, Tablet, IoT Gateway, etc.)
-  - `Manufacturer`, `Model`, `SerialNumber`: Hardware identification
-  - `Tag`, `PartNumber`: Asset tracking information
-  - `Version`, `VendorEquipmentType`: Hardware specifications
-
-#### Physical Frame and Packaging (`CIM_PhysicalFrame`, `CIM_PhysicalPackage`)
-- **Classes**:
-  - `CIM_PhysicalFrame`: Physical enclosure properties
-  - `CIM_PhysicalPackage`: Component packaging information
-- **Implementation**: Handles physical dimensions, security, and packaging details
-- **Key Properties**:
-  - `Weight`, `Width`, `Depth`, `Height`: Physical dimensions
-  - `SecurityBreach`, `LockPresent`, `IsLocked`: Physical security status
-  - `AudibleAlarm`, `VisibleAlarm`: Security alert capabilities
-  - `PackageType`: Component types (Power Supply, Fan, Sensor, Battery, etc.)
-
-#### Power Management (`CIM_PowerManagementService`, `IPS_PowerManagementService`)
-- **Classes**:
-  - `CIM_PowerManagementService`: Standard power management operations
-  - `IPS_PowerManagementService`: Intel-specific power management extensions
-- **Implementation**: Manages power state control and monitoring
-- **Key Features**:
-  - `RequestPowerStateChange`: Power control operations (Power On, Power Off, Reset, etc.)
-  - `OSPowerSavingState`: OS-level power saving states
-  - `PowerManagementCapabilities`: Available power management features
-  - `AssociatedPowerManagementService`: Power state associations
-
-#### Environmental Monitoring (`AMT_EnvironmentDetectionSettingData`)
-- **Class**: `AMT_EnvironmentDetectionSettingData`
-- **Implementation**: Environmental detection and monitoring configuration
-- **Key Properties**:
-  - `DetectionAlgorithm`: Environment detection methods
-  - `DetectionStrings`: Environment identification strings
-  - `DetectionIPv6LocalPrefixes`: Network environment detection
-
-#### Hardware Components (`CIM_PhysicalMemory`, `CIM_Processor`, `CIM_Chip`)
-- **Classes**: Hardware component inventory classes
-- **Implementation**: Provides detailed component information for chassis inventory
-- **Key Features**:
-  - Memory modules, processors, and chip-level components
-  - Power status (`PoweredOn`) for components
-  - Form factors and specifications
-  - Manufacturer and version information
-
-### Event and Sensor Data (`AMT_EVENT_DATA`)
-- **Class**: `AMT_EVENT_DATA` structure for event log records
-- **Implementation**: Sensor and event monitoring
-- **Key Properties**:
-  - `EventSensorType`: Type of sensor generating events
-  - `SensorNumber`: Specific sensor identification
-  - `EventType`, `EventSeverity`: Event classification
-  - `Entity`, `EntityInstance`: Hardware entity information
-  - `TimeStamp`: Event timing information
-
-### Physical Security Features (`AMT_BootCapabilities`)
-- **Class**: `AMT_BootCapabilities`
-- **Implementation**: Physical security and access control capabilities
-- **Key Features**:
-  - `PowerButtonLock`: Power button access control
-  - `ResetButtonLock`: Reset button security
-  - `KeyboardLock`: Keyboard access control
-  - `SleepButtonLock`: Sleep button security
-  - Physical boot control capabilities
-
-### Asset Tracking and Inventory
-- **Multiple Classes**: `CIM_PhysicalElement` hierarchy
-- **Implementation**: Comprehensive asset tracking system
-- **Key Features**:
-  - Serial numbers and part numbers
-  - Manufacturer information and model identification
-  - Version tracking and firmware details
-  - FRU (Field Replaceable Unit) status
-  - User tracking and asset management
-
-### Data Aggregation Strategy
-
-The Redfish Chassis implementation aggregates data from multiple WS-Man sources:
-
-1. **Physical Structure**: `CIM_Chassis` → `CIM_PhysicalFrame` → `CIM_PhysicalElement`
-2. **Power Systems**: `CIM_PowerManagementService` + `IPS_PowerManagementService`
-3. **Environmental Data**: `AMT_EnvironmentDetectionSettingData` + `AMT_EVENT_DATA`
-4. **Component Inventory**: `CIM_PhysicalMemory`, `CIM_Processor`, `CIM_Chip`
-5. **Security Features**: `AMT_BootCapabilities` + `CIM_PhysicalFrame` security properties
-
-### Error Handling and Availability
-
+**Implementation Overview:**
 - WS-Man interface availability varies by AMT version and device capabilities
 - Graceful degradation when specific interfaces are unavailable
 - Event-based monitoring for real-time chassis status updates
 - Retry mechanisms for transient WS-Man communication failures
 
-## URIs - Supported
+**To Be Added:** The following section will be updated to document and analyze URIs listed under "To be Analysed" once their implementation details and support status are reviewed.
 
-The Redfish Chassis resource implementation provides several endpoints for accessing and managing physical chassis information through the Intel DMT Console API. These endpoints follow the Redfish specification and map to underlying WS-Man interfaces.
+## URIs - Not Supported
+
+**To Be Added:** This section will document Redfish Chassis URIs that are not supported by the current implementation. Please update with a list and brief description of unsupported endpoints as they are identified.
+
+## URIs - To Be Analysed
 
 ### GET /redfish/v1/Chassis - Chassis Collection Endpoint
 
@@ -215,6 +113,19 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 - **WS-Man Operations**:
   - `CIM_Chassis.Enumerate()` - Discovers available chassis instances
   - `CIM_Chassis.Pull()` - Retrieves chassis collection data
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| @odata.type | Metadata | Collection Type Identifier |
+| @odata.id | Metadata | Collection Resource URI |
+| Name | Collection | Static Collection Name |
+| Members@odata.count | Collection | CIM_Chassis.Enumerate() Result Count |
+| Members[@odata.id] | Collection | CIM_Chassis Instance References |
+
+**Implementation Details:**
+- Uses `CIM_Chassis` class to enumerate all available chassis instances
+- Aggregates data from multiple WS-Man sources for comprehensive chassis inventory
+- Graceful handling when chassis enumeration fails or returns no results
 
 **Response Structure:**
 ```json
@@ -260,6 +171,12 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 | Status.Health | Status | CIM_ManagedSystemElement.HealthState |
 | PowerConsumedWatts | Power | IPS_PowerManagementService.PowerConsumedWatts |
 | EnvironmentalClass | Environmental | AMT_EnvironmentDetectionSettingData.DetectionAlgorithm |
+
+**Implementation Details:**
+- **Physical Chassis Information**: Uses `CIM_Chassis` extending `CIM_PhysicalFrame` for chassis identification, form factor, and asset information
+- **Asset Tracking**: Leverages `CIM_PhysicalElement` hierarchy for comprehensive asset management including serial numbers, part numbers, and FRU status
+- **Physical Security**: Integrates `AMT_BootCapabilities` for power button locks, reset button security, and physical access control
+- **Data Aggregation**: Combines multiple WS-Man sources: `CIM_Chassis` → `CIM_PhysicalFrame` → `CIM_PhysicalElement` for complete chassis information
 
 
 **Response Structure:**
@@ -320,6 +237,30 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `IPS_PowerManagementService.Get()` - Intel-specific power features
   - `CIM_AssociatedPowerManagementService.Pull()` - Power state associations
 
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| PowerConsumedWatts | Power | IPS_PowerManagementService.PowerConsumedWatts |
+| PowerRequestedWatts | Power | CIM_PowerManagementService.RequestedPowerState |
+| PowerAvailableWatts | Power | CIM_PowerManagementService.AvailableRequestedPowerStates |
+| PowerCapacityWatts | Power | CIM_PowerSupply.MaxPowerOutput |
+| PowerAllocatedWatts | Power | CIM_PowerManagementService.PowerAllocationState |
+| PowerMetrics.MinConsumedWatts | Metrics | IPS_PowerManagementService.MinPowerConsumption |
+| PowerMetrics.MaxConsumedWatts | Metrics | IPS_PowerManagementService.MaxPowerConsumption |
+| PowerMetrics.AverageConsumedWatts | Metrics | IPS_PowerManagementService.AveragePowerConsumption |
+| PowerSupplies.PowerInputWatts | Supply | CIM_PowerSupply.InputPower |
+| PowerSupplies.PowerOutputWatts | Supply | CIM_PowerSupply.OutputPower |
+| PowerSupplies.EfficiencyPercent | Supply | CIM_PowerSupply.Efficiency |
+| PowerSupplies.PowerSupplyType | Supply | CIM_PowerSupply.PowerSupplyType |
+| PowerSupplies.LineInputVoltageType | Supply | CIM_PowerSupply.InputVoltage |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Power Management**: Combines `CIM_PowerManagementService` for standard power operations with `IPS_PowerManagementService` for Intel-specific extensions
+- **Power Control Operations**: Supports `RequestPowerStateChange` for Power On, Power Off, Reset operations
+- **Power State Monitoring**: Provides OS-level power saving states and power management capabilities
+- **Power Associations**: Uses `AssociatedPowerManagementService` for power state relationships
+
 **Response Structure:**
 ```json
 {
@@ -377,6 +318,32 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `AMT_EVENT_DATA.Pull()` - Sensor event data with `EventSensorType` filtering
   - `CIM_PhysicalPackage.Pull()` - Physical components with `PackageType` = Fan/Sensor
   - `AMT_EnvironmentDetectionSettingData.Get()` - Environmental monitoring settings
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Temperatures.Name | Sensor | AMT_EVENT_DATA.EventSensorType |
+| Temperatures.SensorNumber | Sensor | AMT_EVENT_DATA.SensorNumber |
+| Temperatures.ReadingCelsius | Sensor | AMT_EVENT_DATA.EventData |
+| Temperatures.UpperThresholdNonCritical | Threshold | AMT_EVENT_DATA.EventData |
+| Temperatures.UpperThresholdCritical | Threshold | AMT_EVENT_DATA.EventData |
+| Temperatures.UpperThresholdFatal | Threshold | AMT_EVENT_DATA.EventData |
+| Temperatures.LowerThresholdNonCritical | Threshold | AMT_EVENT_DATA.EventData |
+| Temperatures.LowerThresholdCritical | Threshold | AMT_EVENT_DATA.EventData |
+| Temperatures.PhysicalContext | Physical | CIM_PhysicalPackage.PackageType |
+| Fans.Name | Fan | CIM_PhysicalPackage.Name |
+| Fans.Reading | Fan | CIM_Fan.DesiredSpeed |
+| Fans.ReadingUnits | Fan | CIM_Fan.SpeedUnits |
+| Fans.MinReadingRange | Fan | CIM_Fan.MinSpeed |
+| Fans.MaxReadingRange | Fan | CIM_Fan.MaxSpeed |
+| Fans.PhysicalContext | Physical | CIM_PhysicalPackage.PackageType |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Event and Sensor Data**: Uses `AMT_EVENT_DATA` structure for sensor event monitoring with properties like `EventSensorType`, `SensorNumber`, and event classification
+- **Environmental Monitoring**: Leverages `AMT_EnvironmentDetectionSettingData` for environmental detection methods and monitoring configuration
+- **Physical Components**: Filters `CIM_PhysicalPackage` components by `PackageType` to identify Fan and Sensor components
+- **Hardware Component Integration**: Provides detailed component information including memory modules, processors, and chip-level components with power status
 
 **Response Structure:**
 ```json
@@ -446,6 +413,22 @@ The Redfish Chassis resource implementation provides several endpoints for acces
   - `CIM_PowerManagementService.RequestPowerStateChange()` - Standard power operations
   - `IPS_PowerManagementService.RequestOSPowerSavingStateChange()` - OS power states
 
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| ResetType | Action | CIM_PowerManagementService.PowerState |
+| PowerCycle | Action | CIM_PowerManagementService.RequestPowerStateChange(PowerState=5) |
+| ForceRestart | Action | CIM_PowerManagementService.RequestPowerStateChange(PowerState=11) |
+| MessageId | Response | Action Result Status |
+| Message | Response | Action Result Description |
+| MessageArgs | Response | Action Parameters |
+| Severity | Response | Result Severity Level |
+
+**Implementation Details:**
+- **Power State Management**: Integrates both standard `CIM_PowerManagementService` and Intel-specific `IPS_PowerManagementService` for comprehensive power control
+- **Reset Operations**: Supports PowerCycle (Power State 5) and ForceRestart operations through WS-Man power state change requests
+- **Security Integration**: Leverages `AMT_BootCapabilities` for physical security features like power button locks and reset button security
+- **Async Operations**: Power operations may be executed asynchronously with task monitoring capabilities
+
 **Supported Reset Types:**
 - `PowerCycle`: Power cycle the chassis
 - `ForceRestart`: Force system restart
@@ -472,11 +455,6 @@ All endpoints follow standard Redfish error response format:
   }
 }
 ```
-
-## URIs - Not Supported
-
-## URIs - To be Analysed
-
 
 ## Examples
 
