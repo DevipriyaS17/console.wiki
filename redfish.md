@@ -3,8 +3,21 @@
 ## Table of Contents
 
 - [Introduction](#introduction)
+  - [Key Characteristics of Redfish](#key-characteristics-of-redfish)
+  - [Redfish API Structure](#redfish-api-structure)
+  - [Redfish in the DMT Context](#redfish-in-the-dmt-context)
 - [Redfish usage from DMT](#redfish-usage-from-dmt)
+  - [Device Onboarding Prerequisite](#device-onboarding-prerequisite)
+  - [Redfish Workflow Sequence](#redfish-workflow-sequence)
+    - [Device Mapping Example](#device-mapping-example)
+    - [Redfish Aggregation Workflow Example](#redfish-aggregation-workflow-example)
+  - [Prerequisites Summary](#prerequisites-summary)
 - [Architecture and Design](#architecture-and-design)
+  - [Controllers Layer](#controllers-layer)
+    - [Redfish OpenAPI Implementation Workflow](#redfish-openapi-implementation-workflow)
+    - [Technical Advantages](#technical-advantages)
+  - [Use Cases Layer](#use-cases-layer)
+  - [Entities Layer](#entities-layer)
 - [Redfish Resource Mapping](#redfish-resource-mapping)
 
 ## Introduction
