@@ -749,6 +749,60 @@ The Redfish Chassis resource implementation provides several endpoints for acces
 }
 ```
 
+### GET /redfish/v1/Chassis/{device-guid}/FabricAdapters - Fabric Adapters Collection Endpoint
+
+- **Description**: Retrieves a collection of fabric adapters within the chassis for high-speed interconnect management
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_NetworkAdapter.Enumerate()` - Retrieves network adapter instances with fabric capabilities
+  - `CIM_FibreChannelAdapter.Pull()` - Gets Fibre Channel adapter information
+  - `CIM_InfiniBandController.Pull()` - InfiniBand controller data
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | CIM_NetworkAdapter Instance References (Fabric) |
+| Members@odata.count | Collection | CIM_NetworkAdapter.Enumerate() Result Count |
+| FabricAdapter.Name | Adapter | CIM_NetworkAdapter.Name |
+| FabricAdapter.Manufacturer | Adapter | CIM_NetworkAdapter.Manufacturer |
+| FabricAdapter.Model | Adapter | CIM_NetworkAdapter.ProductName |
+| FabricAdapter.SerialNumber | Adapter | CIM_NetworkAdapter.SerialNumber |
+| FabricAdapter.PartNumber | Adapter | CIM_NetworkAdapter.PartNumber |
+| FabricAdapter.SpeedGbps | Performance | CIM_NetworkAdapter.MaxSpeed |
+| FabricAdapter.FirmwareVersion | Firmware | CIM_NetworkAdapter.DriverVersion |
+| FabricAdapter.FabricType | Fabric | CIM_NetworkAdapter.NetworkConnectionMode |
+| FabricAdapter.WWN | Fabric | CIM_FibreChannelAdapter.PermanentAddress |
+| FabricAdapter.WWNN | Fabric | CIM_FibreChannelAdapter.NodeWWN |
+| FabricAdapter.WWPN | Fabric | CIM_FibreChannelAdapter.PortWWN |
+| FabricAdapter.InfiniBandGUID | Fabric | CIM_InfiniBandController.SystemName |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Fabric Types**: Supports multiple fabric types including InfiniBand, Fibre Channel, and Ethernet-based fabrics
+- **High-Speed Interconnects**: Uses `CIM_NetworkAdapter` filtered by network connection mode to identify fabric-capable adapters
+- **Fibre Channel**: Leverages `CIM_FibreChannelAdapter` for FC-specific properties like WWN, WWNN, and WWPN
+- **InfiniBand Support**: Integrates `CIM_InfiniBandController` for InfiniBand-specific GUID and port information
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#FabricAdapterCollection.FabricAdapterCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/FabricAdapters",
+  "Name": "Fabric Adapter Collection",
+  "Members@odata.count": 2,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/FabricAdapters/FabricAdapter1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/FabricAdapters/FabricAdapter2"
+    }
+  ]
+}
+```
+
 ### GET /redfish/v1/Chassis/{device-guid}/LogServices - Log Services Collection Endpoint
 
 - **Description**: Retrieves a collection of log services available for the chassis
@@ -796,6 +850,190 @@ The Redfish Chassis resource implementation provides several endpoints for acces
     },
     {
       "@odata.id": "/redfish/v1/Chassis/{device-guid}/LogServices/SecurityLog"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/Memory - Memory Collection Endpoint
+
+- **Description**: Retrieves a collection of memory modules within the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_PhysicalMemory.Enumerate()` - Retrieves physical memory modules
+  - `CIM_MemoryDevice.Pull()` - Gets memory device information
+  - `CIM_SystemDevice.Pull()` - Memory associations with the system
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | CIM_PhysicalMemory Instance References |
+| Members@odata.count | Collection | CIM_PhysicalMemory.Enumerate() Result Count |
+| Memory.Name | Memory | CIM_PhysicalMemory.Name |
+| Memory.MemoryType | Memory | CIM_PhysicalMemory.MemoryType |
+| Memory.MemoryDeviceType | Memory | CIM_PhysicalMemory.FormFactor |
+| Memory.CapacityMiB | Memory | CIM_PhysicalMemory.Capacity |
+| Memory.DataWidthBits | Memory | CIM_PhysicalMemory.DataWidth |
+| Memory.BusWidthBits | Memory | CIM_PhysicalMemory.TotalWidth |
+| Memory.SpeedMHz | Memory | CIM_PhysicalMemory.Speed |
+| Memory.Manufacturer | Memory | CIM_PhysicalMemory.Manufacturer |
+| Memory.SerialNumber | Memory | CIM_PhysicalMemory.SerialNumber |
+| Memory.PartNumber | Memory | CIM_PhysicalMemory.PartNumber |
+| Memory.DeviceLocator | Physical | CIM_PhysicalMemory.DeviceLocator |
+| Memory.BankLocator | Physical | CIM_PhysicalMemory.BankLabel |
+| Memory.RankCount | Memory | CIM_PhysicalMemory.Attributes |
+| Memory.ErrorCorrection | Memory | CIM_PhysicalMemory.ErrorCorrection |
+| Memory.VolatileRegionSizeLimitMiB | Memory | CIM_PhysicalMemory.MaxMemorySpeed |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Memory Enumeration**: Uses `CIM_PhysicalMemory` class to discover all memory modules installed in the chassis
+- **Memory Types**: Supports various memory types including DDR3, DDR4, DDR5, and specialty memory modules
+- **DIMM Details**: Provides comprehensive DIMM information including capacity, speed, manufacturer, and physical location
+- **Error Correction**: Reports ECC capabilities and memory error correction status
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#MemoryCollection.MemoryCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory",
+  "Name": "Memory Collection",
+  "Members@odata.count": 4,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory/DIMM1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory/DIMM2"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory/DIMM3"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Memory/DIMM4"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/NetworkAdapters - Network Adapters Collection Endpoint
+
+- **Description**: Retrieves a collection of network adapters within the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_NetworkAdapter.Enumerate()` - Retrieves network adapter instances
+  - `CIM_NetworkPort.Pull()` - Gets network port information
+  - `CIM_EthernetAdapter.Get()` - Ethernet-specific adapter details
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | CIM_NetworkAdapter Instance References |
+| Members@odata.count | Collection | CIM_NetworkAdapter.Enumerate() Result Count |
+| NetworkAdapter.Name | Adapter | CIM_NetworkAdapter.Name |
+| NetworkAdapter.Manufacturer | Adapter | CIM_NetworkAdapter.Manufacturer |
+| NetworkAdapter.Model | Adapter | CIM_NetworkAdapter.ProductName |
+| NetworkAdapter.SerialNumber | Adapter | CIM_NetworkAdapter.SerialNumber |
+| NetworkAdapter.PartNumber | Adapter | CIM_NetworkAdapter.PartNumber |
+| NetworkAdapter.SpeedMbps | Performance | CIM_NetworkAdapter.MaxSpeed |
+| NetworkAdapter.FirmwareVersion | Firmware | CIM_NetworkAdapter.DriverVersion |
+| NetworkAdapter.NetworkPorts | Ports | CIM_NetworkPort Collection References |
+| NetworkAdapter.NetworkDeviceFunctions | Functions | CIM_NetworkAdapter.DeviceFunctions |
+| NetworkPorts.LinkStatus | Port | CIM_NetworkPort.LinkTechnology |
+| NetworkPorts.SupportedLinkCapabilities | Port | CIM_NetworkPort.SupportedMaximumTransmissionUnit |
+| NetworkPorts.AssociatedNetworkAddresses | Port | CIM_NetworkPort.PermanentAddress |
+| NetworkPorts.PhysicalPortNumber | Physical | CIM_NetworkPort.PortNumber |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Network Discovery**: Uses `CIM_NetworkAdapter` to enumerate all network adapters including Ethernet, WiFi, and other network interfaces
+- **Port Management**: Leverages `CIM_NetworkPort` for detailed port information including link status and capabilities
+- **Ethernet Specific**: Integrates `CIM_EthernetAdapter` for Ethernet-specific properties and configuration
+- **Multi-Function Support**: Supports network adapters with multiple functions and virtual interfaces
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#NetworkAdapterCollection.NetworkAdapterCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/NetworkAdapters",
+  "Name": "Network Adapter Collection",
+  "Members@odata.count": 2,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/NetworkAdapters/NetworkAdapter1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/NetworkAdapters/NetworkAdapter2"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/PCIeDevices - PCIe Devices Collection Endpoint
+
+- **Description**: Retrieves a collection of PCIe devices within the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_PCIDevice.Enumerate()` - Retrieves PCIe device instances
+  - `CIM_PCIController.Pull()` - Gets PCIe controller information
+  - `CIM_SystemDevice.Pull()` - PCIe device associations
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | CIM_PCIDevice Instance References |
+| Members@odata.count | Collection | CIM_PCIDevice.Enumerate() Result Count |
+| PCIeDevice.Name | Device | CIM_PCIDevice.Name |
+| PCIeDevice.Manufacturer | Device | CIM_PCIDevice.Manufacturer |
+| PCIeDevice.Model | Device | CIM_PCIDevice.ProductName |
+| PCIeDevice.SerialNumber | Device | CIM_PCIDevice.SerialNumber |
+| PCIeDevice.PartNumber | Device | CIM_PCIDevice.PartNumber |
+| PCIeDevice.SKU | Device | CIM_PCIDevice.VendorEquipmentType |
+| PCIeDevice.DeviceType | Device | CIM_PCIDevice.ClassCode |
+| PCIeDevice.FirmwareVersion | Firmware | CIM_PCIDevice.DriverVersion |
+| PCIeDevice.PCIeInterface.MaxPCIeType | Interface | CIM_PCIDevice.MaxDataWidth |
+| PCIeDevice.PCIeInterface.MaxLanes | Interface | CIM_PCIDevice.MaxNumberOfPorts |
+| PCIeDevice.PCIeInterface.PCIeType | Interface | CIM_PCIDevice.DataWidth |
+| PCIeDevice.PCIeInterface.LanesInUse | Interface | CIM_PCIDevice.NumberOfPorts |
+| PCIeDevice.PCIeFunctions | Functions | CIM_PCIDevice Collection References |
+| PCIeDevice.SlotType | Physical | CIM_PCIController.AdapterType |
+| PCIeDevice.SlotNumber | Physical | CIM_PCIController.DeviceNumber |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **PCIe Discovery**: Uses `CIM_PCIDevice` to enumerate all PCIe devices including expansion cards, integrated controllers, and add-in cards
+- **Controller Integration**: Leverages `CIM_PCIController` for PCIe controller-specific information and slot details
+- **Multi-Function Devices**: Supports PCIe devices with multiple functions and virtual devices
+- **Interface Details**: Provides comprehensive PCIe interface information including lane configuration and speed capabilities
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#PCIeDeviceCollection.PCIeDeviceCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices",
+  "Name": "PCIe Device Collection",
+  "Members@odata.count": 5,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice2"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice3"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice4"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/PCIeDevices/PCIeDevice5"
     }
   ]
 }
