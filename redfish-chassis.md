@@ -11,6 +11,10 @@
   - [Physical Security Settings](#physical-security-settings)
   - [Asset Tracking and Inventory](#asset-tracking-and-inventory)
   - [Environmental Monitoring](#environmental-monitoring)
+  - [System Control and Management](#system-control-and-management)
+  - [Logging and Diagnostics](#logging-and-diagnostics)
+  - [Network and Connectivity](#network-and-connectivity)
+  - [Memory and Storage Components](#memory-and-storage-components)
   - [Chassis-Level Actions](#chassis-level-actions)
 - [URIs - Supported](#uris---supported)
 - [URIs - Not Supported](#uris---not-supported)
@@ -19,6 +23,19 @@
   - [GET /redfish/v1/Chassis/{device-guid} - Individual Chassis Endpoint](#get-redfishv1chassisdevice-guid---individual-chassis-endpoint)
   - [GET /redfish/v1/Chassis/{device-guid}/Power - Power Subsystem Endpoint](#get-redfishv1chassisdevice-guidpower---power-subsystem-endpoint)
   - [GET /redfish/v1/Chassis/{device-guid}/Thermal - Thermal Subsystem Endpoint](#get-redfishv1chassisdevice-guidthermal---thermal-subsystem-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/Assembly - Assembly Endpoint](#get-redfishv1chassisdevice-guidassembly---assembly-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/Certificates - Certificates Collection Endpoint](#get-redfishv1chassisdevice-guidcertificates---certificates-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/Controls - Controls Collection Endpoint](#get-redfishv1chassisdevice-guidcontrols---controls-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/Drives - Drives Collection Endpoint](#get-redfishv1chassisdevice-guiddrives---drives-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/EnvironmentMetrics - Environment Metrics Endpoint](#get-redfishv1chassisdevice-guidenvironmentmetrics---environment-metrics-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/FabricAdapters - Fabric Adapters Collection Endpoint](#get-redfishv1chassisdevice-guidfabricadapters---fabric-adapters-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/LogServices - Log Services Collection Endpoint](#get-redfishv1chassisdevice-guidlogservices---log-services-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/Memory - Memory Collection Endpoint](#get-redfishv1chassisdevice-guidmemory---memory-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/NetworkAdapters - Network Adapters Collection Endpoint](#get-redfishv1chassisdevice-guidnetworkadapters---network-adapters-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/PCIeDevices - PCIe Devices Collection Endpoint](#get-redfishv1chassisdevice-guidpciedevices---pcie-devices-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/PowerSubsystem - Power Subsystem Endpoint](#get-redfishv1chassisdevice-guidpowersubsystem---power-subsystem-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/Sensors - Sensors Collection Endpoint](#get-redfishv1chassisdevice-guidsensors---sensors-collection-endpoint)
+  - [GET /redfish/v1/Chassis/{device-guid}/ThermalSubsystem - Thermal Subsystem Endpoint](#get-redfishv1chassisdevice-guidthermalsubsystem---thermal-subsystem-endpoint)
   - [POST /redfish/v1/Chassis/{device-guid}/Actions/Chassis.Reset - Chassis Actions](#post-redfishv1chassisdevice-guidactionschassisreset---chassis-actions)
   - [Error Responses](#error-responses)
 - [Examples](#examples)
@@ -44,48 +61,93 @@ The Chassis resource represents physical hardware inventory in the Redfish data 
 - Physical chassis information mapping
 - Chassis identification and asset information
 - Physical form factor and enclosure details
+- Assembly and component inventory management
+- Physical component relationships and hierarchy
 
 ### Thermal Sensor Data
 
 - Thermal sensor data aggregation
 - Temperature monitoring across chassis components
 - Thermal threshold management and alerts
+- Modern thermal subsystem monitoring with enhanced capabilities
+- Real-time thermal metrics and environmental data collection
 
 ### Power Supply and Consumption
 
 - Power supply and consumption metrics
 - Power usage monitoring and reporting
 - Power efficiency and capacity information
+- Advanced power subsystem management with redundancy support
+- Power allocation and budgeting capabilities
 
 ### Fan Control and Monitoring
 
 - Fan control and monitoring
 - Fan speed regulation and status
 - Cooling system performance metrics
+- Fan redundancy and thermal control management
 
 ### Physical Security Settings
 
 - Physical security settings
 - Intrusion detection capabilities
 - Chassis lock and tamper detection
+- Certificate-based device identity and attestation
+- Secure boot and hardware security features
 
 ### Asset Tracking and Inventory
 
 - Asset tracking and inventory data
 - Serial numbers and asset tags
 - Hardware component inventory
+- Drive and storage device enumeration
+- Physical assembly and sub-component tracking
 
 ### Environmental Monitoring
 
 - Environmental monitoring capabilities
 - Ambient temperature and humidity sensing
 - Environmental threshold management
+- Comprehensive sensor collection and monitoring
+- Environmental metrics aggregation and reporting
+
+### System Control and Management
+
+- Controllable chassis elements (fans, LEDs, power buttons)
+- Physical control mechanisms and automation
+- Boot control capabilities and security settings
+- Control parameter ranges and operational modes
+
+### Logging and Diagnostics
+
+- System and security log collection
+- Event logging and audit trail management
+- Log retention policies and remote forwarding
+- Chassis-level diagnostic capabilities
+
+### Network and Connectivity
+
+- Network adapter inventory and management
+- Fabric adapter connectivity and status monitoring
+- Network interface configuration and statistics
+- High-speed interconnect management (InfiniBand, Ethernet, Fibre Channel)
+- Network topology discovery and mapping
+
+### Memory and Storage Components
+
+- Memory module inventory and health monitoring
+- Memory configuration and capacity reporting
+- DIMM-level error detection and reporting
+- PCIe device enumeration and management
+- Expansion card inventory and status
+- Storage device integration and monitoring
 
 ### Chassis-Level Actions
 
 - Chassis-level actions and controls
 - Physical reset capabilities
 - Environmental control operations
+- Power management and system lifecycle operations
 
 ## URIs - Supported
 
@@ -395,6 +457,532 @@ The Redfish Chassis resource implementation provides several endpoints for acces
           "@odata.id": "/redfish/v1/Chassis/{device-guid}"
         }
       ]
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/Assembly - Assembly Endpoint
+
+- **Description**: Retrieves assembly information and component details for the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_PhysicalElement.Enumerate()` - Retrieves physical components
+  - `CIM_Realizes.Pull()` - Gets physical-to-logical relationships
+  - `CIM_PhysicalComponent.Get()` - Individual component details
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Assemblies.Name | Assembly | CIM_PhysicalElement.Name |
+| Assemblies.Description | Assembly | CIM_PhysicalElement.Description |
+| Assemblies.Model | Assembly | CIM_PhysicalElement.Model |
+| Assemblies.PartNumber | Assembly | CIM_PhysicalElement.PartNumber |
+| Assemblies.SerialNumber | Assembly | CIM_PhysicalElement.SerialNumber |
+| Assemblies.Manufacturer | Assembly | CIM_PhysicalElement.Manufacturer |
+| Assemblies.Version | Assembly | CIM_PhysicalElement.Version |
+| Assemblies.SKU | Assembly | CIM_PhysicalElement.VendorEquipmentType |
+| Assemblies.SparePartNumber | Assembly | CIM_PhysicalElement.OtherIdentifyingInfo |
+| Assemblies.PhysicalContext | Physical | CIM_PhysicalElement.ElementName |
+| Assemblies.BinaryDataURI | Binary | CIM_SoftwareElement.SoftwareElementID |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Physical Components**: Uses `CIM_PhysicalElement` hierarchy to enumerate all physical components within the chassis
+- **Component Relationships**: Leverages `CIM_Realizes` associations to map physical components to logical elements
+- **Assembly Hierarchy**: Provides detailed component information including sub-assemblies and replaceable units
+- **Binary Data**: References to component firmware, documentation, or configuration data through `CIM_SoftwareElement`
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#Assembly.v1_2_0.Assembly",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/Assembly",
+  "Id": "Assembly",
+  "Name": "Chassis Assembly",
+  "Assemblies": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Assembly#/Assemblies/0",
+      "MemberId": "0",
+      "Name": "System Board",
+      "Description": "Main system board assembly",
+      "Model": "SystemBoard-001",
+      "PartNumber": "PN-SB-12345",
+      "SerialNumber": "SB123456789",
+      "Manufacturer": "Intel Corporation",
+      "Version": "1.0",
+      "SKU": "16392",
+      "PhysicalContext": "SystemBoard",
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/Certificates - Certificates Collection Endpoint
+
+- **Description**: Retrieves a collection of certificates for device identity and attestation
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `AMT_X509Certificate.Enumerate()` - Retrieves X.509 certificates
+  - `AMT_TLSCredentialContext.Pull()` - Gets TLS credential associations
+  - `AMT_KeyManagementService.Get()` - Key management information
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | AMT_X509Certificate Instance References |
+| Members@odata.count | Collection | AMT_X509Certificate.Enumerate() Result Count |
+| Certificate.CertificateString | Certificate | AMT_X509Certificate.X509Certificate |
+| Certificate.CertificateType | Certificate | AMT_X509Certificate.TrustedRootCertficate |
+| Certificate.Issuer.CommonName | Certificate | AMT_X509Certificate.Issuer |
+| Certificate.Subject.CommonName | Certificate | AMT_X509Certificate.Subject |
+| Certificate.ValidNotBefore | Certificate | AMT_X509Certificate.NotBefore |
+| Certificate.ValidNotAfter | Certificate | AMT_X509Certificate.NotAfter |
+| Certificate.KeyUsage | Certificate | AMT_X509Certificate.KeyUsage |
+| Certificate.Fingerprint | Certificate | AMT_X509Certificate.Fingerprint |
+| Certificate.SerialNumber | Certificate | AMT_X509Certificate.SerialNumber |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Certificate Management**: Uses `AMT_X509Certificate` class to access device certificates for identity and attestation
+- **TLS Context**: Leverages `AMT_TLSCredentialContext` for TLS certificate associations and usage context
+- **Key Management**: Integrates with `AMT_KeyManagementService` for certificate lifecycle management
+- **Certificate Validation**: Provides certificate chain validation and trust store management
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#CertificateCollection.CertificateCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/Certificates",
+  "Name": "Certificate Collection",
+  "Members@odata.count": 2,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Certificates/1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Certificates/2"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/Controls - Controls Collection Endpoint
+
+- **Description**: Retrieves a collection of controls located in the chassis for managing system behavior
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_PhysicalElement.Enumerate()` - Retrieves controllable physical elements
+  - `AMT_BootCapabilities.Get()` - Boot control capabilities
+  - `CIM_PowerManagementService.Get()` - Power control capabilities
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | CIM_PhysicalElement Instance References |
+| Members@odata.count | Collection | CIM_PhysicalElement.Enumerate() Result Count |
+| Control.Name | Control | CIM_PhysicalElement.Name |
+| Control.ControlType | Control | CIM_PhysicalElement.ElementName |
+| Control.PhysicalContext | Physical | CIM_PhysicalElement.PackageType |
+| Control.SetPoint | Control | CIM_ControlledBy.SetPoint |
+| Control.SettingRangeMin | Control | CIM_ControlledBy.MinValue |
+| Control.SettingRangeMax | Control | CIM_ControlledBy.MaxValue |
+| Control.AllowableNumericValues | Control | CIM_ControlledBy.AllowableValues |
+| Control.ControlMode | Control | CIM_ControlledBy.ControlMode |
+| Control.SetPointAccuracy | Control | CIM_ControlledBy.Accuracy |
+| Control.DeadBand | Control | CIM_ControlledBy.DeadBand |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Physical Controls**: Uses `CIM_PhysicalElement` hierarchy to identify controllable chassis elements like fans, LEDs, and power buttons
+- **Boot Controls**: Leverages `AMT_BootCapabilities` for boot-related controls including power button locks and boot options
+- **Control Associations**: Uses `CIM_ControlledBy` associations to map controls to their controllable elements
+- **Control Parameters**: Provides control ranges, set points, and operational modes for each controllable element
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#ControlCollection.ControlCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/Controls",
+  "Name": "Controls Collection",
+  "Members@odata.count": 3,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Controls/FanControl1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Controls/LEDControl1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Controls/PowerButton"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/Drives - Drives Collection Endpoint
+
+- **Description**: Retrieves a collection of drives within the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `CIM_DiskDrive.Enumerate()` - Retrieves physical disk drives
+  - `CIM_StorageExtent.Pull()` - Gets storage extent information
+  - `CIM_SystemDevice.Pull()` - Device associations with the system
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | CIM_DiskDrive Instance References |
+| Members@odata.count | Collection | CIM_DiskDrive.Enumerate() Result Count |
+| Drive.Name | Drive | CIM_DiskDrive.Name |
+| Drive.Model | Drive | CIM_DiskDrive.Model |
+| Drive.SerialNumber | Drive | CIM_DiskDrive.SerialNumber |
+| Drive.Manufacturer | Drive | CIM_DiskDrive.Manufacturer |
+| Drive.Revision | Drive | CIM_DiskDrive.Revision |
+| Drive.CapacityBytes | Drive | CIM_DiskDrive.Capacity |
+| Drive.Protocol | Drive | CIM_DiskDrive.InterfaceType |
+| Drive.MediaType | Drive | CIM_DiskDrive.MediaType |
+| Drive.RotationSpeedRPM | Drive | CIM_DiskDrive.MaxMediaSize |
+| Drive.BlockSizeBytes | Drive | CIM_DiskDrive.DefaultBlockSize |
+| Drive.FailurePredicted | Drive | CIM_DiskDrive.ErrorMethodology |
+| Drive.Location.PartLocation.ServiceLabel | Physical | CIM_PhysicalElement.ElementName |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Drive Discovery**: Uses `CIM_DiskDrive` class to enumerate all physical drives within the chassis
+- **Storage Extents**: Leverages `CIM_StorageExtent` for logical storage representation and capacity information
+- **Device Associations**: Uses `CIM_SystemDevice` to associate drives with the system and chassis
+- **Drive Health**: Provides SMART data and predictive failure information through CIM health properties
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#DriveCollection.DriveCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/Drives",
+  "Name": "Drive Collection",
+  "Members@odata.count": 2,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Drives/Drive1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Drives/Drive2"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/EnvironmentMetrics - Environment Metrics Endpoint
+
+- **Description**: Retrieves environmental metrics for the chassis including power and thermal data
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `AMT_EnvironmentDetectionSettingData.Get()` - Environmental detection settings
+  - `IPS_PowerManagementService.Get()` - Power consumption metrics
+  - `AMT_EVENT_DATA.Pull()` - Environmental sensor event data
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| TemperatureCelsius.Reading | Temperature | AMT_EVENT_DATA.EventData (Temperature) |
+| TemperatureCelsius.DataSourceUri | Temperature | AMT_EVENT_DATA.EventSensorType Reference |
+| HumiditPercent.Reading | Humidity | AMT_EnvironmentDetectionSettingData.HumidityDetection |
+| PowerWatts.Reading | Power | IPS_PowerManagementService.PowerConsumedWatts |
+| PowerWatts.MinValue | Power | IPS_PowerManagementService.MinPowerConsumption |
+| PowerWatts.MaxValue | Power | IPS_PowerManagementService.MaxPowerConsumption |
+| PowerWatts.AverageValue | Power | IPS_PowerManagementService.AveragePowerConsumption |
+| EnergyJoules.Reading | Energy | IPS_PowerManagementService.AccumulatedEnergyConsumption |
+| EnergykWh.Reading | Energy | IPS_PowerManagementService.AccumulatedEnergyConsumption |
+| FanSpeedsPercent.Reading | Fan | CIM_Fan.DesiredSpeed |
+| FanSpeedsPercent.DataSourceUri | Fan | CIM_Fan Instance Reference |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Environmental Detection**: Uses `AMT_EnvironmentDetectionSettingData` for environmental monitoring configuration and detection algorithms
+- **Power Metrics**: Leverages `IPS_PowerManagementService` for real-time and historical power consumption data
+- **Sensor Integration**: Integrates with `AMT_EVENT_DATA` for environmental sensor readings and event-based monitoring
+- **Aggregated Metrics**: Provides chassis-level aggregation of environmental data from all contained components
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#EnvironmentMetrics.v1_3_0.EnvironmentMetrics",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/EnvironmentMetrics",
+  "Id": "EnvironmentMetrics",
+  "Name": "Chassis Environment Metrics",
+  "TemperatureCelsius": {
+    "Reading": 42.5,
+    "DataSourceUri": "/redfish/v1/Chassis/{device-guid}/Thermal#/Temperatures/0"
+  },
+  "PowerWatts": {
+    "Reading": 125.7,
+    "MinValue": 45.2,
+    "MaxValue": 185.3,
+    "AverageValue": 78.9
+  },
+  "EnergyJoules": {
+    "Reading": 1234567
+  },
+  "EnergykWh": {
+    "Reading": 0.343
+  },
+  "FanSpeedsPercent": [
+    {
+      "Reading": 65.5,
+      "DataSourceUri": "/redfish/v1/Chassis/{device-guid}/Thermal#/Fans/0"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/LogServices - Log Services Collection Endpoint
+
+- **Description**: Retrieves a collection of log services available for the chassis
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `AMT_MessageLog.Enumerate()` - AMT system logs
+  - `CIM_LogicalFile.Pull()` - Log file associations
+  - `AMT_AuditLog.Get()` - Security audit logs
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | AMT_MessageLog Instance References |
+| Members@odata.count | Collection | AMT_MessageLog.Enumerate() Result Count |
+| LogService.Name | LogService | AMT_MessageLog.Name |
+| LogService.Description | LogService | AMT_MessageLog.Description |
+| LogService.ServiceEnabled | LogService | AMT_MessageLog.EnabledState |
+| LogService.MaxNumberOfRecords | LogService | AMT_MessageLog.MaxLogSize |
+| LogService.OverWritePolicy | LogService | AMT_MessageLog.LogState |
+| LogService.LogEntryType | LogService | AMT_MessageLog.LogFormat |
+| LogService.LogPurgePolicy | LogService | AMT_MessageLog.LogBehavior |
+| LogService.DateTimeLocalOffset | LogService | CIM_TimeService.TimeOffset |
+| LogService.SyslogFacility | LogService | AMT_SystemLog.SyslogFacility |
+| LogService.SyslogSeverity | LogService | AMT_SystemLog.SyslogSeverity |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **AMT Message Logs**: Uses `AMT_MessageLog` class to access Intel AMT system and event logs
+- **Audit Logging**: Leverages `AMT_AuditLog` for security-related audit trail and access logging
+- **Log Management**: Provides log rotation, retention policies, and remote log forwarding capabilities
+- **Event Integration**: Integrates with chassis-level events and environmental monitoring data
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#LogServiceCollection.LogServiceCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/LogServices",
+  "Name": "Log Service Collection",
+  "Members@odata.count": 2,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/LogServices/SystemLog"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/LogServices/SecurityLog"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/Sensors - Sensors Collection Endpoint
+
+- **Description**: Retrieves a collection of sensors located in the chassis and sub-components
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `AMT_EVENT_DATA.Enumerate()` - All sensor event data
+  - `CIM_Sensor.Pull()` - Physical sensor information
+  - `CIM_NumericSensor.Get()` - Numeric sensor readings
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| Members[@odata.id] | Collection | AMT_EVENT_DATA Instance References |
+| Members@odata.count | Collection | AMT_EVENT_DATA.Enumerate() Result Count |
+| Sensor.Name | Sensor | AMT_EVENT_DATA.EventSensorType |
+| Sensor.Reading | Sensor | AMT_EVENT_DATA.EventData |
+| Sensor.ReadingType | Sensor | AMT_EVENT_DATA.EventData Type |
+| Sensor.ReadingUnits | Sensor | CIM_NumericSensor.Units |
+| Sensor.PhysicalContext | Physical | CIM_Sensor.DeviceID |
+| Sensor.PhysicalSubContext | Physical | CIM_Sensor.ElementName |
+| Sensor.ReadingRangeMin | Range | CIM_NumericSensor.MinValue |
+| Sensor.ReadingRangeMax | Range | CIM_NumericSensor.MaxValue |
+| Sensor.Accuracy | Accuracy | CIM_NumericSensor.Accuracy |
+| Sensor.Precision | Accuracy | CIM_NumericSensor.Resolution |
+| Sensor.SensingFrequency | Frequency | CIM_NumericSensor.SensingInterval |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Comprehensive Sensors**: Uses `AMT_EVENT_DATA` to enumerate all types of sensors including temperature, voltage, current, and fan sensors
+- **Physical Sensors**: Leverages `CIM_Sensor` hierarchy for physical sensor information and capabilities
+- **Numeric Readings**: Integrates `CIM_NumericSensor` for precise numeric sensor readings with units and ranges
+- **Real-time Monitoring**: Provides real-time sensor data with configurable sensing intervals and event thresholds
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#SensorCollection.SensorCollection",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/Sensors",
+  "Name": "Sensor Collection",
+  "Members@odata.count": 12,
+  "Members": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Sensors/CPUTemp"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Sensors/SystemFan1"
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/{device-guid}/Sensors/12VRail"
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/PowerSubsystem - Power Subsystem Endpoint
+
+- **Description**: Retrieves detailed power subsystem information for the chassis (preferred over deprecated Power endpoint)
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `IPS_PowerManagementService.Get()` - Intel power management capabilities
+  - `CIM_PowerSupply.Enumerate()` - Power supply enumeration
+  - `CIM_PowerManagementCapabilities.Get()` - Power management features
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| PowerSupplies[@odata.id] | Collection | CIM_PowerSupply Instance References |
+| PowerSupplies@odata.count | Collection | CIM_PowerSupply.Enumerate() Result Count |
+| PowerSupplyRedundancy | Redundancy | CIM_RedundancySet.RedundancyStatus |
+| AllocationPercent | Allocation | IPS_PowerManagementService.PowerAllocationPercent |
+| CapacityWatts | Capacity | CIM_PowerSupply.TotalOutputPower |
+| ConsumedWatts | Consumption | IPS_PowerManagementService.PowerConsumedWatts |
+| PowerSupplies.EfficiencyPercent | Efficiency | CIM_PowerSupply.EfficiencyPercent |
+| PowerSupplies.FirmwareVersion | Firmware | CIM_PowerSupply.FirmwareVersion |
+| PowerSupplies.HotPluggable | Physical | CIM_PowerSupply.HotSwappable |
+| PowerSupplies.InputVoltage | Input | CIM_PowerSupply.InputVoltage |
+| PowerSupplies.LineInputVoltageType | Input | CIM_PowerSupply.InputVoltageRange |
+| PowerSupplies.OutputVoltage | Output | CIM_PowerSupply.OutputVoltage |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Modern Power Management**: Replaces deprecated Power endpoint with comprehensive power subsystem information
+- **Intel Power Services**: Leverages `IPS_PowerManagementService` for Intel-specific power management and monitoring
+- **Power Supply Details**: Uses `CIM_PowerSupply` for detailed power supply information including efficiency and capabilities
+- **Power Allocation**: Provides power budgeting and allocation management for chassis components
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#PowerSubsystem.v1_1_0.PowerSubsystem",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/PowerSubsystem",
+  "Id": "PowerSubsystem",
+  "Name": "Power Subsystem",
+  "Status": {
+    "State": "Enabled",
+    "Health": "OK"
+  },
+  "CapacityWatts": 500,
+  "AllocationPercent": 75.2,
+  "PowerSupplies": {
+    "@odata.id": "/redfish/v1/Chassis/{device-guid}/PowerSubsystem/PowerSupplies"
+  },
+  "PowerSupplyRedundancy": [
+    {
+      "RedundancyType": "NPlusOne",
+      "MaxSupportedInGroup": 2,
+      "MinNeededInGroup": 1,
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
+    }
+  ]
+}
+```
+
+### GET /redfish/v1/Chassis/{device-guid}/ThermalSubsystem - Thermal Subsystem Endpoint
+
+- **Description**: Retrieves detailed thermal subsystem information for the chassis (preferred over deprecated Thermal endpoint)
+- **Authentication**: Required
+- **Parameters**:
+  - `device-guid` (path): The unique identifier of the device/chassis
+- **WS-Man Operations**:
+  - `AMT_EnvironmentDetectionSettingData.Get()` - Environmental detection settings
+  - `CIM_Fan.Enumerate()` - Fan enumeration and control
+  - `CIM_TemperatureSensor.Pull()` - Temperature sensor data
+
+| Property Name | Category | CIM Object |
+|---------------|----------|------------|
+| ThermalMetrics[@odata.id] | Metrics | AMT_EnvironmentDetectionSettingData Reference |
+| Fans[@odata.id] | Collection | CIM_Fan Instance References |
+| Fans@odata.count | Collection | CIM_Fan.Enumerate() Result Count |
+| ThermalDirection | Thermal | CIM_Chassis.ThermalDirection |
+| ThermalManagedByParent | Management | CIM_Chassis.ThermalManagedByParent |
+| FanRedundancy | Redundancy | CIM_RedundancySet.RedundancyStatus |
+| Fans.SpeedPercent | Fan | CIM_Fan.DesiredSpeed |
+| Fans.SpeedRPM | Fan | CIM_Fan.ActiveCooling |
+| Fans.Controllable | Fan | CIM_Fan.VariableSpeed |
+| Fans.HotPluggable | Physical | CIM_Fan.HotSwappable |
+| Fans.LocationIndicatorActive | Physical | CIM_Fan.StatusInfo |
+| Fans.PhysicalContext | Physical | CIM_Fan.DeviceID |
+| TemperatureSensors.ReadingCelsius | Temperature | CIM_TemperatureSensor.CurrentReading |
+| TemperatureSensors.PhysicalContext | Physical | CIM_TemperatureSensor.DeviceID |
+| Status.State | Status | CIM_ManagedSystemElement.EnabledState |
+| Status.Health | Status | CIM_ManagedSystemElement.HealthState |
+
+**Implementation Details:**
+- **Modern Thermal Management**: Replaces deprecated Thermal endpoint with comprehensive thermal subsystem information
+- **Environmental Integration**: Uses `AMT_EnvironmentDetectionSettingData` for environmental monitoring and thermal policies
+- **Fan Management**: Leverages `CIM_Fan` for detailed fan control, monitoring, and redundancy management
+- **Temperature Monitoring**: Integrates `CIM_TemperatureSensor` for comprehensive temperature monitoring across chassis components
+
+**Response Structure:**
+```json
+{
+  "@odata.type": "#ThermalSubsystem.v1_3_0.ThermalSubsystem",
+  "@odata.id": "/redfish/v1/Chassis/{device-guid}/ThermalSubsystem",
+  "Id": "ThermalSubsystem",
+  "Name": "Thermal Subsystem",
+  "Status": {
+    "State": "Enabled",
+    "Health": "OK"
+  },
+  "ThermalMetrics": {
+    "@odata.id": "/redfish/v1/Chassis/{device-guid}/ThermalSubsystem/ThermalMetrics"
+  },
+  "Fans": {
+    "@odata.id": "/redfish/v1/Chassis/{device-guid}/ThermalSubsystem/Fans"
+  },
+  "FanRedundancy": [
+    {
+      "RedundancyType": "NPlusOne",
+      "MaxSupportedInGroup": 3,
+      "MinNeededInGroup": 2,
+      "Status": {
+        "State": "Enabled",
+        "Health": "OK"
+      }
     }
   ]
 }
