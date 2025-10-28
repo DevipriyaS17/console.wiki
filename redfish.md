@@ -9,7 +9,9 @@
 
 ## Introduction
 
-**[Redfish](https://www.dmtf.org/standards/redfish)** is a modern, REST-based API standard developed by the **Distributed Management Task Force (DMTF)** for managing servers, storage systems, networking equipment, and other computing infrastructure. It provides a secure, scalable approach to systems management that replaces older protocols like IPMI (Intelligent Platform Management Interface) and traditional proprietary management interfaces. Key Characteristics of Redfish
+**[Redfish](https://www.dmtf.org/standards/redfish)** is a modern, REST-based API standard developed by the **Distributed Management Task Force (DMTF)** for managing servers, storage systems, networking equipment, and other computing infrastructure. It provides a secure, scalable approach to systems management that replaces older protocols like IPMI (Intelligent Platform Management Interface) and traditional proprietary management interfaces.
+
+### Key Characteristics of Redfish
 
 1. RESTful Architecture - Uses standard HTTP/HTTPS methods (GET, POST, PATCH, DELETE)
 1. Standardized Data Models - Common schema for representing hardware components with consistent naming conventions across vendors and well-defined resource relationships.
@@ -40,9 +42,9 @@ Redfish organizes system resources in a hierarchical tree structure:
 
 The **DMT** leverages Redfish to provide unified management capabilities for Intel Active Management Technology (AMT) enabled devices. This integration offers several advantages:
 
-1. Standardized Device Management -  Common API interface for all managed devices and simplified client integration for third-party tools
-1. Enterprise Integration - Integration with existing enterprise management tools, Support for bulk operations across multiple devices, Standardized reporting and monitoring capabilities
-1. Future-Proof Architecture - Built on industry standards that continue to evolve, Support for emerging hardware features through schema extensions, Compatibility with next-generation management tools.
+1. **Standardized Device Management** - Common API interface for all managed devices and simplified client integration for third-party tools
+2. **Enterprise Integration** - Integration with existing enterprise management tools, support for bulk operations across multiple devices, standardized reporting and monitoring capabilities
+3. **Future-Proof Architecture** - Built on industry standards that continue to evolve, support for emerging hardware features through schema extensions, compatibility with next-generation management tools
 
 ## Redfish usage from DMT
 
@@ -120,7 +122,7 @@ Authorization: Bearer {jwt-token}
 ```bash
 # Get same device via Redfish API
 GET /redfish/v1/Systems/{device-uuid}
-Authorization: Bearer {jwt-token} [TBD on how to support Authorization header]
+Authorization: Bearer {jwt-token} # TBD: Authorization header support
 ```
 
 Both endpoints provide access to the same AMT device, but with different data representations:
@@ -165,8 +167,8 @@ Before utilizing Redfish APIs for any AMT device:
 1. Device must be **discoverable** on the network
 2. Device must have **AMT enabled** and properly configured
 3. Device must be **onboarded** through DMT's existing procedures
-4. Device must be **healthy** and responsive in DMT console
-5. User must have **valid authentication** to DMT console
+4. Device must be **healthy** and responsive in the DMT console
+5. User must have **valid authentication** to the DMT console
 
 This approach ensures that **all existing DMT investments and procedures remain valuable** while providing the additional benefit of standards-compliant Redfish access to the same managed infrastructure.
 
@@ -188,6 +190,88 @@ The Controllers layer will be extended to support Redfish API endpoints under th
   - Response formatting according to DMTF Redfish specifications
 
 Detailed authentication and authorization design specifications are documented in **[Redfish Authorization and Authentication support in DMT](redfish-authx)**.
+
+#### Redfish OpenAPI Implementation Workflow
+
+The Redfish Controller will leverage the OpenAPI specification for DMTF Redfish schemas as available in the DMTF GitHub repository here: [Redfish OpenAPI Specification v2025.3](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>). This GitHub repository is tagged with releases, and the latest one is 2025.3 released around October 21st, 2025. The [openapi](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>) folder consists of multiple Redfish schema files, from DSP8010, in OpenAPI YAML format. The workflow that would be followed is described here:
+
+```mermaid
+flowchart TD
+    subgraph DMTF["🌐 DMTF OpenAPI(GitHub)"]
+        A["openapi.yaml<br/><small>Main specification</small>"]
+        B["ServiceRoot.v1_19_0.yaml<br/><small>Service root schema</small>"]
+        C["ComputerSystem.v1_26_0.yaml<br/><small>Systems schema</small>"]
+        D["Chassis.v1_28_0.yaml<br/><small>Hardware chassis</small>"]
+        E["Manager.v1_23_0.yaml<br/><small>Management controller</small>"]
+        F["Other schemas<br/><small>Additional resources</small>"]
+
+        A --- B --- C --- D --- E --- F
+    end
+
+    subgraph TOOLS["🛠️ Build Tools"]
+        G["swagger-cli<br/><small>Normalize and Schema merging</small>"]
+        H["oapi-codegen<br/><small>Go code generator</small>"]
+    end
+
+    subgraph DMT["🎯 DMT Implementation"]
+        I["📋 DMT Redfish openapi.yaml<br/><small>Single merged spec</small>"]
+        J["🔨 generated-server.go<br/><small>Auto-generated types & handlers</small>"]
+        K["💼 Business Logic Implementation<br/><small>AMT integration & data transformation</small>"]
+    end
+
+    %% Connections
+    DMTF -->|"Merge & Filter<br/>Relevant Schemas"| G
+    G -->|"Single Specification"| I
+    I -->|"Generate Go Code"| H
+    H -->|"Types & Handlers"| J
+    J -->|"Implement Logic"| K
+
+    %% Styling
+    classDef dmtfStyle fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef toolStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef dmtStyle fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef outputStyle fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+
+    class A,B,C,D,E,F dmtfStyle
+    class G,H toolStyle
+    class I,J,K dmtStyle
+```
+
+**Workflow Steps:**
+
+1. **📥 Source**: Start with DMTF Redfish OpenAPI specifications from GitHub. Pick and modify the schema files that will be used in DMT.
+2. **🔄 Merge**: The schema files have names with versions embedded in them, for example: ServiceRoot_v1_19_0_ServiceRoot. Normalize them by removing the version information. This will ensure that the types generated in the later step do not have version names embedded in them. Use `swagger-cli` to combine relevant schemas into a single specification after normalizing the version information.
+3. **⚡ Generate**: Use `oapi-codegen` to create strongly-typed Go server code in the form of interfaces, data models, and handler stubs based on the merged OpenAPI specification.
+4. **🏗️ Implement**: Implement the interfaces by adding the business logic for AMT device integration.
+
+#### Technical Advantages
+
+This code generation approach provides several critical architectural and operational benefits:
+
+#### **🔄 Schema Synchronization & Compliance**
+
+- **Guaranteed DMTF Compliance**: Auto-generated types ensure 100% adherence to official DMTF Redfish specifications, eliminating manual schema drift
+- **Version Control Integration**: Direct tracking of DMTF schema versions enables controlled upgrades and backward compatibility management
+- **Contract-First Development**: OpenAPI-driven development ensures API contracts are established before implementation, reducing integration issues
+
+#### **📈 Development Efficiency & Maintainability**
+
+- **Reduced Manual Effort**: Eliminates ~70% of boilerplate code generation, allowing developers to focus on business logic implementation
+- **Type Safety**: Strongly-typed Go interfaces prevent runtime errors and improve code reliability through compile-time validation
+- **Automated Refactoring**: Schema changes automatically propagate through generated code, reducing maintenance overhead
+
+#### **🎯 Incremental Implementation Strategy**
+
+- **Modular Schema Adoption**: Selective implementation of Redfish resources based on AMT device capabilities and business requirements
+- **Progressive Feature Rollout**: Enables phased delivery of Redfish endpoints without affecting existing DMT functionality
+- **Resource Prioritization**: Focus development efforts on high-value Redfish resources (Systems, Chassis, Managers) first
+
+#### **🔍 Gap Analysis & Transparency**
+
+- **API Coverage Mapping**: Clear visibility into implemented vs. available Redfish endpoints for stakeholder communication
+- **AMT-to-Redfish Translation Documentation**: Explicit mapping between Intel AMT WS-MAN capabilities and Redfish resource models
+- **SDK Capability Gap Analysis**: Systematic identification of Intel AMT SDK (WS-MAN API) limitations compared to Redfish specification requirements, enabling targeted SDK enhancement requests
+- **Customer Communication**: Shareable OpenAPI specifications enable customers to understand exact API compliance levels and integration capabilities
 
 ### Use Cases Layer
 
