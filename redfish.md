@@ -221,6 +221,17 @@ flowchart TD
         A --- B --- C --- D --- E --- F
     end
 
+    subgraph DMTF_REDUCED["🎯 DMTF Subset(DMT Github)"]
+        A2["openapi.yaml<br/><small>Main specification</small>"]
+        B2["ServiceRoot.v1_19_0.yaml<br/><small>Service root schema</small>"]
+        C2["ComputerSystem.v1_26_0.yaml<br/><small>Systems schema</small>"]
+        D2["Chassis.v1_28_0.yaml<br/><small>Hardware chassis</small>"]
+        E2["Manager.v1_23_0.yaml<br/><small>Management controller</small>"]
+        F2["Other schemas<br/><small>Additional resources</small>"]
+
+        A2 --- B2 --- C2 --- D2 --- E2 --- F2
+    end
+
     subgraph TOOLS["🛠️ Build Tools"]
         G["swagger-cli<br/><small>Normalize and Schema merging</small>"]
         H["oapi-codegen<br/><small>Go code generator</small>"]
@@ -233,9 +244,10 @@ flowchart TD
     end
 
     %% Connections
-    DMTF -->|"Merge & Filter<br/>Relevant Schemas"| G
+    DMTF -->|"Select & Reduce<br/>Schema Set"| DMTF_REDUCED
+    DMTF_REDUCED -->|"Merge & Normalize<br/>Schemas"| G
     G -->|"Single Specification"| I
-    I -->|"Generate Go Code"| H
+    I -->|"Generate Go Code - GIN"| H
     H -->|"Types & Handlers"| J
     J -->|"Implement Logic"| K
 
@@ -246,6 +258,7 @@ flowchart TD
     classDef outputStyle fill:#fff3e0,stroke:#f57c00,stroke-width:2px
 
     class A,B,C,D,E,F dmtfStyle
+    class A2,B2,C2,D2,E2,F2 dmtfStyle
     class G,H toolStyle
     class I,J,K dmtStyle
 ```
@@ -253,8 +266,8 @@ flowchart TD
 **Workflow Steps:**
 
 1. **📥 Source**: Start with DMTF Redfish OpenAPI specifications from GitHub. Pick and modify the schema files that will be used in DMT.
-2. **🔄 Merge**: The schema files have names with versions embedded in them, for example: ServiceRoot_v1_19_0_ServiceRoot. Normalize them by removing the version information. This will ensure that the types generated in the later step do not have version names embedded in them. Use `swagger-cli` to combine relevant schemas into a single specification after normalizing the version information.
-3. **⚡ Generate**: Use `oapi-codegen` to create strongly-typed Go server code in the form of interfaces, data models, and handler stubs based on the merged OpenAPI specification.
+2. **🔄 Merge**: The schema files have names with versions embedded in them, for example: ServiceRoot_v1_19_0_ServiceRoot. Normalize the schema names by removing the version information. This will ensure that the types generated in the later step do not have version names embedded in them. Use `swagger-cli` to combine relevant schemas into a single specification after normalizing the version information.
+3. **⚡ Generate**: Use `oapi-codegen` to create strongly-typed Go `gin` server code in the form of interfaces, data models, and handler stubs based on the merged OpenAPI specification.
 4. **🏗️ Implement**: Implement the interfaces by adding the business logic for AMT device integration.
 
 #### Technical Advantages
@@ -283,7 +296,7 @@ This code generation approach provides several critical architectural and operat
 
 - **API Coverage Mapping**: Clear visibility into implemented vs. available Redfish endpoints for stakeholder communication
 - **AMT-to-Redfish Translation Documentation**: Explicit mapping between Intel AMT WS-MAN capabilities and Redfish resource models
-- **SDK Capability Gap Analysis**: Systematic identification of Intel AMT SDK (WS-MAN API) limitations compared to Redfish specification requirements, enabling targeted SDK enhancement requests
+- **SDK Capability Gap Analysis**: Systematic identification of Intel AMT SDK (WS-MAN API) limitations compared to Redfish specification requirements, enabling targeted Intel AMT SDK enhancement requests
 - **Customer Communication**: Shareable OpenAPI specifications enable customers to understand exact API compliance levels and integration capabilities
 
 ### Use Cases Layer
