@@ -53,7 +53,7 @@ Redfish organizes system resources in a hierarchical tree structure:
 
 ### Redfish in the DMT Context
 
-The **DMT** leverages Redfish to provide unified management capabilities for Intel Active Management Technology (AMT) enabled devices. This integration offers several advantages:
+The **DMT** offers Redfish as a standards-compliant management interface to provide unified access to Intel Active Management Technology (AMT) enabled devices. This integration of Redfish standards into existing DMT architecture offers several advantages:
 
 1. **Standardized Device Management** - Common API interface for all managed devices and simplified client integration for third-party tools
 2. **Enterprise Integration** - Integration with existing enterprise management tools, support for bulk operations across multiple devices, standardized reporting and monitoring capabilities
