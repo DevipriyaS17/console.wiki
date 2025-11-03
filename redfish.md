@@ -301,7 +301,7 @@ This code generation approach provides several critical architectural and operat
 
 ### Use Cases Layer
 
-TBD
+Work in Progress
 
 ### Entities Layer
 
