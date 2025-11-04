@@ -12,7 +12,7 @@
     - [Device Mapping Example](#device-mapping-example)
     - [Redfish Aggregation Workflow Example](#redfish-aggregation-workflow-example)
   - [✅ Prerequisites Summary](#-prerequisites-summary)
-- [Architecture and Design](#architecture-and-design)
+- [🏛️ Architecture and Design](#️-architecture-and-design)
   - [🏗️ Plugin Architecture Design](#️-plugin-architecture-design)
   - [🎯 Clean Architecture Integration](#-clean-architecture-integration)
     - [Core DMT Infrastructure (Shared Services)](#core-dmt-infrastructure-shared-services)
@@ -20,17 +20,7 @@
   - [📁 Redfish Module Structure](#-redfish-module-structure)
   - [🔐 Security and Authentication Integration](#-security-and-authentication-integration)
   - [⚡ Redfish OpenAPI Implementation Workflow](#-redfish-openapi-implementation-workflow)
-    - [Technical Advantages](#technical-advantages)
-      - [🔄 Schema Synchronization & Compliance](#-schema-synchronization--compliance)
-      - [📈 Development Efficiency & Maintainability](#-development-efficiency--maintainability)
-      - [🎯 Incremental Implementation Strategy](#-incremental-implementation-strategy)
-      - [🔍 Gap Analysis & Transparency](#-gap-analysis--transparency)
 - [🗺️ Redfish Resource Mapping](#️-redfish-resource-mapping)
-
-## Introduction
-
-
----
 
 ## 📖 Introduction
 
@@ -197,7 +187,7 @@ Before utilizing Redfish APIs for any AMT device:
 
 This approach ensures that **all existing DMT investments and procedures remain valuable** while providing the additional benefit of standards-compliant Redfish access to the same managed infrastructure.
 
-## Architecture and Design
+## 🏛️ Architecture and Design
 
 The DMT Console implements **Clean Architecture principles** to ensure modularity, scalability, and maintainability. The Redfish feature is architected as a **plugin-based module** that maintains strict adherence to Clean Architecture boundaries while leveraging shared infrastructure components.
 
@@ -328,34 +318,14 @@ flowchart TD
 3. **⚡ Generate**: Use `oapi-codegen` to create strongly-typed Go `gin` server code in the form of interfaces, data models, and handler stubs based on the merged OpenAPI specification.
 4. **🏗️ Implement**: Implement the interfaces by adding the business logic for AMT device integration.
 
-#### Technical Advantages
+**Technical Advantages**
 
 This code generation approach provides several critical architectural and operational benefits:
 
-#### **🔄 Schema Synchronization & Compliance**
-
-- **Guaranteed DMTF Compliance**: Auto-generated types ensure 100% adherence to official DMTF Redfish specifications, eliminating manual schema drift
-- **Version Control Integration**: Direct tracking of DMTF schema versions enables controlled upgrades and backward compatibility management
-- **Contract-First Development**: OpenAPI-driven development ensures API contracts are established before implementation, reducing integration issues
-
-#### **📈 Development Efficiency & Maintainability**
-
-- **Reduced Manual Effort**: Eliminates ~70% of boilerplate code generation, allowing developers to focus on business logic implementation
-- **Type Safety**: Strongly-typed Go interfaces prevent runtime errors and improve code reliability through compile-time validation
-- **Automated Refactoring**: Schema changes automatically propagate through generated code, reducing maintenance overhead
-
-#### **🎯 Incremental Implementation Strategy**
-
-- **Modular Schema Adoption**: Selective implementation of Redfish resources based on AMT device capabilities and business requirements
-- **Progressive Feature Rollout**: Enables phased delivery of Redfish endpoints without affecting existing DMT functionality
-- **Resource Prioritization**: Focus development efforts on high-value Redfish resources (Systems, Chassis, Managers) first
-
-#### **🔍 Gap Analysis & Transparency**
-
-- **API Coverage Mapping**: Clear visibility into implemented vs. available Redfish endpoints for stakeholder communication
-- **AMT-to-Redfish Translation Documentation**: Explicit mapping between Intel AMT WS-MAN capabilities and Redfish resource models
-- **SDK Capability Gap Analysis**: Systematic identification of Intel AMT SDK (WS-MAN API) limitations compared to Redfish specification requirements, enabling targeted Intel AMT SDK enhancement requests
-- **Customer Communication**: Shareable OpenAPI specifications enable customers to understand exact API compliance levels and integration capabilities
+- **🔄 DMTF Compliance & Version Control**: Auto-generated types ensure 100% adherence to official DMTF Redfish specifications with direct schema version tracking and contract-first development
+- **📈 Development Efficiency**: Eliminates ~70% of boilerplate code generation with strongly-typed Go interfaces that prevent runtime errors and enable automated refactoring
+- **🎯 Incremental Implementation**: Enables modular schema adoption and progressive feature rollout based on AMT device capabilities without affecting existing DMT functionality
+- **🔍 Transparency & Gap Analysis**: Provides clear API coverage mapping, AMT-to-Redfish translation documentation, and shareable OpenAPI specifications for stakeholder communication
 
 ## 🗺️ Redfish Resource Mapping
 
