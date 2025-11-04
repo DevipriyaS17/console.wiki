@@ -1,17 +1,17 @@
-# Redfish Support
+# Redfish Support in DMT Console
 
-## Table of Contents
+## 📋 Table of Contents
 
-- [Introduction](#introduction)
-  - [Key Characteristics of Redfish](#key-characteristics-of-redfish)
-  - [Redfish API Structure](#redfish-api-structure)
-  - [Redfish in the DMT Context](#redfish-in-the-dmt-context)
-- [Redfish usage from DMT](#redfish-usage-from-dmt)
-  - [Device Onboarding Prerequisite](#device-onboarding-prerequisite)
-  - [Redfish Workflow Sequence](#redfish-workflow-sequence)
+- [📖 Introduction](#-introduction)
+  - [⭐ Key Characteristics of Redfish](#-key-characteristics-of-redfish)
+  - [🔗 Redfish API Structure](#-redfish-api-structure)
+  - [🎯 Redfish in the DMT Context](#-redfish-in-the-dmt-context)
+- [⚙️ Redfish usage from DMT](#️-redfish-usage-from-dmt)
+  - [📋 Device Onboarding Prerequisite](#-device-onboarding-prerequisite)
+  - [🔄 Redfish Workflow Sequence](#-redfish-workflow-sequence)
     - [Device Mapping Example](#device-mapping-example)
     - [Redfish Aggregation Workflow Example](#redfish-aggregation-workflow-example)
-  - [Prerequisites Summary](#prerequisites-summary)
+  - [✅ Prerequisites Summary](#-prerequisites-summary)
 - [Architecture and Design](#architecture-and-design)
   - [🏗️ Plugin Architecture Design](#️-plugin-architecture-design)
   - [🎯 Clean Architecture Integration](#-clean-architecture-integration)
@@ -19,27 +19,32 @@
   - [🔧 Enhanced DMT Console Capabilities](#-enhanced-dmt-console-capabilities)
   - [📁 Redfish Module Structure](#-redfish-module-structure)
   - [🔐 Security and Authentication Integration](#-security-and-authentication-integration)
-  - [Redfish OpenAPI Implementation Workflow](#redfish-openapi-implementation-workflow)
+  - [⚡ Redfish OpenAPI Implementation Workflow](#-redfish-openapi-implementation-workflow)
     - [Technical Advantages](#technical-advantages)
       - [🔄 Schema Synchronization & Compliance](#-schema-synchronization--compliance)
       - [📈 Development Efficiency & Maintainability](#-development-efficiency--maintainability)
       - [🎯 Incremental Implementation Strategy](#-incremental-implementation-strategy)
       - [🔍 Gap Analysis & Transparency](#-gap-analysis--transparency)
-- [Redfish Resource Mapping](#redfish-resource-mapping)
+- [🗺️ Redfish Resource Mapping](#️-redfish-resource-mapping)
 
 ## Introduction
 
-**[Redfish](https://www.dmtf.org/standards/redfish)** is a modern, REST-based API standard developed by the **Distributed Management Task Force (DMTF)** for managing servers, storage systems, networking equipment, and other computing infrastructure. It provides a secure, scalable approach to systems management that replaces older protocols like IPMI (Intelligent Platform Management Interface) and traditional proprietary management interfaces.
 
-### Key Characteristics of Redfish
+---
+
+## 📖 Introduction
+
+The Redfish API is a modern, RESTful interface designed for out-of-band management of servers and data center infrastructure. Developed by the Distributed Management Task Force (DMTF), Redfish provides a standardized approach to hardware management that addresses the limitations of legacy protocols.
+
+### ⭐ Key Characteristics of Redfish
 
 1. RESTful Architecture - Uses standard HTTP/HTTPS methods (GET, POST, PATCH, DELETE)
 1. Standardized Data Models - Common schema for representing hardware components with consistent naming conventions across vendors and well-defined resource relationships.
 1. Security-First Design - Built-in authentication and authorization mechanisms, HTTPS/TLS encryption for all communications, Role-based access control (RBAC) and Event-driven security notifications
 
-### Redfish API Structure
+### 🔗 Redfish API Structure
 
-Redfish organizes system resources in a hierarchical tree structure:
+The Redfish API follows a hierarchical resource model organized around well-defined endpoints:
 
 ```text
 /redfish/v1/                             # Service Root
@@ -58,7 +63,7 @@ Redfish organizes system resources in a hierarchical tree structure:
 └── UpdateService/                       # Firmware Updates
 ```
 
-### Redfish in the DMT Context
+### 🎯 Redfish in the DMT Context
 
 The **DMT** offers Redfish as a standards-compliant management interface to provide unified access to Intel Active Management Technology (AMT) enabled devices. This integration of Redfish standards into existing DMT architecture offers several advantages:
 
@@ -66,11 +71,11 @@ The **DMT** offers Redfish as a standards-compliant management interface to prov
 2. **Enterprise Integration** - Integration with existing enterprise management tools, support for bulk operations across multiple devices, standardized reporting and monitoring capabilities
 3. **Future-Proof Architecture** - Built on industry standards that continue to evolve, support for emerging hardware features through schema extensions, compatibility with next-generation management tools
 
-## Redfish usage from DMT
+## ⚙️ Redfish usage from DMT
 
 The DMT Console exposes **Redfish APIs as additional endpoints** alongside the existing DMT REST APIs, effectively acting as a **Redfish Aggregator** for all Intel Active Management Technology (AMT) enabled devices under its management. This architecture provides a standardized Redfish interface while maintaining backward compatibility with existing DMT workflows.
 
-### Device Onboarding Prerequisite
+### 📋 Device Onboarding Prerequisite
 
 > **Important**: Before a device can be accessed via Redfish APIs, it **must be onboarded** to the DMT Console using existing DMT procedures as described in the [DMT Enterprise Device Activation, Addition](https://device-management-toolkit.github.io/docs/2.28/GetStarted/Enterprise/activateDevice/).
 
@@ -87,7 +92,7 @@ Both API sets operate on the same underlying device infrastructure, with DMT ser
 - **Proxies** Redfish requests to appropriate AMT devices
 - **Maintains** consistent authentication and authorization across both API sets
 
-### Redfish Workflow Sequence
+### 🔄 Redfish Workflow Sequence
 
 The following sequence diagram illustrates the generic workflow for any Redfish API request through the DMT Console aggregator:
 
@@ -178,7 +183,7 @@ sequenceDiagram
     DMT-->>Client: Redfish Systems Collection
 ```
 
-### **Prerequisites Summary**
+### ✅ **Prerequisites Summary**
 
 Before utilizing Redfish APIs for any AMT device:
 
@@ -257,7 +262,7 @@ The Redfish plugin leverages DMT's existing security infrastructure:
 
 Detailed authentication and authorization are documented in **[Redfish Authorization and Authentication support in DMT](redfish-authx)**.
 
-### Redfish OpenAPI Implementation Workflow
+### ⚡ Redfish OpenAPI Implementation Workflow
 
 The Redfish Controller will leverage the OpenAPI specification for DMTF Redfish schemas as available in the DMTF GitHub repository here: [Redfish OpenAPI Specification v2025.3](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>). This GitHub repository is tagged with releases, and the latest one is 2025.3 released around October 21st, 2025. The [openapi](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>) folder consists of multiple Redfish schema files, from DSP8010, in OpenAPI YAML format. The workflow that would be followed is described here:
 
@@ -352,7 +357,7 @@ This code generation approach provides several critical architectural and operat
 - **SDK Capability Gap Analysis**: Systematic identification of Intel AMT SDK (WS-MAN API) limitations compared to Redfish specification requirements, enabling targeted Intel AMT SDK enhancement requests
 - **Customer Communication**: Shareable OpenAPI specifications enable customers to understand exact API compliance levels and integration capabilities
 
-## Redfish Resource Mapping
+## 🗺️ Redfish Resource Mapping
 
 The following table provides a comprehensive overview of each Redfish resource type implemented within the DMT Console. Each resource type links to documentation covering implementation specifics and capabilities.
 
