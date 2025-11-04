@@ -13,11 +13,18 @@
     - [Redfish Aggregation Workflow Example](#redfish-aggregation-workflow-example)
   - [Prerequisites Summary](#prerequisites-summary)
 - [Architecture and Design](#architecture-and-design)
-  - [Controllers Layer](#controllers-layer)
-    - [Redfish OpenAPI Implementation Workflow](#redfish-openapi-implementation-workflow)
+  - [🏗️ Plugin Architecture Design](#️-plugin-architecture-design)
+  - [🎯 Clean Architecture Integration](#-clean-architecture-integration)
+    - [Core DMT Infrastructure (Shared Services)](#core-dmt-infrastructure-shared-services)
+  - [🔧 Enhanced DMT Console Capabilities](#-enhanced-dmt-console-capabilities)
+  - [📁 Redfish Module Structure](#-redfish-module-structure)
+  - [🔐 Security and Authentication Integration](#-security-and-authentication-integration)
+  - [Redfish OpenAPI Implementation Workflow](#redfish-openapi-implementation-workflow)
     - [Technical Advantages](#technical-advantages)
-  - [Use Cases Layer](#use-cases-layer)
-  - [Entities Layer](#entities-layer)
+      - [🔄 Schema Synchronization & Compliance](#-schema-synchronization--compliance)
+      - [📈 Development Efficiency & Maintainability](#-development-efficiency--maintainability)
+      - [🎯 Incremental Implementation Strategy](#-incremental-implementation-strategy)
+      - [🔍 Gap Analysis & Transparency](#-gap-analysis--transparency)
 - [Redfish Resource Mapping](#redfish-resource-mapping)
 
 ## Introduction
@@ -187,24 +194,70 @@ This approach ensures that **all existing DMT investments and procedures remain 
 
 ## Architecture and Design
 
-DMT Console implementation follows the clean architecture principles to ensure modularity, scalability, and maintainability. The Redfish support is integrated into the DMT architectural layers (or circles) as follows:
+The DMT Console implements **Clean Architecture principles** to ensure modularity, scalability, and maintainability. The Redfish feature is architected as a **plugin-based module** that maintains strict adherence to Clean Architecture boundaries while leveraging shared infrastructure components.
 
-### Controllers Layer
+### 🏗️ Plugin Architecture Design
 
-The Controllers layer will be extended to support Redfish API endpoints under the `/redfish/v1` namespace.
+The Redfish implementation follows a **modular plugin pattern** that provides:
 
-**Component**: Redfish Controller
+1. **🔌 Loose Coupling**: Redfish module operates independently while consuming shared services
+2. **🔄 Hot-swappable Components**: Enable/disable Redfish support without affecting core DMT functionality
+3. **📦 Future Modularity**: Facilitates potential extraction to separate repository while maintaining interface contracts
+4. **🛡️ Dependency Isolation**: Clear boundaries between Redfish-specific and core DMT components
 
-- **Responsibility**: Processes incoming Redfish API requests
-- **Functions**:
-  - Request validation and parsing
-  - Authentication and authorization enforcement for all the Redfish endpoints
-  - Delegation to appropriate use case handlers
-  - Response formatting according to DMTF Redfish specifications
+### 🎯 Clean Architecture Integration
 
-Detailed authentication and authorization design specifications are documented in **[Redfish Authorization and Authentication support in DMT](redfish-authx)**.
+#### **Core DMT Infrastructure (Shared Services)**
 
-#### Redfish OpenAPI Implementation Workflow
+- **Configuration Management**: YAML-based configuration with environment variable overrides
+- **Authentication & Authorization**: JWT-based session management and RBAC
+- **Logging Infrastructure**: Structured logging with configurable levels
+- **Database Abstraction**: Repository pattern with transaction management
+- **Middleware Pipeline**: CORS, rate limiting, request validation, and monitoring
+
+### 🔧 Enhanced DMT Console Capabilities
+
+To support the plugin architecture, the core DMT Console will be enhanced with:
+
+- Dynamic Endpoint Registration
+- Shared Services Injection
+- Plugin Lifecycle Management
+  - **Initialization**: Load and configure Redfish plugin during startup
+  - **Registration**: Register Redfish endpoints under `/redfish/v1` namespace
+  - **Graceful Shutdown**: Coordinated shutdown with core DMT services
+
+### 📁 Redfish Module Structure
+
+The Redfish implementation is organized as a **self-contained module** within the DMT Console repository, following Clean Architecture principles and Go module conventions
+
+```bash
+redfish/
+├── openapi/
+│   ├── dmtf              # Modified DMTF api specifications according to paths and components supported
+│   ├── merged            # Merged DMTF api specification into a single file
+│   └── infra             # Scripts, Makefile to support the openapi generation
+├── internal/
+│   ├── entity            # New entities added to support Redfish API
+│   ├── usecase           # New usecases added to support Redfish API
+│   └── controller        # Controllers implementing the Redfish endpoints under the `/redfish/v1` namespace
+│       └── http/
+│           └── v1/
+│               ├── generated/    # Auto-generated code for the types and gin server interface of the Redfish APIs
+│               ├── handler/      # Handlers implementing the Redfish resources
+│               └── middleware/   # New middleware added to support Redfish API ex: HTTP basic auth
+└── Existing Folders of DMT Console controller/use-cases/entities Plugin/middleware(logger, configuration, JWT authenticated, Database)
+```
+
+### 🔐 Security and Authentication Integration
+
+The Redfish plugin leverages DMT's existing security infrastructure:
+
+- **🔒 TLS Encryption**: Utilizes DMT's certificate management for secure communications
+- **📊 Audit Logging**: Integrates with DMT's audit trail for compliance tracking
+
+Detailed authentication and authorization are documented in **[Redfish Authorization and Authentication support in DMT](redfish-authx)**.
+
+### Redfish OpenAPI Implementation Workflow
 
 The Redfish Controller will leverage the OpenAPI specification for DMTF Redfish schemas as available in the DMTF GitHub repository here: [Redfish OpenAPI Specification v2025.3](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>). This GitHub repository is tagged with releases, and the latest one is 2025.3 released around October 21st, 2025. The [openapi](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>) folder consists of multiple Redfish schema files, from DSP8010, in OpenAPI YAML format. The workflow that would be followed is described here:
 
@@ -299,15 +352,7 @@ This code generation approach provides several critical architectural and operat
 - **SDK Capability Gap Analysis**: Systematic identification of Intel AMT SDK (WS-MAN API) limitations compared to Redfish specification requirements, enabling targeted Intel AMT SDK enhancement requests
 - **Customer Communication**: Shareable OpenAPI specifications enable customers to understand exact API compliance levels and integration capabilities
 
-### Use Cases Layer
-
-Work in Progress
-
-### Entities Layer
-
-TBD
-
-### Redfish Resource Mapping
+## Redfish Resource Mapping
 
 The following table provides a comprehensive overview of each Redfish resource type implemented within the DMT Console. Each resource type links to documentation covering implementation specifics and capabilities.
 
