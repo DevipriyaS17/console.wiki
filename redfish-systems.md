@@ -32,7 +32,6 @@
   - [GET /redfish/v1/Systems/{device-guid}/Certificates - Certificates Collection Endpoint](#get-redfishv1systemsdevice-guidcertificates---certificates-collection-endpoint)
   - [GET /redfish/v1/Systems/{device-guid}/OperatingSystem - Operating System Information Endpoint](#get-redfishv1systemsdevice-guidoperatingsystem---operating-system-information-endpoint)
   - [Error Responses](#error-responses)
-  - [Error Responses](#error-responses)
 
 ## Overview
 
@@ -98,9 +97,9 @@ The implemented endpoints follow a consistent architecture pattern:
 | @odata.id | Collection | Static: "/redfish/v1/Systems" | N/A (Static) | ✅ Implemented |
 | Name | Collection | Static: "Computer System Collection" | N/A (Static) | ✅ Implemented |
 | Description | Collection | Static: "Collection of Computer Systems" | N/A (Static) | ✅ Implemented |
-| Members@odata.count | Collection | Device count from database | [`devices.Get()`](/console/internal/usecase/devices/repo.go#L31) | ✅ Implemented |
-| Members | Collection | Array of device references | [`devices.Get()`](/console/internal/usecase/devices/repo.go#L31) | ✅ Implemented |
-| Members.@odata.id | Collection | "/redfish/v1/Systems/{device-guid}" | [`devices.Get()`](/console/internal/usecase/devices/repo.go#L31) | ✅ Implemented |
+| Members@odata.count | Collection | Device count from database | [`devices.Get()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L31) | ✅ Implemented |
+| Members | Collection | Array of device references | [`devices.Get()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L31) | ✅ Implemented |
+| Members.@odata.id | Collection | "/redfish/v1/Systems/{device-guid}" | [`devices.Get()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L31) | ✅ Implemented |
 
 **Redfish Specification**: [ComputerSystemCollection Schema](https://redfish.dmtf.org/schemas/v1/ComputerSystemCollection.json)
 
@@ -119,30 +118,30 @@ The implemented endpoints follow a consistent architecture pattern:
 |:--------------|:---------|:-----------|:------------------|:-------|
 | @odata.type | System | Static: "#ComputerSystem.v1_5_0.ComputerSystem" | N/A (Static) | ✅ Implemented |
 | @odata.id | System | Static: "/redfish/v1/Systems/{device-guid}" | N/A (Static) | ✅ Implemented |
-| Id | System | Device GUID from database | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| Name | System | CIM_ComputerSystem.Name | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| Description | System | CIM_ComputerSystem.Description | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Id | System | Device GUID from database | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Name | System | CIM_ComputerSystem.Name | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Description | System | CIM_ComputerSystem.Description | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
 | SystemType | System | Static: "Physical" | N/A (Static) | ✅ Implemented |
-| AssetTag | System | CIM_ComputerSystem.AssetTag | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ⚠️ AMT Limited |
-| Manufacturer | System | CIM_ComputerSystem.Manufacturer | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| Model | System | CIM_ComputerSystem.Model | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| SerialNumber | System | CIM_ComputerSystem.SerialNumber | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| PartNumber | System | CIM_ComputerSystem.PartNumber | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ⚠️ AMT Limited |
-| UUID | System | CIM_ComputerSystem.UUID | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| HostName | System | CIM_ComputerSystem.DNSHostName | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| PowerState | Power | CIM_AssociatedPowerManagementService.PowerState | [`devices.GetPowerState()`](/console/internal/usecase/devices/power.go#L120) | ✅ Implemented |
-| BiosVersion | BIOS | CIM_BIOSElement.Version | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| ProcessorSummary.Count | Processor | CIM_Processor.Enumerate().Count | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| ProcessorSummary.Model | Processor | CIM_Processor.Family | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| MemorySummary.TotalSystemMemoryGiB | Memory | CIM_PhysicalMemory.TotalWidth | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| Status.State | Status | CIM_ComputerSystem.EnabledState | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| Status.Health | Status | CIM_ComputerSystem.HealthState | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| Boot.BootSourceOverrideEnabled | Boot | AMT_BootSettingData.BootSourceOverrideEnabled | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| Boot.BootSourceOverrideTarget | Boot | AMT_BootSettingData.BootSourceOverrideTarget | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
-| Boot.UefiTargetBootSourceOverride | Boot | AMT_BootSettingData.UefiTargetBootSourceOverride | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ⚠️ AMT Limited |
+| AssetTag | System | CIM_ComputerSystem.AssetTag | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ⚠️ AMT Limited |
+| Manufacturer | System | CIM_ComputerSystem.Manufacturer | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Model | System | CIM_ComputerSystem.Model | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| SerialNumber | System | CIM_ComputerSystem.SerialNumber | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| PartNumber | System | CIM_ComputerSystem.PartNumber | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ⚠️ AMT Limited |
+| UUID | System | CIM_ComputerSystem.UUID | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| HostName | System | CIM_ComputerSystem.DNSHostName | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| PowerState | Power | CIM_AssociatedPowerManagementService.PowerState | [`devices.GetPowerState()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/power.go#L120) | ✅ Implemented |
+| BiosVersion | BIOS | CIM_BIOSElement.Version | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| ProcessorSummary.Count | Processor | CIM_Processor.Enumerate().Count | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| ProcessorSummary.Model | Processor | CIM_Processor.Family | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| MemorySummary.TotalSystemMemoryGiB | Memory | CIM_PhysicalMemory.TotalWidth | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Status.State | Status | CIM_ComputerSystem.EnabledState | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Status.Health | Status | CIM_ComputerSystem.HealthState | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Boot.BootSourceOverrideEnabled | Boot | AMT_BootSettingData.BootSourceOverrideEnabled | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Boot.BootSourceOverrideTarget | Boot | AMT_BootSettingData.BootSourceOverrideTarget | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Boot.UefiTargetBootSourceOverride | Boot | AMT_BootSettingData.UefiTargetBootSourceOverride | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ⚠️ AMT Limited |
 | Actions | Actions | Static action references | N/A (Static) | ✅ Implemented |
-| Links.Chassis | Links | CIM_SystemPackaging.Antecedent | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ❌ Not Available |
-| Links.ManagedBy | Links | CIM_ServiceAccessPoint.SystemElement | [`devices.GetByID()`](/console/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
+| Links.Chassis | Links | CIM_SystemPackaging.Antecedent | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ❌ Not Available |
+| Links.ManagedBy | Links | CIM_ServiceAccessPoint.SystemElement | [`devices.GetByID()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/repo.go#L65) | ✅ Implemented |
 
 **Redfish Specification**: [ComputerSystem Schema](https://redfish.dmtf.org/schemas/v1/ComputerSystem.json)
 
@@ -160,13 +159,13 @@ The implemented endpoints follow a consistent architecture pattern:
 
 | Property Name | Category | CIM Object | Use Case Function | Status |
 |:--------------|:---------|:-----------|:------------------|:-------|
-| ResetType | Action | CIM_PowerManagementService.RequestedPowerState | [`devices.SendPowerAction()`](/console/internal/usecase/devices/power.go#L45) | ✅ Implemented |
-| ResetType: "On" | Power | CIM_PowerManagementService.PowerOn | [`devices.SendPowerAction()`](/console/internal/usecase/devices/power.go#L45) | ✅ Implemented |
-| ResetType: "ForceOff" | Power | CIM_PowerManagementService.PowerOff | [`devices.SendPowerAction()`](/console/internal/usecase/devices/power.go#L45) | ✅ Implemented |
-| ResetType: "ForceRestart" | Power | CIM_PowerManagementService.PowerCycle | [`devices.SendPowerAction()`](/console/internal/usecase/devices/power.go#L45) | ✅ Implemented |
-| ResetType: "PowerCycle" | Power | CIM_PowerManagementService.PowerCycle | [`devices.SendPowerAction()`](/console/internal/usecase/devices/power.go#L45) | ✅ Implemented |
-| ResetType: "GracefulShutdown" | Power | AMT_RemoteControlService.RequestSystemStateChange | [`devices.SendPowerAction()`](/console/internal/usecase/devices/power.go#L45) | ✅ Implemented |
-| ResetType: "GracefulRestart" | Power | AMT_RemoteControlService.RequestSystemStateChange | [`devices.SendPowerAction()`](/console/internal/usecase/devices/power.go#L45) | ✅ Implemented |
+| ResetType | Action | CIM_PowerManagementService.RequestedPowerState | [`devices.SendPowerAction()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/power.go#L45) | ✅ Implemented |
+| ResetType: "On" | Power | CIM_PowerManagementService.PowerOn | [`devices.SendPowerAction()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/power.go#L45) | ✅ Implemented |
+| ResetType: "ForceOff" | Power | CIM_PowerManagementService.PowerOff | [`devices.SendPowerAction()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/power.go#L45) | ✅ Implemented |
+| ResetType: "ForceRestart" | Power | CIM_PowerManagementService.PowerCycle | [`devices.SendPowerAction()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/power.go#L45) | ✅ Implemented |
+| ResetType: "PowerCycle" | Power | CIM_PowerManagementService.PowerCycle | [`devices.SendPowerAction()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/power.go#L45) | ✅ Implemented |
+| ResetType: "GracefulShutdown" | Power | AMT_RemoteControlService.RequestSystemStateChange | [`devices.SendPowerAction()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/power.go#L45) | ✅ Implemented |
+| ResetType: "GracefulRestart" | Power | AMT_RemoteControlService.RequestSystemStateChange | [`devices.SendPowerAction()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/power.go#L45) | ✅ Implemented |
 | @Redfish.AllowableValues | Action | Static list of supported reset types | N/A (Static) | ✅ Implemented |
 
 **Redfish Specification**: [ComputerSystem Schema - Reset Action](https://redfish.dmtf.org/schemas/v1/ComputerSystem.json)
@@ -188,9 +187,9 @@ The implemented endpoints follow a consistent architecture pattern:
 | @odata.id | Collection | Static: "/redfish/v1/Systems/{device-guid}/FirmwareInventory" | N/A (Static) | ✅ Implemented |
 | Name | Collection | Static: "Firmware Inventory Collection" | N/A (Static) | ✅ Implemented |
 | Description | Collection | Static: "Collection of Firmware for this System" | N/A (Static) | ✅ Implemented |
-| Members@odata.count | Collection | AMT_SoftwareIdentity.Enumerate().Count | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Members | Collection | Array of firmware component references | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Members.@odata.id | Collection | "/redfish/v1/Systems/{device-guid}/FirmwareInventory/{id}" | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Members@odata.count | Collection | AMT_SoftwareIdentity.Enumerate().Count | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Members | Collection | Array of firmware component references | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Members.@odata.id | Collection | "/redfish/v1/Systems/{device-guid}/FirmwareInventory/{id}" | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
 
 **Redfish Specification**: [SoftwareInventoryCollection Schema](https://redfish.dmtf.org/schemas/v1/SoftwareInventoryCollection.json)
 
@@ -210,18 +209,18 @@ The implemented endpoints follow a consistent architecture pattern:
 |:--------------|:---------|:-----------|:------------------|:-------|
 | @odata.type | Firmware | Static: "#SoftwareInventory.v1_1_0.SoftwareInventory" | N/A (Static) | ✅ Implemented |
 | @odata.id | Firmware | Static: "/redfish/v1/Systems/{device-guid}/FirmwareInventory/{id}" | N/A (Static) | ✅ Implemented |
-| Id | Firmware | AMT_SoftwareIdentity.InstanceID | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Name | Firmware | AMT_SoftwareIdentity.ElementName | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Description | Firmware | AMT_SoftwareIdentity.Description | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Version | Firmware | AMT_SoftwareIdentity.VersionString | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Updateable | Firmware | AMT_SoftwareIdentity.IsEntity | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Status.State | Status | AMT_SoftwareIdentity.HealthState | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Status.Health | Status | AMT_SoftwareIdentity.OperationalStatus | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| Manufacturer | Firmware | AMT_SoftwareIdentity.Manufacturer | [`devices.GetHardwareInfo()`](/console/internal/usecase/devices/info.go#L62) | ⚠️ AMT Limited |
-| ReleaseDate | Firmware | AMT_SoftwareIdentity.ReleaseDate | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ⚠️ AMT Limited |
-| SoftwareId | Firmware | AMT_SoftwareIdentity.SoftwareElementID | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ✅ Implemented |
-| LowestSupportedVersion | Firmware | AMT_SoftwareIdentity.MinimumVersion | [`devices.GetVersion()`](/console/internal/usecase/devices/info.go#L14) | ❌ Not Available |
-| UefiDevicePaths | Firmware | CIM_SoftwareElement.DevicePath | [`devices.GetHardwareInfo()`](/console/internal/usecase/devices/info.go#L62) | ❌ Not Available |
+| Id | Firmware | AMT_SoftwareIdentity.InstanceID | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Name | Firmware | AMT_SoftwareIdentity.ElementName | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Description | Firmware | AMT_SoftwareIdentity.Description | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Version | Firmware | AMT_SoftwareIdentity.VersionString | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Updateable | Firmware | AMT_SoftwareIdentity.IsEntity | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Status.State | Status | AMT_SoftwareIdentity.HealthState | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Status.Health | Status | AMT_SoftwareIdentity.OperationalStatus | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| Manufacturer | Firmware | AMT_SoftwareIdentity.Manufacturer | [`devices.GetHardwareInfo()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L62) | ⚠️ AMT Limited |
+| ReleaseDate | Firmware | AMT_SoftwareIdentity.ReleaseDate | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ⚠️ AMT Limited |
+| SoftwareId | Firmware | AMT_SoftwareIdentity.SoftwareElementID | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ✅ Implemented |
+| LowestSupportedVersion | Firmware | AMT_SoftwareIdentity.MinimumVersion | [`devices.GetVersion()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L14) | ❌ Not Available |
+| UefiDevicePaths | Firmware | CIM_SoftwareElement.DevicePath | [`devices.GetHardwareInfo()`](https://github.com/DevipriyaS17/console/blob/main/internal/usecase/devices/info.go#L62) | ❌ Not Available |
 
 **Redfish Specification**: [SoftwareInventory Schema](https://redfish.dmtf.org/schemas/v1/SoftwareInventory.json)
 
