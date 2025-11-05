@@ -2,16 +2,21 @@
 
 ## Table of Contents
 
-- [Category - Device-Specific](#category---device-specific)
 - [Overview](#overview)
+  - [References](#references)
+- [Implementation Guidelines](#implementation-guidelines)
 - [URIs - Supported](#uris---supported)
-  - [Implementation Architecture](#implementation-architecture)
-  - [GET /redfish/v1/Systems - Systems Collection Endpoint](#get-redfishv1systems---systems-collection-endpoint)
-  - [GET /redfish/v1/Systems/{device-guid} - Individual System Endpoint](#get-redfishv1systemsdevice-guid---individual-system-endpoint)
-  - [POST /redfish/v1/Systems/{device-guid}/Actions/ComputerSystem.Reset - System Reset Action](#post-redfishv1systemsdevice-guidactionscomputersystemreset---system-reset-action)
-  - [GET /redfish/v1/Systems/{device-guid}/FirmwareInventory - Firmware Inventory Collection](#get-redfishv1systemsdevice-guidfirmwareinventory---firmware-inventory-collection)
-  - [GET /redfish/v1/Systems/{device-guid}/FirmwareInventory/{firmwareId} - Individual Firmware Item](#get-redfishv1systemsdevice-guidfirmwareinventoryfirmwareid---individual-firmware-item)
   - [Status Indicators](#status-indicators)
+  - [GET /redfish/v1/Systems - Systems Collection Endpoint](#get-redfishv1systems---systems-collection-endpoint)
+    - [Property Mapping](#property-mapping)
+  - [GET /redfish/v1/Systems/{device-guid} - Individual System Endpoint](#get-redfishv1systemsdevice-guid---individual-system-endpoint)
+    - [Property Mapping](#property-mapping-1)
+  - [POST /redfish/v1/Systems/{device-guid}/Actions/ComputerSystem.Reset - System Reset Action](#post-redfishv1systemsdevice-guidactionscomputersystemreset---system-reset-action)
+    - [Property Mapping](#property-mapping-2)
+  - [GET /redfish/v1/Systems/{device-guid}/FirmwareInventory - Firmware Inventory Collection](#get-redfishv1systemsdevice-guidfirmwareinventory---firmware-inventory-collection)
+    - [Property Mapping](#property-mapping-3)
+  - [GET /redfish/v1/Systems/{device-guid}/FirmwareInventory/{firmwareId} - Individual Firmware Item](#get-redfishv1systemsdevice-guidfirmwareinventoryfirmwareid---individual-firmware-item)
+    - [Property Mapping](#property-mapping-4)
 - [URIs - Not Supported](#uris---not-supported)
 - [URIs - To be Analysed](#uris---to-be-analysed)
   - [GET /redfish/v1/Systems/{device-guid}/Processors - Processors Collection Endpoint](#get-redfishv1systemsdevice-guidprocessors---processors-collection-endpoint)
@@ -38,6 +43,7 @@
 The Systems resource represents computer or system instances in the Redfish data model, providing comprehensive information about the software-visible resources and computing capabilities of managed devices. This resource is device-specific and handles the aggregation of processor, memory, storage, and network data from Intel Active Management Technology (AMT) enabled devices.
 
 **Endpoint Overview:**
+
 - **Systems Collection** - Retrieves all managed computer systems in the service
 - **Individual System** - Provides detailed system information including hardware specs, power state, and boot configuration
 - **System Reset Action** - Performs power operations like reset, power on/off, and graceful shutdown/restart
@@ -61,11 +67,9 @@ The Systems resource represents computer or system instances in the Redfish data
 - **Certificates Collection** - Manages system certificates for device identity and attestation
 - **Operating System Information** - Provides host operating system details including version and kernel information
 
-## URIs - Supported
+### References
 
-This section lists the Redfish Systems URIs that are currently supported and implemented by the DMT console application.
-
-### Implementation Architecture
+## Implementation Guidelines
 
 The implemented endpoints follow a consistent architecture pattern:
 
@@ -76,10 +80,23 @@ The implemented endpoints follow a consistent architecture pattern:
 5. **Error Handling**: Consistent error propagation and logging
 
 **Integration Patterns:**
+
 - **System Collection**: Database-only operation for device enumeration
 - **System Instance**: WS-Man client + multiple CIM operations for comprehensive system data
 - **Power Actions**: WS-Man client + power management service calls with validation
 - **Firmware Inventory**: WS-Man client + AMT software identity operations
+
+## URIs - Supported
+
+This section lists the Redfish Systems URIs that are currently supported and implemented by the DMT console application.
+
+### Status Indicators
+
+The property mapping tables use the following status indicators:
+
+- **✅ Can be supported**: Property can be fully implemented and supported through the DMT console application
+- **⚠️ AMT Limitation**: Property has limitations due to Intel AMT capabilities or WS-Man CIM implementation constraints
+- **❌ Not applicable**: Property is not applicable for the kind of devices that are managed by DMT console
 
 ### GET /redfish/v1/Systems - Systems Collection Endpoint
 
@@ -98,8 +115,6 @@ The implemented endpoints follow a consistent architecture pattern:
 | Members@odata.count | Collection | Device count from database | devices.Get() | ✅ Can be supported |
 | Members | Collection | Array of device references | devices.Get() | ✅ Can be supported |
 | Members.@odata.id | Collection | "/redfish/v1/Systems/{device-guid}" | devices.Get() | ✅ Can be supported |
-
-**Redfish Specification**: [ComputerSystemCollection Schema](https://redfish.dmtf.org/schemas/v1/ComputerSystemCollection.json)
 
 ### GET /redfish/v1/Systems/{device-guid} - Individual System Endpoint
 
@@ -139,7 +154,6 @@ The implemented endpoints follow a consistent architecture pattern:
 | Links.Chassis | Links | CIM_SystemPackaging.Antecedent | devices.GetByID() | ❌ Not applicable |
 | Links.ManagedBy | Links | CIM_ServiceAccessPoint.SystemElement | devices.GetByID() | ✅ Can be supported |
 
-**Redfish Specification**: [ComputerSystem Schema](https://redfish.dmtf.org/schemas/v1/ComputerSystem.json)
 
 ### POST /redfish/v1/Systems/{device-guid}/Actions/ComputerSystem.Reset - System Reset Action
 
@@ -162,7 +176,6 @@ The implemented endpoints follow a consistent architecture pattern:
 | ResetType: "GracefulRestart" | Power | AMT_RemoteControlService.RequestSystemStateChange | devices.SendPowerAction() | ✅ Can be supported |
 | @Redfish.AllowableValues | Action | Static list of supported reset types | N/A (Static) | ✅ Can be supported |
 
-**Redfish Specification**: [ComputerSystem Schema - Reset Action](https://redfish.dmtf.org/schemas/v1/ComputerSystem.json)
 
 ### GET /redfish/v1/Systems/{device-guid}/FirmwareInventory - Firmware Inventory Collection
 
@@ -183,7 +196,6 @@ The implemented endpoints follow a consistent architecture pattern:
 | Members | Collection | Array of firmware component references | devices.GetVersion() | ✅ Can be supported |
 | Members.@odata.id | Collection | "/redfish/v1/Systems/{device-guid}/FirmwareInventory/{id}" | devices.GetVersion() | ✅ Can be supported |
 
-**Redfish Specification**: [SoftwareInventoryCollection Schema](https://redfish.dmtf.org/schemas/v1/SoftwareInventoryCollection.json)
 
 ### GET /redfish/v1/Systems/{device-guid}/FirmwareInventory/{firmwareId} - Individual Firmware Item
 
@@ -212,15 +224,7 @@ The implemented endpoints follow a consistent architecture pattern:
 | LowestSupportedVersion | Firmware | AMT_SoftwareIdentity.MinimumVersion | devices.GetVersion() | ❌ Not applicable |
 | UefiDevicePaths | Firmware | CIM_SoftwareElement.DevicePath | devices.GetHardwareInfo() | ❌ Not applicable |
 
-**Redfish Specification**: [SoftwareInventory Schema](https://redfish.dmtf.org/schemas/v1/SoftwareInventory.json)
 
-### Status Indicators
-
-The property mapping tables use the following status indicators:
-
-- **✅ Can be supported**: Property can be fully implemented and supported through the DMT console application
-- **⚠️ AMT Limitation**: Property has limitations due to Intel AMT capabilities or WS-Man CIM implementation constraints
-- **❌ Not applicable**: Property is not applicable or cannot be supported in the current AMT architecture
 
 ## URIs - Not Supported
 
