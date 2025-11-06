@@ -33,6 +33,27 @@
   - [GET /redfish/v1/Systems/{device-guid}/PCIeFunctions - PCIe Functions Collection Endpoint](#get-redfishv1systemsdevice-guidpciefunctions---pcie-functions-collection-endpoint)
   - [GET /redfish/v1/Systems/{device-guid}/GraphicsControllers - Graphics Controllers Collection Endpoint](#get-redfishv1systemsdevice-guidgraphicscontrollers---graphics-controllers-collection-endpoint)
   - [GET /redfish/v1/Systems/{device-guid}/FabricAdapters - Fabric Adapters Collection Endpoint](#get-redfishv1systemsdevice-guidfabricadapters---fabric-adapters-collection-endpoint)
+  - [GET /redfish/v1/Systems/{device-guid}/USBControllers - USB Controllers Collection Endpoint](#get-redfishv1systemsdevice-guidusbcontrollers---usb-controllers-collection-endpoint)
+  - [GET /redfish/v1/Systems/{device-guid}/VirtualMedia - Virtual Media Collection Endpoint](#get-redfishv1systemsdevice-guidvirtualmedia---virtual-media-collection-endpoint)
+  - [POST /redfish/v1/Systems/{device-guid}/VirtualMedia/{VirtualMediaId}/Actions/VirtualMedia.InsertMedia - Insert Virtual Media Action](#post-redfishv1systemsdevice-guidvirtualmediavirtualmediaidactionsvirtualmediainsertmedia---insert-virtual-media-action)
+  - [POST /redfish/v1/Systems/{device-guid}/VirtualMedia/{VirtualMediaId}/Actions/VirtualMedia.EjectMedia - Eject Virtual Media Action](#post-redfishv1systemsdevice-guidvirtualmediavirtualmediaidactionsvirtualmediaejectmedia---eject-virtual-media-action)
+  - [GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/Actions/Memory.DisablePassphrase - Disable Memory Passphrase Action](#get-redfishv1systemsdevice-guidmemorymemoryidactionsmemory-disablepassphrase---disable-memory-passphrase-action)
+  - [GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/Actions/Memory.SetPassphrase - Set Memory Passphrase Action](#get-redfishv1systemsdevice-guidmemorymemoryidactionsmemorysetpassphrase---set-memory-passphrase-action)
+  - [GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/Actions/Memory.SecureEraseUnit - Secure Erase Memory Unit Action](#get-redfishv1systemsdevice-guidmemorymemoryidactionsmemory-secureeraseunit---secure-erase-memory-unit-action)
+  - [GET /redfish/v1/Systems/{device-guid}/Storage/{StorageId}/Actions/Storage.SetEncryptionKey - Set Storage Encryption Key Action](#get-redfishv1systemsdevice-guidstoragestorageidactionsstoragesetencryptionkey---set-storage-encryption-key-action)
+  - [GET /redfish/v1/Systems/{device-guid}/Processors/{ProcessorId}/OperatingConfigs - Processor Operating Configurations Collection](#get-redfishv1systemsdevice-guidprocessorsprocessoridoperatingconfigs---processor-operating-configurations-collection)
+  - [GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/DeviceLog - Memory Device Log Service Endpoint](#get-redfishv1systemsdevice-guidmemorymemoryiddevicelog---memory-device-log-service-endpoint)
+  - [GET /redfish/v1/Systems/{device-guid}/NetworkInterfaces/{NetworkInterfaceId}/NetworkDeviceFunctions - Network Device Functions Collection](#get-redfishv1systemsdevice-guidnetworkinterfacesnetworkinterfaceidnetworkdevicefunctions---network-device-functions-collection)
+  - [GET /redfish/v1/Systems/{device-guid}/Boot/Certificates - Boot Certificates Collection Endpoint](#get-redfishv1systemsdevice-guidbootcertificates---boot-certificates-collection-endpoint)
+  - [POST /redfish/v1/Systems/{device-guid}/Boot/Certificates/{CertificateId}/Actions/Certificate.Rekey - Rekey Boot Certificate Action](#post-redfishv1systemsdevice-guidbootcertificatescertificateidactionscertificaterekey---rekey-boot-certificate-action)
+  - [GET /redfish/v1/Systems/{device-guid}/SecureBoot/SecureBootDatabases - Secure Boot Databases Collection Endpoint](#get-redfishv1systemsdevice-guidsecurebootsecurebootdatabases---secure-boot-databases-collection-endpoint)
+  - [POST /redfish/v1/Systems/{device-guid}/SecureBoot/Actions/SecureBoot.ResetKeys - Reset Secure Boot Keys Action](#post-redfishv1systemsdevice-guidsecurebootactionssecurebootresetkeys---reset-secure-boot-keys-action)
+  - [GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/Assembly - Memory Assembly Information Endpoint](#get-redfishv1systemsdevice-guidmemorymemoryidassembly---memory-assembly-information-endpoint)
+  - [GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/EnvironmentMetrics - Memory Environment Metrics Endpoint](#get-redfishv1systemsdevice-guidmemorymemoryidenvironmentmetrics---memory-environment-metrics-endpoint)
+  - [GET /redfish/v1/Systems/{device-guid}/Processors/{ProcessorId}/Assembly - Processor Assembly Information Endpoint](#get-redfishv1systemsdevice-guidprocessorsprocessoridassembly---processor-assembly-information-endpoint)
+  - [GET /redfish/v1/Systems/{device-guid}/Processors/{ProcessorId}/EnvironmentMetrics - Processor Environment Metrics Endpoint](#get-redfishv1systemsdevice-guidprocessorsprocessoridenvironmentmetrics---processor-environment-metrics-endpoint)
+  - [GET /redfish/v1/Systems/{device-guid}/PCIeDevices/{PCIeDeviceId}/Assembly - PCIe Device Assembly Information Endpoint](#get-redfishv1systemsdevice-guidpciedevicespciedeviceidassembly---pcie-device-assembly-information-endpoint)
+  - [GET /redfish/v1/Systems/{device-guid}/PCIeDevices/{PCIeDeviceId}/EnvironmentMetrics - PCIe Device Environment Metrics Endpoint](#get-redfishv1systemsdevice-guidpciedevicespciedeviceidenvironmentmetrics---pcie-device-environment-metrics-endpoint)
   - [GET /redfish/v1/Systems/{device-guid}/Certificates - Certificates Collection Endpoint](#get-redfishv1systemsdevice-guidcertificates---certificates-collection-endpoint)
   - [GET /redfish/v1/Systems/{device-guid}/OperatingSystem - Operating System Information Endpoint](#get-redfishv1systemsdevice-guidoperatingsystem---operating-system-information-endpoint)
   - [Error Responses](#error-responses)
@@ -261,9 +282,9 @@ The property mapping tables use the following status indicators:
 | @odata.id | ✅ Can be supported | Static: "/redfish/v1/Systems/{device-guid}/FirmwareInventory" | N/A (Static) |
 | Name | ✅ Can be supported | Static: "Firmware Inventory Collection" | N/A (Static) |
 | Description | ✅ Can be supported | Static: "Collection of Firmware for this System" | N/A (Static) |
-| Members@odata.count | ✅ Can be supported | CIM_SoftwareIdentity.Enumerate().Count | devices.GetVersion() |
+| Members\@odata.count | ✅ Can be supported | CIM_SoftwareIdentity.Enumerate().Count | devices.GetVersion() |
 | Members | ✅ Can be supported | Array of firmware component references | devices.GetVersion() |
-| Members.@odata.id | ✅ Can be supported | "/redfish/v1/Systems/{device-guid}/FirmwareInventory/{id}" | devices.GetVersion() |
+| Members\.\@odata.id | ✅ Can be supported | "/redfish/v1/Systems/{device-guid}/FirmwareInventory/{id}" | devices.GetVersion() |
 
 
 ### GET /redfish/v1/Systems/{device-guid}/FirmwareInventory/{firmwareId} - Individual Firmware Item
@@ -402,8 +423,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_Processor.DeviceID |
-| Members@odata.count | Collection | CIM_Processor.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_Processor.DeviceID |
+| Members\@odata.count | Collection | CIM_Processor.Enumerate().Count |
 | Name | Collection | Static: "Processors Collection" |
 | Description | Collection | Static: "Collection of Processors for this System" |
 
@@ -419,8 +440,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_PhysicalMemory.Tag |
-| Members@odata.count | Collection | CIM_PhysicalMemory.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_PhysicalMemory.Tag |
+| Members\@odata.count | Collection | CIM_PhysicalMemory.Enumerate().Count |
 | Name | Collection | Static: "Memory Collection" |
 | Description | Collection | Static: "Collection of Memory for this System" |
 
@@ -436,8 +457,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_MemoryPool.PoolID |
-| Members@odata.count | Collection | CIM_MemoryPool.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_MemoryPool.PoolID |
+| Members\@odata.count | Collection | CIM_MemoryPool.Enumerate().Count |
 | Name | Collection | Static: "Memory Domains Collection" |
 | Description | Collection | Static: "Collection of Memory Domains for this System" |
 
@@ -453,8 +474,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_StorageExtent.ElementName |
-| Members@odata.count | Collection | CIM_StorageExtent.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_StorageExtent.ElementName |
+| Members\@odata.count | Collection | CIM_StorageExtent.Enumerate().Count |
 | Name | Collection | Static: "Storage Collection" |
 | Description | Collection | Static: "Collection of Storage for this System" |
 
@@ -470,8 +491,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_StorageController.ElementName |
-| Members@odata.count | Collection | CIM_StorageController.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_StorageController.ElementName |
+| Members\@odata.count | Collection | CIM_StorageController.Enumerate().Count |
 | Name | Collection | Static: "Simple Storage Collection" |
 | Description | Collection | Static: "Collection of Simple Storage for this System" |
 
@@ -487,8 +508,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_EthernetPort.DeviceID |
-| Members@odata.count | Collection | CIM_EthernetPort.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_EthernetPort.DeviceID |
+| Members\@odata.count | Collection | CIM_EthernetPort.Enumerate().Count |
 | Name | Collection | Static: "Ethernet Interfaces Collection" |
 | Description | Collection | Static: "Collection of Ethernet Interfaces for this System" |
 
@@ -504,8 +525,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_NetworkAdapter.DeviceID |
-| Members@odata.count | Collection | CIM_NetworkAdapter.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_NetworkAdapter.DeviceID |
+| Members\@odata.count | Collection | CIM_NetworkAdapter.Enumerate().Count |
 | Name | Collection | Static: "Network Interfaces Collection" |
 | Description | Collection | Static: "Collection of Network Interfaces for this System" |
 
@@ -538,8 +559,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | AMT_BootSettingData.InstanceID |
-| Members@odata.count | Collection | AMT_BootSettingData.Enumerate().Count |
+| Members\.\@odata.id | Collection | AMT_BootSettingData.InstanceID |
+| Members\@odata.count | Collection | AMT_BootSettingData.Enumerate().Count |
 | Name | Collection | Static: "Boot Options Collection" |
 | Description | Collection | Static: "Collection of Boot Options for this System" |
 
@@ -555,8 +576,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | AMT_MessageLog.InstanceID |
-| Members@odata.count | Collection | AMT_MessageLog.Enumerate().Count |
+| Members\.\@odata.id | Collection | AMT_MessageLog.InstanceID |
+| Members\@odata.count | Collection | AMT_MessageLog.Enumerate().Count |
 | Name | Collection | Static: "Log Services Collection" |
 | Description | Collection | Static: "Collection of Log Services for this System" |
 
@@ -572,8 +593,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_PCIDevice.DeviceID |
-| Members@odata.count | Collection | CIM_PCIDevice.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_PCIDevice.DeviceID |
+| Members\@odata.count | Collection | CIM_PCIDevice.Enumerate().Count |
 | Name | Collection | Static: "PCIe Devices Collection" |
 | Description | Collection | Static: "Collection of PCIe Devices for this System" |
 
@@ -589,8 +610,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_PCIDevice.DeviceID + Function |
-| Members@odata.count | Collection | CIM_PCIDevice.Pull().Functions.Count |
+| Members\.\@odata.id | Collection | CIM_PCIDevice.DeviceID + Function |
+| Members\@odata.count | Collection | CIM_PCIDevice.Pull().Functions.Count |
 | Name | Collection | Static: "PCIe Functions Collection" |
 | Description | Collection | Static: "Collection of PCIe Functions for this System" |
 
@@ -606,8 +627,8 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_VideoController.DeviceID |
-| Members@odata.count | Collection | CIM_VideoController.Enumerate().Count |
+| Members\.\@odata.id | Collection | CIM_VideoController.DeviceID |
+| Members\@odata.count | Collection | CIM_VideoController.Enumerate().Count |
 | Name | Collection | Static: "Graphics Controllers Collection" |
 | Description | Collection | Static: "Collection of Graphics Controllers for this System" |
 
@@ -623,21 +644,22 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | CIM_NetworkAdapter.DeviceID (Fabric Type) |
-| Members@odata.count | Collection | CIM_NetworkAdapter.Enumerate().FabricCount |
+| Members\.\@odata.id | Collection | CIM_NetworkAdapter.DeviceID (Fabric Type) |
+| Members\@odata.count | Collection | CIM_NetworkAdapter.Enumerate().FabricCount |
 | Name | Collection | Static: "Fabric Adapters Collection" |
 | Description | Collection | Static: "Collection of Fabric Adapters for this System" |
 
 **Redfish Specification**: [FabricAdapterCollection Schema](https://redfish.dmtf.org/schemas/v1/FabricAdapterCollection.json)
 
 **Example Response Structure:**
+
 ```json
 {
   "@odata.type": "#FabricAdapterCollection.FabricAdapterCollection",
   "@odata.id": "/redfish/v1/Systems/{device-guid}/FabricAdapters",
   "Name": "Fabric Adapters Collection",
   "Description": "Collection of Fabric Adapters for this System",
-  "Members@odata.count": 1,
+  "Members\@odata.count": 1,
   "Members": [
     {
       "@odata.id": "/redfish/v1/Systems/{device-guid}/FabricAdapters/FabricAdapter0"
@@ -645,6 +667,352 @@ This section lists the Redfish Systems URIs that are not currently supported but
   ]
 }
 ```
+
+### GET /redfish/v1/Systems/{device-guid}/USBControllers - USB Controllers Collection Endpoint
+
+- **Description**: Retrieves the collection of USB controllers for the system
+- **WS-Man Operations**:
+  - `CIM_USBController.Enumerate()` - USB controller enumeration
+  - `CIM_USBDevice.Pull()` - USB device information
+  - `CIM_SystemDevice.Pull()` - USB controller system associations
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members\.\@odata.id | Collection | CIM_USBController.DeviceID |
+| Members\@odata.count | Collection | CIM_USBController.Enumerate().Count |
+| Name | Collection | Static: "USB Controllers Collection" |
+| Description | Collection | Static: "Collection of USB Controllers for this System" |
+
+**Redfish Specification**: [USBControllerCollection Schema](https://redfish.dmtf.org/schemas/v1/USBControllerCollection.json)
+
+### GET /redfish/v1/Systems/{device-guid}/VirtualMedia - Virtual Media Collection Endpoint
+
+- **Description**: Retrieves the collection of virtual media devices for the system
+- **WS-Man Operations**:
+  - `AMT_RedirectionService.Get()` - Virtual media redirection service
+  - `AMT_VirtualMediaSettings.Get()` - Virtual media settings
+  - `CIM_MediaRedirectionService.Pull()` - Media redirection service information
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members\.\@odata.id | Collection | AMT_VirtualMediaSettings.InstanceID |
+| Members\@odata.count | Collection | AMT_VirtualMediaSettings.Enumerate().Count |
+| Name | Collection | Static: "Virtual Media Collection" |
+| Description | Collection | Static: "Collection of Virtual Media for this System" |
+
+**Redfish Specification**: [VirtualMediaCollection Schema](https://redfish.dmtf.org/schemas/v1/VirtualMediaCollection.json)
+
+### POST /redfish/v1/Systems/{device-guid}/VirtualMedia/{VirtualMediaId}/Actions/VirtualMedia.InsertMedia - Insert Virtual Media Action
+
+- **Description**: Inserts virtual media for remote access and system management
+- **WS-Man Operations**:
+  - `AMT_VirtualMediaSettings.Put()` - Configure virtual media settings
+  - `AMT_RedirectionService.RequestStateChange()` - Enable virtual media redirection
+  - `CIM_MediaRedirectionService.StartRedirection()` - Start media redirection
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Image | Media | AMT_VirtualMediaSettings.MediaSourceURI |
+| WriteProtected | Media | AMT_VirtualMediaSettings.WriteProtected |
+| Inserted | Media | AMT_VirtualMediaSettings.Connected |
+| UserName | Auth | AMT_VirtualMediaSettings.UserName |
+| Password | Auth | AMT_VirtualMediaSettings.Password |
+
+**Redfish Specification**: [VirtualMedia Insert Action](https://redfish.dmtf.org/schemas/v1/VirtualMedia.json#/components/schemas/VirtualMedia_InsertMedia)
+
+### POST /redfish/v1/Systems/{device-guid}/VirtualMedia/{VirtualMediaId}/Actions/VirtualMedia.EjectMedia - Eject Virtual Media Action
+
+- **Description**: Ejects virtual media to stop remote media access
+- **WS-Man Operations**:
+  - `AMT_VirtualMediaSettings.Put()` - Disable virtual media settings
+  - `AMT_RedirectionService.RequestStateChange()` - Disable virtual media redirection
+  - `CIM_MediaRedirectionService.StopRedirection()` - Stop media redirection
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| MediaId | Media | AMT_VirtualMediaSettings.InstanceID |
+| Inserted | Media | AMT_VirtualMediaSettings.Connected |
+
+**Redfish Specification**: [VirtualMedia Eject Action](https://redfish.dmtf.org/schemas/v1/VirtualMedia.json#/components/schemas/VirtualMedia_EjectMedia)
+
+### GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/Actions/Memory.DisablePassphrase - Disable Memory Passphrase Action
+
+- **Description**: Disables passphrase security on memory devices that support encryption
+- **WS-Man Operations**:
+  - `CIM_PhysicalMemory.Put()` - Modify memory security settings
+  - `CIM_MemoryController.RequestStateChange()` - Change memory controller state
+  - `AMT_SecureMemory.DisableSecurity()` - Disable memory security features
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| PassphraseId | Security | CIM_PhysicalMemory.SecurityID |
+| RegionId | Security | CIM_PhysicalMemory.RegionID |
+
+**Redfish Specification**: [Memory DisablePassphrase Action](https://redfish.dmtf.org/schemas/v1/Memory.json#/components/schemas/Memory_DisablePassphrase)
+
+### GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/Actions/Memory.SetPassphrase - Set Memory Passphrase Action
+
+- **Description**: Sets passphrase security on memory devices that support encryption
+- **WS-Man Operations**:
+  - `CIM_PhysicalMemory.Put()` - Configure memory security settings
+  - `CIM_MemoryController.RequestStateChange()` - Enable security on memory controller
+  - `AMT_SecureMemory.SetPassphrase()` - Configure memory security passphrase
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Passphrase | Security | CIM_PhysicalMemory.SecurityKey |
+| PassphraseId | Security | CIM_PhysicalMemory.SecurityID |
+| RegionId | Security | CIM_PhysicalMemory.RegionID |
+
+**Redfish Specification**: [Memory SetPassphrase Action](https://redfish.dmtf.org/schemas/v1/Memory.json#/components/schemas/Memory_SetPassphrase)
+
+### GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/Actions/Memory.SecureEraseUnit - Secure Erase Memory Unit Action
+
+- **Description**: Performs secure erase operation on memory devices
+- **WS-Man Operations**:
+  - `CIM_PhysicalMemory.RequestStateChange()` - Request secure erase operation
+  - `CIM_MemoryController.SecureErase()` - Execute secure erase on memory controller
+  - `AMT_SecureMemory.SecureErase()` - AMT-specific secure erase functionality
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| RegionId | Security | CIM_PhysicalMemory.RegionID |
+| Passphrase | Security | CIM_PhysicalMemory.SecurityKey |
+
+**Redfish Specification**: [Memory SecureEraseUnit Action](https://redfish.dmtf.org/schemas/v1/Memory.json#/components/schemas/Memory_SecureEraseUnit)
+
+### GET /redfish/v1/Systems/{device-guid}/Storage/{StorageId}/Actions/Storage.SetEncryptionKey - Set Storage Encryption Key Action
+
+- **Description**: Sets encryption key for storage subsystem security
+- **WS-Man Operations**:
+  - `CIM_StorageController.Put()` - Configure storage controller encryption
+  - `CIM_StorageExtent.RequestStateChange()` - Enable storage extent encryption
+  - `AMT_StorageService.SetEncryptionKey()` - Set encryption key through AMT
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| EncryptionKey | Security | CIM_StorageController.EncryptionKey |
+| KeyIdentifier | Security | CIM_StorageController.KeyID |
+
+**Redfish Specification**: [Storage SetEncryptionKey Action](https://redfish.dmtf.org/schemas/v1/Storage.json#/components/schemas/Storage_SetEncryptionKey)
+
+### GET /redfish/v1/Systems/{device-guid}/Processors/{ProcessorId}/OperatingConfigs - Processor Operating Configurations Collection
+
+- **Description**: Retrieves the collection of operating configurations for processors
+- **WS-Man Operations**:
+  - `CIM_Processor.Get()` - Processor configuration information
+  - `CIM_ProcessorCapabilities.Pull()` - Processor capability settings
+  - `AMT_ProcessorSettings.Enumerate()` - AMT-specific processor configurations
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members\.\@odata.id | Collection | CIM_Processor.InstanceID + ConfigID |
+| Members\@odata.count | Collection | CIM_ProcessorCapabilities.Configurations.Count |
+| Name | Collection | Static: "Processor Operating Configurations" |
+| Description | Collection | Static: "Operating Configuration options for this Processor" |
+
+**Redfish Specification**: [OperatingConfigCollection Schema](https://redfish.dmtf.org/schemas/v1/OperatingConfigCollection.json)
+
+### GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/DeviceLog - Memory Device Log Service Endpoint
+
+- **Description**: Retrieves device log service for memory modules
+- **WS-Man Operations**:
+  - `CIM_PhysicalMemory.Get()` - Memory device information
+  - `CIM_LogEntry.Enumerate()` - Memory-specific log entries
+  - `AMT_MessageLog.Pull()` - AMT message log for memory events
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Id | Service | Static: "DeviceLog" |
+| Name | Service | Static: "Memory Device Log Service" |
+| Description | Service | Static: "Log Service for Memory Device Events" |
+| Entries | Service | CIM_LogEntry collection reference |
+
+**Redfish Specification**: [LogService Schema](https://redfish.dmtf.org/schemas/v1/LogService.json)
+
+### GET /redfish/v1/Systems/{device-guid}/NetworkInterfaces/{NetworkInterfaceId}/NetworkDeviceFunctions - Network Device Functions Collection
+
+- **Description**: Retrieves the collection of network device functions for network interfaces
+- **WS-Man Operations**:
+  - `CIM_NetworkAdapter.Get()` - Network adapter function information
+  - `CIM_EthernetPort.Pull()` - Ethernet port device functions
+  - `AMT_EthernetPortSettings.Pull()` - AMT-specific network device function settings
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members\.\@odata.id | Collection | CIM_NetworkAdapter.DeviceID + FunctionID |
+| Members\@odata.count | Collection | CIM_NetworkAdapter.Functions.Count |
+| Name | Collection | Static: "Network Device Functions Collection" |
+| Description | Collection | Static: "Collection of Network Device Functions" |
+
+**Redfish Specification**: [NetworkDeviceFunctionCollection Schema](https://redfish.dmtf.org/schemas/v1/NetworkDeviceFunctionCollection.json)
+
+### GET /redfish/v1/Systems/{device-guid}/Boot/Certificates - Boot Certificates Collection Endpoint
+
+- **Description**: Retrieves the collection of certificates used for secure boot validation
+- **WS-Man Operations**:
+  - `AMT_PublicKeyCertificate.Enumerate()` - Boot certificate enumeration
+  - `CIM_UEFISecureBoot.Get()` - UEFI secure boot certificate information
+  - `AMT_TLSCredentialContext.Pull()` - Boot-related TLS credentials
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members\.\@odata.id | Collection | AMT_PublicKeyCertificate.InstanceID (Boot Type) |
+| Members\@odata.count | Collection | AMT_PublicKeyCertificate.Enumerate().BootCount |
+| Name | Collection | Static: "Boot Certificates Collection" |
+| Description | Collection | Static: "Collection of Boot Certificates for this System" |
+
+**Redfish Specification**: [CertificateCollection Schema](https://redfish.dmtf.org/schemas/v1/CertificateCollection.json)
+
+### POST /redfish/v1/Systems/{device-guid}/Boot/Certificates/{CertificateId}/Actions/Certificate.Rekey - Rekey Boot Certificate Action
+
+- **Description**: Regenerates keys for boot certificates used in secure boot
+- **WS-Man Operations**:
+  - `AMT_PublicKeyCertificate.Put()` - Update certificate key material
+  - `AMT_PublicKeyManagementService.GenerateKeyPair()` - Generate new key pair
+  - `CIM_UEFISecureBoot.RequestStateChange()` - Update secure boot database
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| KeyType | Security | AMT_PublicKeyCertificate.KeyAlgorithm |
+| KeyLength | Security | AMT_PublicKeyCertificate.KeyLength |
+| ChallengePassword | Security | AMT_PublicKeyCertificate.ChallengePassword |
+
+**Redfish Specification**: [Certificate Rekey Action](https://redfish.dmtf.org/schemas/v1/Certificate.json#/components/schemas/Certificate_Rekey)
+
+### GET /redfish/v1/Systems/{device-guid}/SecureBoot/SecureBootDatabases - Secure Boot Databases Collection Endpoint
+
+- **Description**: Retrieves the collection of secure boot databases for certificate and signature management
+- **WS-Man Operations**:
+  - `CIM_UEFISecureBoot.Get()` - Secure boot database information
+  - `CIM_CertificateAuthority.Enumerate()` - Certificate authority database
+  - `AMT_PublicKeyManagementService.Get()` - Public key management database
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Members\.\@odata.id | Collection | CIM_UEFISecureBoot.DatabaseID |
+| Members\@odata.count | Collection | CIM_UEFISecureBoot.Databases.Count |
+| Name | Collection | Static: "Secure Boot Databases Collection" |
+| Description | Collection | Static: "Collection of Secure Boot Databases for this System" |
+
+**Redfish Specification**: [SecureBootDatabaseCollection Schema](https://redfish.dmtf.org/schemas/v1/SecureBootDatabaseCollection.json)
+
+### POST /redfish/v1/Systems/{device-guid}/SecureBoot/Actions/SecureBoot.ResetKeys - Reset Secure Boot Keys Action
+
+- **Description**: Resets secure boot keys to factory defaults or platform-specific values
+- **WS-Man Operations**:
+  - `CIM_UEFISecureBoot.RequestStateChange()` - Reset secure boot configuration
+  - `AMT_PublicKeyManagementService.ResetToDefaults()` - Reset key management to defaults
+  - `CIM_CertificateAuthority.ResetKeys()` - Reset certificate authority keys
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| ResetKeysType | Security | CIM_UEFISecureBoot.ResetType |
+| ResetAllKeys | Security | CIM_UEFISecureBoot.ResetAllKeys |
+
+**Redfish Specification**: [SecureBoot ResetKeys Action](https://redfish.dmtf.org/schemas/v1/SecureBoot.json#/components/schemas/SecureBoot_ResetKeys)
+
+### GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/Assembly - Memory Assembly Information Endpoint
+
+- **Description**: Retrieves assembly information for memory modules including physical location and components
+- **WS-Man Operations**:
+  - `CIM_PhysicalMemory.Get()` - Memory physical information
+  - `CIM_PhysicalPackage.Pull()` - Memory package assembly data
+  - `CIM_Slot.Pull()` - Memory slot and connector information
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Id | Assembly | Static: "Assembly" |
+| Name | Assembly | Static: "Memory Assembly" |
+| Description | Assembly | Static: "Assembly information for this Memory" |
+| Assemblies | Assembly | CIM_PhysicalMemory assembly information |
+
+**Redfish Specification**: [Assembly Schema](https://redfish.dmtf.org/schemas/v1/Assembly.json)
+
+### GET /redfish/v1/Systems/{device-guid}/Memory/{MemoryId}/EnvironmentMetrics - Memory Environment Metrics Endpoint
+
+- **Description**: Retrieves environmental metrics for memory modules including temperature and power consumption
+- **WS-Man Operations**:
+  - `CIM_NumericSensor.Get()` - Memory temperature sensors
+  - `CIM_PhysicalMemory.Get()` - Memory power consumption data
+  - `AMT_EnvironmentDetectionSettingData.Get()` - Environment monitoring settings
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Id | Metrics | Static: "EnvironmentMetrics" |
+| Name | Metrics | Static: "Memory Environment Metrics" |
+| TemperatureCelsius | Metrics | CIM_NumericSensor.CurrentReading (Temperature) |
+| PowerWatts | Metrics | CIM_PhysicalMemory.PowerConsumption |
+
+**Redfish Specification**: [EnvironmentMetrics Schema](https://redfish.dmtf.org/schemas/v1/EnvironmentMetrics.json)
+
+### GET /redfish/v1/Systems/{device-guid}/Processors/{ProcessorId}/Assembly - Processor Assembly Information Endpoint
+
+- **Description**: Retrieves assembly information for processors including socket and package details
+- **WS-Man Operations**:
+  - `CIM_Processor.Get()` - Processor physical information
+  - `CIM_PhysicalPackage.Pull()` - Processor package assembly data
+  - `CIM_Slot.Pull()` - Processor socket and connector information
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Id | Assembly | Static: "Assembly" |
+| Name | Assembly | Static: "Processor Assembly" |
+| Description | Assembly | Static: "Assembly information for this Processor" |
+| Assemblies | Assembly | CIM_Processor assembly information |
+
+**Redfish Specification**: [Assembly Schema](https://redfish.dmtf.org/schemas/v1/Assembly.json)
+
+### GET /redfish/v1/Systems/{device-guid}/Processors/{ProcessorId}/EnvironmentMetrics - Processor Environment Metrics Endpoint
+
+- **Description**: Retrieves environmental metrics for processors including temperature and power consumption
+- **WS-Man Operations**:
+  - `CIM_NumericSensor.Get()` - Processor temperature sensors
+  - `CIM_Processor.Get()` - Processor power consumption data
+  - `AMT_EnvironmentDetectionSettingData.Get()` - Processor environment monitoring
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Id | Metrics | Static: "EnvironmentMetrics" |
+| Name | Metrics | Static: "Processor Environment Metrics" |
+| TemperatureCelsius | Metrics | CIM_NumericSensor.CurrentReading (CPU Temperature) |
+| PowerWatts | Metrics | CIM_Processor.PowerConsumption |
+
+**Redfish Specification**: [EnvironmentMetrics Schema](https://redfish.dmtf.org/schemas/v1/EnvironmentMetrics.json)
+
+### GET /redfish/v1/Systems/{device-guid}/PCIeDevices/{PCIeDeviceId}/Assembly - PCIe Device Assembly Information Endpoint
+
+- **Description**: Retrieves assembly information for PCIe devices including slot location and mounting details
+- **WS-Man Operations**:
+  - `CIM_PCIDevice.Get()` - PCIe device physical information
+  - `CIM_PhysicalConnector.Pull()` - PCIe slot connector information
+  - `CIM_Slot.Pull()` - PCIe device slot details
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Id | Assembly | Static: "Assembly" |
+| Name | Assembly | Static: "PCIe Device Assembly" |
+| Description | Assembly | Static: "Assembly information for this PCIe Device" |
+| Assemblies | Assembly | CIM_PCIDevice assembly information |
+
+**Redfish Specification**: [Assembly Schema](https://redfish.dmtf.org/schemas/v1/Assembly.json)
+
+### GET /redfish/v1/Systems/{device-guid}/PCIeDevices/{PCIeDeviceId}/EnvironmentMetrics - PCIe Device Environment Metrics Endpoint
+
+- **Description**: Retrieves environmental metrics for PCIe devices including temperature and power consumption
+- **WS-Man Operations**:
+  - `CIM_NumericSensor.Get()` - PCIe device temperature sensors
+  - `CIM_PCIDevice.Get()` - PCIe device power consumption
+  - `AMT_EnvironmentDetectionSettingData.Get()` - PCIe device environment monitoring
+
+| Property Name | Category | CIM Object |
+|:--------------|:---------|:-----------|
+| Id | Metrics | Static: "EnvironmentMetrics" |
+| Name | Metrics | Static: "PCIe Device Environment Metrics" |
+| TemperatureCelsius | Metrics | CIM_NumericSensor.CurrentReading (Device Temperature) |
+| PowerWatts | Metrics | CIM_PCIDevice.PowerConsumption |
+
+**Redfish Specification**: [EnvironmentMetrics Schema](https://redfish.dmtf.org/schemas/v1/EnvironmentMetrics.json)
 
 ### GET /redfish/v1/Systems/{device-guid}/Certificates - Certificates Collection Endpoint
 
@@ -656,21 +1024,22 @@ This section lists the Redfish Systems URIs that are not currently supported but
 
 | Property Name | Category | CIM Object |
 |:--------------|:---------|:-----------|
-| Members.@odata.id | Collection | AMT_PublicKeyCertificate.InstanceID |
-| Members@odata.count | Collection | AMT_PublicKeyCertificate.Enumerate().Count |
+| Members\.\@odata.id | Collection | AMT_PublicKeyCertificate.InstanceID |
+| Members\@odata.count | Collection | AMT_PublicKeyCertificate.Enumerate().Count |
 | Name | Collection | Static: "Certificates Collection" |
 | Description | Collection | Static: "Collection of Certificates for this System" |
 
 **Redfish Specification**: [CertificateCollection Schema](https://redfish.dmtf.org/schemas/v1/CertificateCollection.json)
 
 **Example Response Structure:**
+
 ```json
 {
   "@odata.type": "#CertificateCollection.CertificateCollection",
   "@odata.id": "/redfish/v1/Systems/{device-guid}/Certificates",
   "Name": "Certificates Collection",
   "Description": "Collection of Certificates for this System",
-  "Members@odata.count": 2,
+  "Members\@odata.count": 2,
   "Members": [
     {
       "@odata.id": "/redfish/v1/Systems/{device-guid}/Certificates/AMTCert"
@@ -716,6 +1085,7 @@ Standard HTTP error responses are returned when operations fail:
 - **503 Service Unavailable** - Service temporarily unavailable
 
 Example error response:
+
 ```json
 {
   "error": {
@@ -792,6 +1162,7 @@ The following properties are not applicable for the kind of devices managed by t
 | Links.Chassis | CIM_SystemPackaging.Antecedent | Chassis relationship not applicable for AMT system management |
 | LowestSupportedVersion | CIM_SoftwareIdentity.MinimumVersion | Minimum version constraints not relevant for AMT firmware |
 | UefiDevicePaths | CIM_SoftwareIdentity.DevicePath | UEFI device paths not exposed through AMT software identity |
+
 
 
 
