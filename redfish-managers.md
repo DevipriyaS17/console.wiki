@@ -1,75 +1,147 @@
 # Redfish Managers Resource
 
+## Table of Contents
+
+- [Overview](#overview)
+  - [References](#references)
+- [Implementation Guidelines](#implementation-guidelines)
+- [URIs - Supported](#uris---supported)
+  - [Status Indicators](#status-indicators)
+- [URIs - Not Supported](#uris---not-supported)
+- [URIs - To be Analysed](#uris---to-be-analysed)
+- [Property Support Summary](#property-support-summary)
+  - [Properties with AMT Limitations](#properties-with-amt-limitations)
+  - [Properties Not Applicable for AMT](#properties-not-applicable-for-amt)
+
 ## Overview
 
 The Managers resource represents management controller capabilities in the Redfish data model, providing access to Intel Active Management Technology (AMT) management functions through standardized Redfish interfaces. This resource is device-specific and handles the mapping of AMT management capabilities to DMTF-compliant Manager schema.
 
-## Category
+> **📋 PLANNING STATUS**: This document represents future planning for Managers implementation in DMT Console. All endpoints and features described are currently in the analysis and design phase and are planned for future development.
 
-Device-Specific
+**Endpoint Overview:**
 
-## Implementation Scope
+- **Managers Collection** - Retrieves all management controllers in the service
+- **Individual Manager** - Provides detailed manager information including AMT capabilities
+- **Network Service Configuration** - Manages network interfaces and remote access settings
+- **Certificate Management** - Handles digital certificates and security credentials
+- **Virtual Media** - Supports remote media mounting and management capabilities
+- **Log Services** - Provides system event logging and retrieval functionality
 
-Management controller capabilities
+### References
 
-## Key Topics Covered
+- **DMTF Redfish Specification**: [Manager Schema](https://redfish.dmtf.org/schemas/v1/Manager.json)
+- **Intel AMT SDK**: Active Management Technology Software Development Kit
+- **AMT Management Interface**: Intel AMT management capabilities and APIs
+- **DMTF Manager Profile**: Redfish Manager implementation guidelines
 
-### Manager Schema Population
+## Implementation Guidelines
 
-- Manager schema population from AMT data
-- Management controller identification and versioning
-- AMT capability mapping to Redfish Manager properties
+The Managers implementation must:
 
-### Network Service Configuration
+1. **AMT Integration**: Seamlessly map Intel AMT management capabilities to Redfish Manager schema
+2. **Standards Compliance**: Maintain full compatibility with DMTF Redfish Manager standards
+3. **Security**: Implement robust security measures for management controller access
+4. **Performance**: Provide efficient access to AMT management functions
+5. **Reliability**: Ensure reliable management operations with appropriate error handling
+6. **Compatibility**: Support various AMT versions and capabilities
 
-- Network service configuration
-- Network management interfaces
-- Remote access service settings
+## URIs - Supported
 
-### Certificate Management and Security
+### Status Indicators
 
-- Certificate management and security
-- Digital certificate handling and validation
-- Security credential management
+- ✅ **Supported** - Fully implemented and tested
+- 🚧 **In Progress** - Currently under development
+- 📋 **Planned** - Scheduled for future implementation
 
-### Log Service Implementation
+*Note: All endpoints are currently in planning phase and will be implemented as part of the Redfish service expansion.*
 
-- Log service implementation
-- System event logging and retrieval
-- Log management and archival
+## URIs - Not Supported
 
-### Virtual Media Capabilities
+*This section will be populated with endpoints that are not supported in the current implementation.*
 
-- Virtual media capabilities
-- Remote media mounting and management
-- ISO and image file handling
+## URIs - To be Analysed
 
-### Remote Console Access
+The following Managers endpoints require analysis for AMT integration:
 
-- Remote console access configuration
-- KVM (Keyboard, Video, Mouse) capabilities
-- Serial over LAN (SOL) configuration
+### GET /redfish/v1/Managers - Managers Collection Endpoint
 
-### Firmware Update Mechanisms
+**Status**: 📋 Planned
 
-- Firmware update mechanisms
-- BIOS and firmware management
-- Update scheduling and coordination
+**Purpose**: Retrieve collection of management controllers
 
-### Manager Reset and Diagnostic Actions
+**AMT Integration**: Map to AMT-enabled devices
 
-- Manager reset and diagnostic actions
-- Management controller restart capabilities
-- Diagnostic and troubleshooting functions
+### GET /redfish/v1/Managers/{ManagerId} - Individual Manager Endpoint
 
-## Implementation Details
+**Status**: 📋 Planned
 
-*This section will be expanded with detailed implementation information as the Redfish Managers resource is developed.*
+**Purpose**: Retrieve individual manager details
 
-## API Endpoints
+**AMT Integration**: Map to specific AMT controller
 
-*This section will document the specific API endpoints and their usage once implemented.*
+### GET /redfish/v1/Managers/{ManagerId}/NetworkProtocol - Network Protocol Configuration
 
-## Examples
+**Status**: 📋 Planned
 
-*This section will include usage examples and sample responses.*
+**Purpose**: Retrieve network protocol configuration
+
+**AMT Integration**: Map to AMT network settings
+
+### PATCH /redfish/v1/Managers/{ManagerId}/NetworkProtocol - Update Network Configuration
+
+**Status**: 📋 Planned
+
+**Purpose**: Update network protocol settings
+
+**AMT Integration**: Configure AMT network services
+
+### GET /redfish/v1/Managers/{ManagerId}/EthernetInterfaces - Manager Network Interfaces
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve manager network interfaces
+
+**AMT Integration**: Map to AMT network interfaces
+
+### GET /redfish/v1/Managers/{ManagerId}/LogServices - Manager Log Services
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve available log services
+
+**AMT Integration**: Map to AMT logging capabilities
+
+### GET /redfish/v1/Managers/{ManagerId}/VirtualMedia - Virtual Media Collection
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve virtual media capabilities
+
+**AMT Integration**: Map to AMT virtual media functions
+
+### POST /redfish/v1/Managers/{ManagerId}/Actions/Manager.Reset - Manager Reset Action
+
+**Status**: 📋 Planned
+
+**Purpose**: Reset management controller
+
+**AMT Integration**: Implement AMT reset functionality
+
+### GET /redfish/v1/Managers/{ManagerId}/SerialInterfaces - Serial Interfaces
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve serial interface configuration
+
+**AMT Integration**: Map to AMT serial over LAN capabilities
+
+## Property Support Summary
+
+### Properties with AMT Limitations
+
+*This section will be populated with properties that have limitations when working with Intel AMT.*
+
+### Properties Not Applicable for AMT
+
+*This section will be populated with properties that are not applicable in the Intel AMT environment.*

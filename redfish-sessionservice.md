@@ -1,69 +1,114 @@
 # Redfish SessionService Resource
 
+## Table of Contents
+
+- [Overview](#overview)
+  - [References](#references)
+- [Implementation Guidelines](#implementation-guidelines)
+- [URIs - Supported](#uris---supported)
+  - [Status Indicators](#status-indicators)
+- [URIs - Not Supported](#uris---not-supported)
+- [URIs - To be Analysed](#uris---to-be-analysed)
+- [Property Support Summary](#property-support-summary)
+  - [Properties with DMT Limitations](#properties-with-dmt-limitations)
+  - [Properties Not Applicable for DMT](#properties-not-applicable-for-dmt)
+
 ## Overview
 
 The SessionService resource provides session management capabilities for the DMT Console's Redfish implementation. This service-level resource handles authentication sessions, token management, and session lifecycle operations while maintaining compatibility with DMTF Redfish standards.
 
-## Category
+> **📋 PLANNING STATUS**: This document represents future planning for SessionService implementation in DMT Console. All endpoints and features described are currently in the analysis and design phase and are planned for future development.
 
-Service-Level
+**Endpoint Overview:**
 
-## Implementation Scope
+- **SessionService** - Provides centralized session management and configuration
+- **Session Creation and Management** - Handles Redfish session establishment and lifecycle
+- **Authentication Token Handling** - Integrates JWT tokens with Redfish sessions
+- **Session Timeout and Cleanup** - Manages automatic session expiration and resource cleanup
+- **Concurrent Session Management** - Enforces session limits and resource allocation
 
-Session management
+### References
 
-## Key Topics Covered
+- **DMTF Redfish Specification**: [SessionService Schema](https://redfish.dmtf.org/schemas/v1/SessionService.json)
+- **DMTF Session Schema**: [Session Schema](https://redfish.dmtf.org/schemas/v1/Session.json)
+- **DMT Authentication**: Internal JWT-based authentication system
+- **Session Management Standards**: DMTF Redfish session management guidelines
 
-### Session Creation and Management
+## Implementation Guidelines
 
-- Session creation and management
-- Redfish session establishment and lifecycle
-- Session state tracking and persistence
+The SessionService implementation must:
 
-### Authentication Token Handling
+1. **DMT Integration**: Seamlessly integrate with DMT Console's existing JWT authentication system
+2. **Standards Compliance**: Maintain full compatibility with DMTF Redfish SessionService standards
+3. **Security**: Implement robust session security and token management
+4. **Performance**: Provide efficient session management for high-concurrency scenarios
+5. **Resource Management**: Manage session resources and enforce appropriate limits
+6. **Monitoring**: Provide session activity monitoring and analytics capabilities
 
-- Authentication token handling
-- JWT token integration with Redfish sessions
-- Token validation and refresh mechanisms
+## URIs - Supported
 
-### Session Timeout and Cleanup
+### Status Indicators
 
-- Session timeout and cleanup
-- Automatic session expiration handling
-- Resource cleanup and memory management
+- ✅ **Supported** - Fully implemented and tested
+- 🚧 **In Progress** - Currently under development
+- 📋 **Planned** - Scheduled for future implementation
 
-### Concurrent Session Limitations
+*Note: All endpoints are currently in planning phase and will be implemented as part of the Redfish service expansion.*
 
-- Concurrent session limitations
-- Maximum session count enforcement
-- Session resource allocation and management
+## URIs - Not Supported
 
-### Integration with DMT Authentication
+*This section will be populated with endpoints that are not supported in the current implementation.*
 
-- Integration with existing DMT JWT authentication system
-- Cross-service session coordination
-- Authentication context preservation
+## URIs - To be Analysed
 
-### Session Security
+The following SessionService endpoints require analysis for DMT Console integration:
 
-- Session security mechanisms
-- Secure session token generation
-- Session hijacking prevention
+### GET /redfish/v1/SessionService - Session Service Endpoint
 
-### Session Monitoring
+**Status**: 📋 Planned
 
-- Session activity monitoring
-- Session usage analytics
-- Performance tracking and optimization
+**Purpose**: Retrieve session service configuration and capabilities
 
-## Implementation Details
+**DMT Integration**: Integrate with existing session management system
 
-*This section will be expanded with detailed implementation information as the Redfish SessionService resource is developed.*
+### GET /redfish/v1/SessionService/Sessions - Sessions Collection
 
-## API Endpoints
+**Status**: 📋 Planned
 
-*This section will document the specific API endpoints and their usage once implemented.*
+**Purpose**: Retrieve collection of active sessions
 
-## Examples
+**DMT Integration**: Map to DMT session tracking
 
-*This section will include usage examples and sample responses.*
+### POST /redfish/v1/SessionService/Sessions - Create Session
+
+**Status**: 📋 Planned
+
+**Purpose**: Create new authentication session
+
+**DMT Integration**: Use DMT JWT authentication workflow
+
+### GET /redfish/v1/SessionService/Sessions/{SessionId} - Individual Session
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve individual session details
+
+**DMT Integration**: Map to DMT session data
+
+### DELETE /redfish/v1/SessionService/Sessions/{SessionId} - Delete Session
+
+**Status**: 📋 Planned
+
+**Purpose**: Terminate authentication session
+
+**DMT Integration**: Use DMT session cleanup workflow
+
+## Property Support Summary
+
+### Properties with DMT Limitations
+
+*This section will be populated with properties that have limitations in the DMT Console context.*
+
+### Properties Not Applicable for DMT
+
+*This section will be populated with properties that are not applicable in the DMT Console environment.*

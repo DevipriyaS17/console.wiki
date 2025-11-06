@@ -1,63 +1,135 @@
 # Redfish AccountService Resource
 
+## Table of Contents
+
+- [Overview](#overview)
+  - [References](#references)
+- [Implementation Guidelines](#implementation-guidelines)
+- [URIs - Supported](#uris---supported)
+  - [Status Indicators](#status-indicators)
+- [URIs - Not Supported](#uris---not-supported)
+- [URIs - To be Analysed](#uris---to-be-analysed)
+- [Property Support Summary](#property-support-summary)
+  - [Properties with DMT Limitations](#properties-with-dmt-limitations)
+  - [Properties Not Applicable for DMT](#properties-not-applicable-for-dmt)
+
 ## Overview
 
 The AccountService resource provides user account management capabilities within the DMT Console context. This service-level resource handles authentication, authorization, and user management functions while integrating with the existing DMT authentication infrastructure.
 
-## Category
+> **📋 PLANNING STATUS**: This document represents future planning for AccountService implementation in DMT Console. All endpoints and features described are currently in the analysis and design phase and are planned for future development.
 
-Service-Level
+**Endpoint Overview:**
 
-## Implementation Scope
+- **AccountService** - Provides centralized user account management and authentication services
+- **User Account Management** - Handles account creation, modification, deletion, and role assignment
+- **Role-Based Access Control** - Implements RBAC with permission and privilege management
+- **Authentication Integration** - Integrates with DMT's JWT-based authentication system
 
-User account management
+### References
 
-## Key Topics Covered
+- **DMTF Redfish Specification**: [AccountService Schema](https://redfish.dmtf.org/schemas/v1/AccountService.json)
+- **DMT Console Authentication**: Internal JWT-based authentication system
+- **DMT User Management**: Existing user management infrastructure
 
-### User Account Management
+## Implementation Guidelines
 
-- User account management within DMT context
-- Integration with DMT Console authentication system
-- Account creation, modification, and deletion
+The AccountService implementation must:
 
-### Role-Based Access Control (RBAC)
+1. **Service Integration**: Integrate seamlessly with DMT Console's existing authentication infrastructure
+2. **Standards Compliance**: Maintain full compatibility with DMTF Redfish AccountService standards
+3. **Security Requirements**: Implement robust security measures for user account management
+4. **Role Management**: Support comprehensive role-based access control (RBAC)
+5. **Audit Compliance**: Provide complete audit trails for user management activities
 
-- Role-based access control (RBAC) implementation
-- Permission and privilege management
-- User role assignment and enforcement
+## URIs - Supported
 
-### Password Policies and Security
+### Status Indicators
 
-- Password policies and security settings
-- Password complexity requirements
-- Password expiration and rotation policies
+- ✅ **Supported** - Fully implemented and tested
+- 🚧 **In Progress** - Currently under development
+- 📋 **Planned** - Scheduled for future implementation
 
-### Account Lockout and Session Management
+*Note: All endpoints are currently in planning phase and will be implemented as part of the Redfish service expansion.*
 
-- Account lockout and session management
-- Failed login attempt tracking
-- Account lockout duration and recovery
+## URIs - Not Supported
 
-### Authentication Integration
+*This section will be populated with endpoints that are not supported in the current implementation.*
 
-- Integration with DMT's JWT-based authentication
-- Token management and validation
-- Cross-service authentication coordination
+## URIs - To be Analysed
 
-### Security Auditing
+The following AccountService endpoints require analysis for DMT Console integration:
 
-- User activity logging and auditing
-- Security event tracking
-- Compliance and security reporting
+### GET /redfish/v1/AccountService - Account Service Endpoint
 
-## Implementation Details
+**Status**: 📋 Planned
 
-*This section will be expanded with detailed implementation information as the Redfish AccountService resource is developed.*
+**Purpose**: Retrieve account service configuration and capabilities
 
-## API Endpoints
+**DMT Integration**: Integrate with existing user management system
 
-*This section will document the specific API endpoints and their usage once implemented.*
+### GET /redfish/v1/AccountService/Accounts - User Accounts Collection
 
-## Examples
+**Status**: 📋 Planned
 
-*This section will include usage examples and sample responses.*
+**Purpose**: Retrieve collection of user accounts
+
+**DMT Integration**: Map to DMT user database
+
+### POST /redfish/v1/AccountService/Accounts - Create User Account
+
+**Status**: 📋 Planned
+
+**Purpose**: Create new user account
+
+**DMT Integration**: Use DMT user creation workflow
+
+### GET /redfish/v1/AccountService/Accounts/{AccountId} - Individual User Account
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve individual user account details
+
+**DMT Integration**: Map to DMT user profile data
+
+### PATCH /redfish/v1/AccountService/Accounts/{AccountId} - Update User Account
+
+**Status**: 📋 Planned
+
+**Purpose**: Update user account properties
+
+**DMT Integration**: Use DMT user modification workflow
+
+### DELETE /redfish/v1/AccountService/Accounts/{AccountId} - Delete User Account
+
+**Status**: 📋 Planned
+
+**Purpose**: Delete user account
+
+**DMT Integration**: Use DMT user deletion workflow
+
+### GET /redfish/v1/AccountService/Roles - User Roles Collection
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve available user roles
+
+**DMT Integration**: Map to DMT role system
+
+### GET /redfish/v1/AccountService/Roles/{RoleId} - Individual Role
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve individual role details
+
+**DMT Integration**: Map to DMT role definitions
+
+## Property Support Summary
+
+### Properties with DMT Limitations
+
+*This section will be populated with properties that have limitations in the DMT Console context.*
+
+### Properties Not Applicable for DMT
+
+*This section will be populated with properties that are not applicable in the DMT Console environment.*

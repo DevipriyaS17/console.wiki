@@ -1,75 +1,130 @@
 # Redfish EventService Resource
 
+## Table of Contents
+
+- [Overview](#overview)
+  - [References](#references)
+- [Implementation Guidelines](#implementation-guidelines)
+- [URIs - Supported](#uris---supported)
+  - [Status Indicators](#status-indicators)
+- [URIs - Not Supported](#uris---not-supported)
+- [URIs - To be Analysed](#uris---to-be-analysed)
+- [Property Support Summary](#property-support-summary)
+  - [Properties with DMT Limitations](#properties-with-dmt-limitations)
+  - [Properties Not Applicable for DMT](#properties-not-applicable-for-dmt)
+
 ## Overview
 
 The EventService resource provides comprehensive event handling capabilities for the DMT Console's Redfish implementation. This service-level resource manages event subscriptions, notifications, and event processing while integrating with the existing DMT event infrastructure and AMT device event systems.
 
-## Category
+> **📋 PLANNING STATUS**: This document represents future planning for EventService implementation in DMT Console. All endpoints and features described are currently in the analysis and design phase and are planned for future development.
 
-Service-Level
+**Endpoint Overview:**
 
-## Implementation Scope
+- **EventService** - Provides centralized event management and subscription services
+- **Event Subscription Management** - Handles client subscription creation, configuration, and lifecycle
+- **Event Filtering and Routing** - Implements event type filtering and conditional routing
+- **Push Notification Mechanisms** - Delivers real-time events via webhooks and callbacks
+- **AMT Integration** - Translates AMT device events to Redfish format
 
-Event handling
+### References
 
-## Key Topics Covered
+- **DMTF Redfish Specification**: [EventService Schema](https://redfish.dmtf.org/schemas/v1/EventService.json)
+- **DMTF Event Schema**: [Event Schema](https://redfish.dmtf.org/schemas/v1/Event.json)
+- **AMT Event System**: Intel AMT device event infrastructure
+- **DMT Event Infrastructure**: Existing DMT event handling system
 
-### Event Subscription Management
+## Implementation Guidelines
 
-- Event subscription management
-- Client subscription creation and configuration
-- Subscription lifecycle and maintenance
+The EventService implementation must:
 
-### Event Filtering and Routing
+1. **AMT Integration**: Seamlessly integrate with Intel AMT device event systems
+2. **Standards Compliance**: Maintain full compatibility with DMTF Redfish EventService standards
+3. **Real-time Processing**: Provide low-latency event processing and delivery
+4. **Scalability**: Support high-volume event processing for large device deployments
+5. **Security**: Implement secure event transmission and subscriber authentication
+6. **Reliability**: Ensure reliable event delivery with appropriate retry mechanisms
 
-- Event filtering and routing
-- Event type and severity filtering
-- Conditional event routing and processing
+## URIs - Supported
 
-### Push Notification Mechanisms
+### Status Indicators
 
-- Push notification mechanisms
-- Real-time event delivery to subscribers
-- Webhook and callback notification support
+- ✅ **Supported** - Fully implemented and tested
+- 🚧 **In Progress** - Currently under development
+- 📋 **Planned** - Scheduled for future implementation
 
-### Event History and Logging
+*Note: All endpoints are currently in planning phase and will be implemented as part of the Redfish service expansion.*
 
-- Event history and logging
-- Event persistence and storage
-- Historical event retrieval and analysis
+## URIs - Not Supported
 
-### Integration with AMT Events
+*This section will be populated with endpoints that are not supported in the current implementation.*
 
-- Integration with AMT device event systems
-- AMT event translation to Redfish format
-- Device-specific event handling
+## URIs - To be Analysed
 
-### Event Aggregation
+The following EventService endpoints require analysis for DMT Console integration:
 
-- Multi-device event aggregation
-- Centralized event collection and processing
-- Event correlation and analysis
+### GET /redfish/v1/EventService - Event Service Endpoint
 
-### Event Security
+**Status**: 📋 Planned
 
-- Event delivery security and authentication
-- Secure event transmission
-- Event integrity and validation
+**Purpose**: Retrieve event service configuration and capabilities
 
-### Performance and Scalability
+**DMT Integration**: Integrate with existing DMT event infrastructure
 
-- High-volume event processing
-- Event queue management
-- Performance optimization for large-scale deployments
+### GET /redfish/v1/EventService/Subscriptions - Event Subscriptions Collection
 
-## Implementation Details
+**Status**: 📋 Planned
 
-*This section will be expanded with detailed implementation information as the Redfish EventService resource is developed.*
+**Purpose**: Retrieve collection of event subscriptions
 
-## API Endpoints
+**DMT Integration**: Map to DMT subscription management
 
-*This section will document the specific API endpoints and their usage once implemented.*
+### POST /redfish/v1/EventService/Subscriptions - Create Event Subscription
 
-## Examples
+**Status**: 📋 Planned
 
-*This section will include usage examples and sample responses.*
+**Purpose**: Create new event subscription
+
+**DMT Integration**: Use DMT subscription workflow
+
+### GET /redfish/v1/EventService/Subscriptions/{SubscriptionId} - Individual Subscription
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve individual subscription details
+
+**DMT Integration**: Map to DMT subscription data
+
+### PATCH /redfish/v1/EventService/Subscriptions/{SubscriptionId} - Update Subscription
+
+**Status**: 📋 Planned
+
+**Purpose**: Update subscription properties
+
+**DMT Integration**: Use DMT subscription modification
+
+### DELETE /redfish/v1/EventService/Subscriptions/{SubscriptionId} - Delete Subscription
+
+**Status**: 📋 Planned
+
+**Purpose**: Delete event subscription
+
+**DMT Integration**: Use DMT subscription cleanup
+
+### POST /redfish/v1/EventService/Actions/EventService.SubmitTestEvent - Test Event
+
+**Status**: 📋 Planned
+
+**Purpose**: Submit test event for validation
+
+**DMT Integration**: Test event delivery mechanisms
+
+## Property Support Summary
+
+### Properties with DMT Limitations
+
+*This section will be populated with properties that have limitations in the DMT Console context.*
+
+### Properties Not Applicable for DMT
+
+*This section will be populated with properties that are not applicable in the DMT Console environment.*
