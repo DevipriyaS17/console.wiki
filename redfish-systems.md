@@ -742,3 +742,63 @@ Example error response:
 
 
 
+
+## Property Support Summary
+
+This section provides a consolidated view of ComputerSystem properties that have implementation limitations or are not applicable in the Intel AMT environment.
+
+### Properties with AMT Limitations
+
+The following properties have limited support due to Intel AMT capabilities or WS-Man CIM implementation constraints:
+
+| Property | CIM Object | Reason for AMT Limitation |
+|:---------|:-----------|:--------------------------|
+| AssetTag | CIM_ComputerSystem.AssetTag | Asset tag information may not be consistently available through AMT |
+| PartNumber | CIM_ComputerSystem.PartNumber | Part number details may be limited in AMT system information |
+| MemorySummary.MemoryMirroring | N/A | Memory mirroring configuration not exposed through AMT CIM classes |
+| Boot.UefiTargetBootSourceOverride | AMT_BootSettingData.UefiTargetBootSourceOverride | UEFI-specific boot targets may have limited AMT support |
+| Boot.BootNext | CIM_BootConfigSetting.BootNext | Next boot target configuration may be restricted in AMT |
+| HostWatchdogTimer.* | N/A | Watchdog timer details and configuration not fully exposed through AMT |
+| IdlePowerSaver.* | N/A | Advanced power saving configurations not available through AMT CIM |
+| IndicatorLED | N/A | LED control capabilities limited in AMT environment |
+| LastResetCause | N/A | Detailed reset cause information not tracked by AMT |
+| LastResetTime | N/A | Reset timestamp information not consistently available |
+| LocationIndicatorActive | N/A | Location indicator control not supported through AMT |
+| OperatingSystem.Type | N/A | Host OS information limited in out-of-band AMT access |
+| OperatingSystem.Version | N/A | Detailed OS version information not available through AMT |
+| PowerCycleDelaySeconds | N/A | Power cycle timing configuration not exposed through AMT |
+| PowerMode | N/A | Advanced power mode settings not available through AMT CIM |
+| PowerOffDelaySeconds | N/A | Power off delay configuration not supported in AMT |
+| PowerOnDelaySeconds | N/A | Power on delay configuration not supported in AMT |
+| PowerRestorePolicy | N/A | Power restore policy settings not exposed through AMT |
+| SKU | CIM_ComputerSystem.ElementName | SKU information may be incomplete through AMT system data |
+| SecureBoot.* | N/A | Secure boot configuration details not available through AMT |
+| SerialConsole.* | N/A | Serial console configuration limited in AMT environment |
+| SubModel | CIM_ComputerSystem.OtherIdentifyingInfo | Sub-model information may be incomplete through AMT |
+| TrustedModules | N/A | TPM module details not fully exposed through basic AMT |
+
+### Properties Not Applicable for AMT
+
+The following properties are not applicable for the kind of devices managed by the DMT console in Intel AMT environments:
+
+| Property | CIM Object | Reason for Non-Applicability |
+|:---------|:-----------|:-----------------------------|
+| BootProgress.LastBootTimeSeconds | N/A | Boot progress monitoring not available in out-of-band AMT |
+| BootProgress.LastState | N/A | Real-time boot state tracking not supported through AMT |
+| BootProgress.LastStateTime | N/A | Boot state timestamps not available through AMT |
+| FabricAdapters | N/A | High-speed fabric adapters not relevant for AMT-managed systems |
+| GraphicsControllers | N/A | Graphics controller enumeration not supported through AMT |
+| HostingRoles | N/A | Hosting roles not relevant for individual AMT endpoints |
+| ManufacturingMode | N/A | Manufacturing mode not applicable for deployed AMT systems |
+| Measurements | N/A | TPM measurements not supported in basic AMT implementations |
+| MemoryDomains | N/A | Memory domain topology not available through AMT CIM classes |
+| PCIeDevices | N/A | PCIe device enumeration not supported through AMT |
+| PCIeFunctions | N/A | PCIe function details not available through AMT |
+| Redundancy | N/A | Redundancy configurations not applicable for individual systems |
+| USBControllers | N/A | USB controller enumeration not supported through AMT |
+| Links.Chassis | CIM_SystemPackaging.Antecedent | Chassis relationship not applicable for AMT system management |
+| LowestSupportedVersion | CIM_SoftwareIdentity.MinimumVersion | Minimum version constraints not relevant for AMT firmware |
+| UefiDevicePaths | CIM_SoftwareIdentity.DevicePath | UEFI device paths not exposed through AMT software identity |
+
+
+
