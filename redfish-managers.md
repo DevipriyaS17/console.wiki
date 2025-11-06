@@ -9,6 +9,19 @@
   - [Status Indicators](#status-indicators)
 - [URIs - Not Supported](#uris---not-supported)
 - [URIs - To be Analysed](#uris---to-be-analysed)
+  - [GET /redfish/v1/Managers - Managers Collection Endpoint](#get-redfishv1managers---managers-collection-endpoint)
+  - [GET /redfish/v1/Managers/{ManagerId} - Individual Manager Endpoint](#get-redfishv1managersmanagerid---individual-manager-endpoint)
+  - [PATCH /redfish/v1/Managers/{ManagerId} - Update Manager](#patch-redfishv1managersmanagerid---update-manager)
+  - [GET /redfish/v1/Managers/{ManagerId}/NetworkProtocol - Network Protocol Configuration](#get-redfishv1managersmanageridnetworkprotocol---network-protocol-configuration)
+  - [PATCH /redfish/v1/Managers/{ManagerId}/NetworkProtocol - Update Network Configuration](#patch-redfishv1managersmanageridnetworkprotocol---update-network-configuration)
+  - [GET /redfish/v1/Managers/{ManagerId}/EthernetInterfaces - Manager Network Interfaces](#get-redfishv1managersmanageridethernetinterfaces---manager-network-interfaces)
+  - [GET /redfish/v1/Managers/{ManagerId}/EthernetInterfaces/{InterfaceId} - Individual Network Interface](#get-redfishv1managersmanageridethernetinterfacesinterfaceid---individual-network-interface)
+  - [GET /redfish/v1/Managers/{ManagerId}/LogServices - Manager Log Services](#get-redfishv1managersmanageridlogservices---manager-log-services)
+  - [GET /redfish/v1/Managers/{ManagerId}/LogServices/{LogServiceId} - Individual Log Service](#get-redfishv1managersmanageridlogserviceslogserviceid---individual-log-service)
+  - [GET /redfish/v1/Managers/{ManagerId}/VirtualMedia - Virtual Media Collection](#get-redfishv1managersmanageridvirtualmedia---virtual-media-collection)
+  - [POST /redfish/v1/Managers/{ManagerId}/VirtualMedia/{MediaId}/Actions/VirtualMedia.InsertMedia - Insert Virtual Media](#post-redfishv1managersmanageridvirtualmediamediaidactionsvirtualmediainsertmedia---insert-virtual-media)
+  - [POST /redfish/v1/Managers/{ManagerId}/Actions/Manager.Reset - Manager Reset Action](#post-redfishv1managersmanageridactionsmanagerreset---manager-reset-action)
+  - [GET /redfish/v1/Managers/{ManagerId}/SerialInterfaces - Serial Interfaces](#get-redfishv1managersmanageridserialinterfaces---serial-interfaces)
 - [Property Support Summary](#property-support-summary)
   - [Properties with AMT Limitations](#properties-with-amt-limitations)
   - [Properties Not Applicable for AMT](#properties-not-applicable-for-amt)
@@ -62,7 +75,7 @@ The Managers implementation must:
 
 ## URIs - To be Analysed
 
-The following Managers endpoints require analysis for AMT integration:
+The following Managers endpoints require analysis for AMT integration, based on DMTF Redfish Publications OpenAPI specification:
 
 ### GET /redfish/v1/Managers - Managers Collection Endpoint
 
@@ -79,6 +92,14 @@ The following Managers endpoints require analysis for AMT integration:
 **Purpose**: Retrieve individual manager details
 
 **AMT Integration**: Map to specific AMT controller
+
+### PATCH /redfish/v1/Managers/{ManagerId} - Update Manager
+
+**Status**: 📋 Planned
+
+**Purpose**: Update manager configuration
+
+**AMT Integration**: Configure AMT management settings
 
 ### GET /redfish/v1/Managers/{ManagerId}/NetworkProtocol - Network Protocol Configuration
 
@@ -104,6 +125,14 @@ The following Managers endpoints require analysis for AMT integration:
 
 **AMT Integration**: Map to AMT network interfaces
 
+### GET /redfish/v1/Managers/{ManagerId}/EthernetInterfaces/{InterfaceId} - Individual Network Interface
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve individual network interface details
+
+**AMT Integration**: Map to specific AMT interface configuration
+
 ### GET /redfish/v1/Managers/{ManagerId}/LogServices - Manager Log Services
 
 **Status**: 📋 Planned
@@ -112,6 +141,14 @@ The following Managers endpoints require analysis for AMT integration:
 
 **AMT Integration**: Map to AMT logging capabilities
 
+### GET /redfish/v1/Managers/{ManagerId}/LogServices/{LogServiceId} - Individual Log Service
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve individual log service details
+
+**AMT Integration**: Map to specific AMT logging function
+
 ### GET /redfish/v1/Managers/{ManagerId}/VirtualMedia - Virtual Media Collection
 
 **Status**: 📋 Planned
@@ -119,6 +156,14 @@ The following Managers endpoints require analysis for AMT integration:
 **Purpose**: Retrieve virtual media capabilities
 
 **AMT Integration**: Map to AMT virtual media functions
+
+### POST /redfish/v1/Managers/{ManagerId}/VirtualMedia/{MediaId}/Actions/VirtualMedia.InsertMedia - Insert Virtual Media
+
+**Status**: 📋 Planned
+
+**Purpose**: Insert virtual media
+
+**AMT Integration**: Use AMT virtual media insertion
 
 ### POST /redfish/v1/Managers/{ManagerId}/Actions/Manager.Reset - Manager Reset Action
 

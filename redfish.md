@@ -15,9 +15,9 @@
 - [🏛️ Architecture and Design](#️-architecture-and-design)
   - [🏗️ Plugin Architecture Design](#️-plugin-architecture-design)
   - [🎯 Clean Architecture Integration](#-clean-architecture-integration)
-    - [Core DMT Infrastructure (Shared Services)](#core-dmt-infrastructure-shared-services)
+    - [DMT Infrastructure (Shared Services)](#dmt-infrastructure-shared-services)
   - [🔧 Enhanced DMT Console Capabilities](#-enhanced-dmt-console-capabilities)
-  - [📁 Redfish Module Structure](#-redfish-module-structure)
+  - [📁 Redfish Plugin Structure](#-redfish-plugin-structure)
   - [🔐 Security and Authentication Integration](#-security-and-authentication-integration)
   - [⚡ Redfish OpenAPI Implementation Workflow](#-redfish-openapi-implementation-workflow)
 - [🗺️ Redfish Resource Mapping](#️-redfish-resource-mapping)
@@ -247,7 +247,6 @@ flowchart RL
     class RF_SIDE redfishContainer
 ```
 
-
 #### **DMT Infrastructure (Shared Services)**
 
 - **Configuration Management**: YAML-based configuration with environment variable overrides
@@ -301,7 +300,6 @@ Detailed authentication and authorization are documented in **[Redfish Authoriza
 ### ⚡ Redfish OpenAPI Implementation Workflow
 
 The Redfish Controller will leverage the OpenAPI specification for DMTF Redfish schemas as available in the DMTF GitHub repository here: [Redfish OpenAPI Specification v2025.3](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>). This GitHub repository is tagged with releases, and the latest one is 2025.3 released around October 21st, 2025. The [openapi](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>) folder consists of multiple Redfish schema files, from DSP8010, in OpenAPI YAML format. The workflow that would be followed is described here:
-
 
 ```mermaid
 flowchart TD
@@ -365,7 +363,7 @@ flowchart TD
 3. **⚡ Generate**: Use `oapi-codegen` to create strongly-typed Go `gin` server code in the form of interfaces, data models, and handler stubs based on the merged OpenAPI specification.
 4. **🏗️ Implement**: Implement the interfaces by adding the business logic for AMT device integration.
 
-**Technical Advantages**
+### Technical Advantages
 
 This code generation approach provides several critical architectural and operational benefits:
 

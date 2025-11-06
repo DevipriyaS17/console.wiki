@@ -9,6 +9,15 @@
   - [Status Indicators](#status-indicators)
 - [URIs - Not Supported](#uris---not-supported)
 - [URIs - To be Analysed](#uris---to-be-analysed)
+  - [GET /redfish/v1/AccountService - Account Service Endpoint](#get-redfishv1accountservice---account-service-endpoint)
+  - [GET /redfish/v1/AccountService/Accounts - User Accounts Collection](#get-redfishv1accountserviceaccounts---user-accounts-collection)
+  - [POST /redfish/v1/AccountService/Accounts - Create User Account](#post-redfishv1accountserviceaccounts---create-user-account)
+  - [GET /redfish/v1/AccountService/Accounts/{AccountId} - Individual User Account](#get-redfishv1accountserviceaccountsaccountid---individual-user-account)
+  - [PATCH /redfish/v1/AccountService/Accounts/{AccountId} - Update User Account](#patch-redfishv1accountserviceaccountsaccountid---update-user-account)
+  - [DELETE /redfish/v1/AccountService/Accounts/{AccountId} - Delete User Account](#delete-redfishv1accountserviceaccountsaccountid---delete-user-account)
+  - [GET /redfish/v1/AccountService/Roles - User Roles Collection](#get-redfishv1accountserviceroles---user-roles-collection)
+  - [GET /redfish/v1/AccountService/Roles/{RoleId} - Individual Role](#get-redfishv1accountservicerolesroleid---individual-role)
+  - [PATCH /redfish/v1/AccountService/Accounts/{AccountId}/ManagerAccount.ChangePassword - Change Password Action](#patch-redfishv1accountserviceaccountsaccountidmanageraccountchangepassword---change-password-action)
 - [Property Support Summary](#property-support-summary)
   - [Properties with DMT Limitations](#properties-with-dmt-limitations)
   - [Properties Not Applicable for DMT](#properties-not-applicable-for-dmt)
@@ -58,7 +67,7 @@ The AccountService implementation must:
 
 ## URIs - To be Analysed
 
-The following AccountService endpoints require analysis for DMT Console integration:
+The following AccountService endpoints require analysis for DMT Console integration, based on DMTF Redfish Publications OpenAPI specification:
 
 ### GET /redfish/v1/AccountService - Account Service Endpoint
 
@@ -123,6 +132,14 @@ The following AccountService endpoints require analysis for DMT Console integrat
 **Purpose**: Retrieve individual role details
 
 **DMT Integration**: Map to DMT role definitions
+
+### PATCH /redfish/v1/AccountService/Accounts/{AccountId}/ManagerAccount.ChangePassword - Change Password Action
+
+**Status**: 📋 Planned
+
+**Purpose**: Change user account password
+
+**DMT Integration**: Use DMT password management workflow
 
 ## Property Support Summary
 

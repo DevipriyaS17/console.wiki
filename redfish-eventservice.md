@@ -9,6 +9,16 @@
   - [Status Indicators](#status-indicators)
 - [URIs - Not Supported](#uris---not-supported)
 - [URIs - To be Analysed](#uris---to-be-analysed)
+  - [GET /redfish/v1/EventService - Event Service Endpoint](#get-redfishv1eventservice---event-service-endpoint)
+  - [GET /redfish/v1/EventService/Subscriptions - Event Subscriptions Collection](#get-redfishv1eventservicesubscriptions---event-subscriptions-collection)
+  - [POST /redfish/v1/EventService/Subscriptions - Create Event Subscription](#post-redfishv1eventservicesubscriptions---create-event-subscription)
+  - [GET /redfish/v1/EventService/Subscriptions/{SubscriptionId} - Individual Subscription](#get-redfishv1eventservicesubscriptionssubscriptionid---individual-subscription)
+  - [PATCH /redfish/v1/EventService/Subscriptions/{SubscriptionId} - Update Subscription](#patch-redfishv1eventservicesubscriptionssubscriptionid---update-subscription)
+  - [DELETE /redfish/v1/EventService/Subscriptions/{SubscriptionId} - Delete Subscription](#delete-redfishv1eventservicesubscriptionssubscriptionid---delete-subscription)
+  - [POST /redfish/v1/EventService/Actions/EventService.SubmitTestEvent - Submit Test Event](#post-redfishv1eventserviceactionseventservicesubmittestevent---submit-test-event)
+  - [GET /redfish/v1/EventService/EventDestinations - Event Destinations Collection](#get-redfishv1eventserviceeventdestinations---event-destinations-collection)
+  - [POST /redfish/v1/EventService/EventDestinations - Create Event Destination](#post-redfishv1eventserviceeventdestinations---create-event-destination)
+  - [GET /redfish/v1/EventService/EventDestinations/{EventDestinationId} - Individual Event Destination](#get-redfishv1eventserviceeventdestinationseventdestinationid---individual-event-destination)
 - [Property Support Summary](#property-support-summary)
   - [Properties with DMT Limitations](#properties-with-dmt-limitations)
   - [Properties Not Applicable for DMT](#properties-not-applicable-for-dmt)
@@ -61,7 +71,7 @@ The EventService implementation must:
 
 ## URIs - To be Analysed
 
-The following EventService endpoints require analysis for DMT Console integration:
+The following EventService endpoints require analysis for DMT Console integration, based on DMTF Redfish Publications OpenAPI specification:
 
 ### GET /redfish/v1/EventService - Event Service Endpoint
 
@@ -111,13 +121,37 @@ The following EventService endpoints require analysis for DMT Console integratio
 
 **DMT Integration**: Use DMT subscription cleanup
 
-### POST /redfish/v1/EventService/Actions/EventService.SubmitTestEvent - Test Event
+### POST /redfish/v1/EventService/Actions/EventService.SubmitTestEvent - Submit Test Event
 
 **Status**: 📋 Planned
 
 **Purpose**: Submit test event for validation
 
 **DMT Integration**: Test event delivery mechanisms
+
+### GET /redfish/v1/EventService/EventDestinations - Event Destinations Collection
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve collection of event destinations
+
+**DMT Integration**: Map to DMT event destination management
+
+### POST /redfish/v1/EventService/EventDestinations - Create Event Destination
+
+**Status**: 📋 Planned
+
+**Purpose**: Create new event destination
+
+**DMT Integration**: Use DMT destination creation workflow
+
+### GET /redfish/v1/EventService/EventDestinations/{EventDestinationId} - Individual Event Destination
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve individual event destination details
+
+**DMT Integration**: Map to specific destination configuration
 
 ## Property Support Summary
 

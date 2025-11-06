@@ -9,6 +9,14 @@
   - [Status Indicators](#status-indicators)
 - [URIs - Not Supported](#uris---not-supported)
 - [URIs - To be Analysed](#uris---to-be-analysed)
+  - [GET /redfish/v1/SessionService - Session Service Root](#get-redfishv1sessionservice---session-service-root)
+  - [GET /redfish/v1/SessionService/Sessions - Sessions Collection](#get-redfishv1sessionservicesessions---sessions-collection)
+  - [POST /redfish/v1/SessionService/Sessions - Create Session](#post-redfishv1sessionservicesessions---create-session)
+  - [GET /redfish/v1/SessionService/Sessions/{SessionId} - Individual Session](#get-redfishv1sessionservicesessionssessionid---individual-session)
+  - [DELETE /redfish/v1/SessionService/Sessions/{SessionId} - Delete Session](#delete-redfishv1sessionservicesessionssessionid---delete-session)
+  - [PATCH /redfish/v1/SessionService - Update Session Service Configuration](#patch-redfishv1sessionservice---update-session-service-configuration)
+  - [GET /redfish/v1/SessionService/Sessions/{SessionId}/Oem - Session OEM Extensions](#get-redfishv1sessionservicesessionssessionidoem---session-oem-extensions)
+  - [POST /redfish/v1/SessionService/Actions/SessionService.ClearSessions - Clear All Sessions](#post-redfishv1sessionserviceactionssessionserviceclearsessions---clear-all-sessions)
 - [Property Support Summary](#property-support-summary)
   - [Properties with DMT Limitations](#properties-with-dmt-limitations)
   - [Properties Not Applicable for DMT](#properties-not-applicable-for-dmt)
@@ -61,23 +69,23 @@ The SessionService implementation must:
 
 ## URIs - To be Analysed
 
-The following SessionService endpoints require analysis for DMT Console integration:
+The following SessionService endpoints require analysis for AMT integration, based on DMTF Redfish Publications OpenAPI specification:
 
-### GET /redfish/v1/SessionService - Session Service Endpoint
+### GET /redfish/v1/SessionService - Session Service Root
 
 **Status**: 📋 Planned
 
-**Purpose**: Retrieve session service configuration and capabilities
+**Purpose**: Retrieve session service configuration
 
-**DMT Integration**: Integrate with existing session management system
+**AMT Integration**: Map to AMT session management capabilities
 
 ### GET /redfish/v1/SessionService/Sessions - Sessions Collection
 
 **Status**: 📋 Planned
 
-**Purpose**: Retrieve collection of active sessions
+**Purpose**: Retrieve active session collection
 
-**DMT Integration**: Map to DMT session tracking
+**AMT Integration**: Map to AMT active sessions
 
 ### POST /redfish/v1/SessionService/Sessions - Create Session
 
@@ -85,7 +93,7 @@ The following SessionService endpoints require analysis for DMT Console integrat
 
 **Purpose**: Create new authentication session
 
-**DMT Integration**: Use DMT JWT authentication workflow
+**AMT Integration**: Establish AMT session with credentials
 
 ### GET /redfish/v1/SessionService/Sessions/{SessionId} - Individual Session
 
@@ -93,7 +101,7 @@ The following SessionService endpoints require analysis for DMT Console integrat
 
 **Purpose**: Retrieve individual session details
 
-**DMT Integration**: Map to DMT session data
+**AMT Integration**: Map to specific AMT session
 
 ### DELETE /redfish/v1/SessionService/Sessions/{SessionId} - Delete Session
 
@@ -101,7 +109,31 @@ The following SessionService endpoints require analysis for DMT Console integrat
 
 **Purpose**: Terminate authentication session
 
-**DMT Integration**: Use DMT session cleanup workflow
+**AMT Integration**: Close AMT session
+
+### PATCH /redfish/v1/SessionService - Update Session Service Configuration
+
+**Status**: 📋 Planned
+
+**Purpose**: Update session service settings
+
+**AMT Integration**: Configure AMT session parameters
+
+### GET /redfish/v1/SessionService/Sessions/{SessionId}/Oem - Session OEM Extensions
+
+**Status**: 📋 Planned
+
+**Purpose**: Retrieve OEM-specific session properties
+
+**AMT Integration**: Access Intel AMT-specific session data
+
+### POST /redfish/v1/SessionService/Actions/SessionService.ClearSessions - Clear All Sessions
+
+**Status**: 📋 Planned
+
+**Purpose**: Terminate all active sessions
+
+**AMT Integration**: Clear all AMT sessions
 
 ## Property Support Summary
 
