@@ -208,10 +208,10 @@ flowchart RL
         subgraph DMT_SIDE["🏛️ DMT Console"]
             direction TB
             DMT_APP["🎯 Application"]
-            DMT_CONTROLLER["🎯 Controller<br\>http<br\>ws<br\>route registration"]
-            DMT_USECASE["💼 Use Case<br\>Devices<br\>Profiles<br\>Ciraconfigs<br\>others.."]
-            DMT_ENTITY["📦 Entity<br\>Device<br\>Ciraconfig<br\>others.."]
-            DMT_INFRA["🔧 Infrastructure<br\>Database<br\>Logger<br\>Config<br\>JWT"]
+            DMT_CONTROLLER["🎯 Controller"]
+            DMT_USECASE["💼 Use Case"]
+            DMT_ENTITY["📦 Entity"]
+            DMT_INFRA["🔧 Infrastructure"]
             DMT_APP --> DMT_CONTROLLER
             DMT_CONTROLLER --> DMT_USECASE
             DMT_USECASE --> DMT_ENTITY
@@ -220,8 +220,8 @@ flowchart RL
 
         subgraph RF_SIDE["🔌 Redfish Plugin"]
             direction TB
-            RF_CONTROLLER["🎯 Controller<br\>handlers<br\>generated code<br\>http basic auth"]
-            RF_USECASE["💼 Use Case<br\>system<br\>chassis<br\>others.."]
+            RF_CONTROLLER["🎯 Controller"]
+            RF_USECASE["💼 Use Case"]
             RF_ENTITY["📦 Entity"]
             RF_CONTROLLER --> RF_USECASE
             RF_USECASE --> RF_ENTITY
