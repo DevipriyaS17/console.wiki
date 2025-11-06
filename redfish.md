@@ -195,14 +195,60 @@ The DMT Console implements **Clean Architecture principles** to ensure modularit
 
 The Redfish implementation follows a **modular plugin pattern** that provides:
 
-1. **🔌 Loose Coupling**: Redfish module operates independently while consuming shared services
+1. **🔌 Loose Coupling**: Redfish plugin operates independently while consuming shared services
 2. **🔄 Hot-swappable Components**: Enable/disable Redfish support without affecting core DMT functionality
 3. **📦 Future Modularity**: Facilitates potential extraction to separate repository while maintaining interface contracts
-4. **🛡️ Dependency Isolation**: Clear boundaries between Redfish-specific and core DMT components
+4. **🛡️ Dependency Isolation**: Clear boundaries between Redfish-specific and core DMT /components
 
 ### 🎯 Clean Architecture Integration
 
-#### **Core DMT Infrastructure (Shared Services)**
+```mermaid
+flowchart RL
+
+        subgraph DMT_SIDE["🏛️ DMT Console"]
+            direction TB
+            DMT_APP["🎯 Application"]
+            DMT_CONTROLLER["🎯 Controller"]
+            DMT_USECASE["💼 Use Case"]
+            DMT_ENTITY["📦 Entity"]
+            DMT_INFRA["🔧 Infrastructure"]
+            DMT_APP --> DMT_CONTROLLER
+            DMT_CONTROLLER --> DMT_USECASE
+            DMT_USECASE --> DMT_ENTITY
+            DMT_USECASE --> DMT_INFRA
+        end
+
+        subgraph RF_SIDE["🔌 Redfish Plugin"]
+            direction TB
+            RF_CONTROLLER["🎯 Controller"]
+            RF_USECASE["💼 Use Case"]
+            RF_ENTITY["📦 Entity"]
+            RF_CONTROLLER --> RF_USECASE
+            RF_USECASE --> RF_ENTITY
+        end
+
+
+    %% Plugin Registration & Shared Infrastructure
+    DMT_SIDE -.->|"🔗 Plugin Registration<br/>🤝 Shared Infrastructure"| RF_SIDE
+    RF_SIDE -.->|"📊 Device Queries<br/>🔄 AMT Device Access"| DMT_SIDE
+
+
+
+    %% Styling
+    classDef dmtLayer fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef redfishLayer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef dmtContainer fill:transparent,stroke:#1976d2,stroke-width:3px
+    classDef redfishContainer fill:transparent,stroke:#7b1fa2,stroke-width:3px
+    classDef invisible fill:transparent,stroke:transparent
+
+    class DMT_APP,DMT_CONTROLLER,DMT_USECASE,DMT_ENTITY,DMT_INFRA dmtLayer
+    class RF_CONTROLLER,RF_USECASE,RF_ENTITY,RF_INFRA redfishLayer
+    class DMT_SIDE dmtContainer
+    class RF_SIDE redfishContainer
+```
+
+
+#### **DMT Infrastructure (Shared Services)**
 
 - **Configuration Management**: YAML-based configuration with environment variable overrides
 - **Authentication & Authorization**: JWT-based session management and RBAC
@@ -212,16 +258,16 @@ The Redfish implementation follows a **modular plugin pattern** that provides:
 
 ### 🔧 Enhanced DMT Console Capabilities
 
-To support the plugin architecture, the core DMT Console will be enhanced with:
+To support the plugin architecture, the DMT Console will be enhanced with:
 
-- Dynamic Endpoint Registration
+- Redfish Endpoint Registration
 - Shared Services Injection
 - Plugin Lifecycle Management
   - **Initialization**: Load and configure Redfish plugin during startup
   - **Registration**: Register Redfish endpoints under `/redfish/v1` namespace
   - **Graceful Shutdown**: Coordinated shutdown with core DMT services
 
-### 📁 Redfish Module Structure
+### 📁 Redfish Plugin Structure
 
 The Redfish implementation is organized as a **self-contained module** within the DMT Console repository, following Clean Architecture principles and Go module conventions
 
@@ -255,6 +301,7 @@ Detailed authentication and authorization are documented in **[Redfish Authoriza
 ### ⚡ Redfish OpenAPI Implementation Workflow
 
 The Redfish Controller will leverage the OpenAPI specification for DMTF Redfish schemas as available in the DMTF GitHub repository here: [Redfish OpenAPI Specification v2025.3](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>). This GitHub repository is tagged with releases, and the latest one is 2025.3 released around October 21st, 2025. The [openapi](<https://github.com/DMTF/Redfish-Publications/tree/2025.3/openapi>) folder consists of multiple Redfish schema files, from DSP8010, in OpenAPI YAML format. The workflow that would be followed is described here:
+
 
 ```mermaid
 flowchart TD
