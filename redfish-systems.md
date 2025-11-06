@@ -151,14 +151,83 @@ The property mapping tables use the following status indicators:
 | HostName | ✅ Can be supported | CIM_ComputerSystem.DNSHostName | devices.GetByID() |
 | PowerState | ✅ Can be supported | CIM_AssociatedPowerManagementService.PowerState | devices.GetPowerState() |
 | BiosVersion | ✅ Can be supported | CIM_BIOSElement.Version | devices.GetByID() |
+| Bios | ✅ Can be supported | Link reference to BIOS configuration | N/A (Static) |
 | ProcessorSummary.Count | ✅ Can be supported | CIM_Processor.Enumerate().Count | devices.GetByID() |
 | ProcessorSummary.Model | ✅ Can be supported | CIM_Processor.Family | devices.GetByID() |
 | MemorySummary.TotalSystemMemoryGiB | ✅ Can be supported | CIM_PhysicalMemory.TotalWidth | devices.GetByID() |
+| MemorySummary.MemoryMirroring | ⚠️ AMT Limitation | N/A (Memory mirroring configuration not available) | N/A |
+| MemorySummary.Status | ✅ Can be supported | CIM_PhysicalMemory.HealthState | devices.GetByID() |
+| ProcessorSummary.LogicalProcessorCount | ✅ Can be supported | CIM_Processor.NumberOfEnabledCores | devices.GetByID() |
+| ProcessorSummary.Status | ✅ Can be supported | CIM_Processor.HealthState | devices.GetByID() |
+| ProcessorSummary.CoreCount | ✅ Can be supported | CIM_Processor.NumberOfEnabledCores | devices.GetByID() |
 | Status.State | ✅ Can be supported | CIM_ComputerSystem.EnabledState | devices.GetByID() |
 | Status.Health | ✅ Can be supported | CIM_ComputerSystem.HealthState | devices.GetByID() |
 | Boot.BootSourceOverrideEnabled | ✅ Can be supported | AMT_BootSettingData.BootSourceOverrideEnabled | devices.GetByID() |
 | Boot.BootSourceOverrideTarget | ✅ Can be supported | AMT_BootSettingData.BootSourceOverrideTarget | devices.GetByID() |
+| Boot.BootSourceOverrideMode | ✅ Can be supported | AMT_BootSettingData.BootSourceOverrideMode | devices.GetByID() |
 | Boot.UefiTargetBootSourceOverride | ⚠️ AMT Limitation | AMT_BootSettingData.UefiTargetBootSourceOverride | devices.GetByID() |
+| Boot.BootOptions | ✅ Can be supported | Collection reference to CIM_BootSourceSetting | devices.GetBootOptions() |
+| Boot.BootOrder | ✅ Can be supported | CIM_BootConfigSetting.BootOrder | devices.GetBootOrder() |
+| Boot.BootNext | ⚠️ AMT Limitation | CIM_BootConfigSetting.BootNext | devices.GetBootOrder() |
+| BootProgress.LastBootTimeSeconds | ❌ Not applicable | N/A (Boot progress not available in AMT) | N/A |
+| BootProgress.LastState | ❌ Not applicable | N/A (Boot progress not available in AMT) | N/A |
+| BootProgress.LastStateTime | ❌ Not applicable | N/A (Boot progress not available in AMT) | N/A |
+| Certificates | ✅ Can be supported | Collection reference to AMT_PublicKeyCertificate | devices.GetCertificates() |
+| EthernetInterfaces | ✅ Can be supported | Collection reference to ethernet interfaces | devices.GetEthernetInterfaces() |
+| FabricAdapters | ❌ Not applicable | N/A (High-speed fabric adapters not supported) | N/A |
+| GraphicalConsole.ConnectTypesSupported | ✅ Can be supported | CIM_KVMRedirectionSAP.ConnectTypesSupported | devices.GetKVMCapabilities() |
+| GraphicalConsole.MaxConcurrentSessions | ✅ Can be supported | CIM_KVMRedirectionSAP.MaxConcurrentSessions | devices.GetKVMCapabilities() |
+| GraphicalConsole.Port | ✅ Can be supported | CIM_KVMRedirectionSAP.Port | devices.GetKVMCapabilities() |
+| GraphicalConsole.ServiceEnabled | ✅ Can be supported | CIM_KVMRedirectionSAP.EnabledState | devices.GetKVMCapabilities() |
+| GraphicsControllers | ❌ Not applicable | N/A (Graphics controller details not available) | N/A |
+| HostWatchdogTimer.FunctionEnabled | ⚠️ AMT Limitation | N/A (Watchdog timer details may be limited) | N/A |
+| HostWatchdogTimer.Status | ⚠️ AMT Limitation | N/A (Watchdog timer details may be limited) | N/A |
+| HostWatchdogTimer.TimeoutAction | ⚠️ AMT Limitation | N/A (Watchdog timer details may be limited) | N/A |
+| HostWatchdogTimer.WarningAction | ⚠️ AMT Limitation | N/A (Watchdog timer details may be limited) | N/A |
+| HostedServices.StorageServices | ✅ Can be supported | Collection reference to CIM_ServiceAvailableToElement | devices.GetStorageServices() |
+| HostingRoles | ❌ Not applicable | N/A (Hosting roles not relevant for AMT endpoints) | N/A |
+| IdlePowerSaver.Enabled | ⚠️ AMT Limitation | N/A (Power saving configuration may be limited) | N/A |
+| IdlePowerSaver.EnterDwellTimeSeconds | ⚠️ AMT Limitation | N/A (Power saving configuration may be limited) | N/A |
+| IdlePowerSaver.EnterUtilizationPercent | ⚠️ AMT Limitation | N/A (Power saving configuration may be limited) | N/A |
+| IdlePowerSaver.ExitDwellTimeSeconds | ⚠️ AMT Limitation | N/A (Power saving configuration may be limited) | N/A |
+| IdlePowerSaver.ExitUtilizationPercent | ⚠️ AMT Limitation | N/A (Power saving configuration may be limited) | N/A |
+| IndicatorLED | ⚠️ AMT Limitation | N/A (LED control may be limited) | N/A |
+| KeyManagement.KMIPCertificates | ✅ Can be supported | AMT_PublicKeyCertificate collection reference | devices.GetCertificates() |
+| KeyManagement.KMIPServers | ✅ Can be supported | AMT_PublicKeyManagementService reference | devices.GetKeyManagement() |
+| LastResetCause | ⚠️ AMT Limitation | N/A (Reset cause information may be limited) | N/A |
+| LastResetTime | ⚠️ AMT Limitation | N/A (Reset timestamp may be limited) | N/A |
+| LocationIndicatorActive | ⚠️ AMT Limitation | N/A (Location indicator control may be limited) | N/A |
+| LogServices | ✅ Can be supported | Collection reference to AMT_AuditLog and AMT_MessageLog | devices.GetLogServices() |
+| ManufacturingMode | ❌ Not applicable | N/A (Manufacturing mode not relevant for AMT) | N/A |
+| Measurements | ❌ Not applicable | N/A (TPM measurements not supported in basic AMT) | N/A |
+| Memory | ✅ Can be supported | Collection reference to CIM_PhysicalMemory | devices.GetMemory() |
+| MemoryDomains | ❌ Not applicable | N/A (Memory domain topology not available) | N/A |
+| NetworkInterfaces | ✅ Can be supported | Collection reference to network interfaces | devices.GetNetworkInterfaces() |
+| Oem | ✅ Can be supported | Static Intel OEM extensions reference | N/A (Static) |
+| OperatingSystem.Type | ⚠️ AMT Limitation | N/A (OS information may be limited) | N/A |
+| OperatingSystem.Version | ⚠️ AMT Limitation | N/A (OS information may be limited) | N/A |
+| PCIeDevices | ❌ Not applicable | N/A (PCIe device enumeration not available) | N/A |
+| PCIeFunctions | ❌ Not applicable | N/A (PCIe function details not available) | N/A |
+| PowerCycleDelaySeconds | ⚠️ AMT Limitation | N/A (Power cycle delay configuration may be limited) | N/A |
+| PowerMode | ⚠️ AMT Limitation | N/A (Power mode settings may be limited) | N/A |
+| PowerOffDelaySeconds | ⚠️ AMT Limitation | N/A (Power off delay configuration may be limited) | N/A |
+| PowerOnDelaySeconds | ⚠️ AMT Limitation | N/A (Power on delay configuration may be limited) | N/A |
+| PowerRestorePolicy | ⚠️ AMT Limitation | N/A (Power restore policy may be limited) | N/A |
+| Processors | ✅ Can be supported | Collection reference to CIM_Processor | devices.GetProcessors() |
+| Redundancy | ❌ Not applicable | N/A (Redundancy configurations not supported) | N/A |
+| SKU | ⚠️ AMT Limitation | CIM_ComputerSystem.ElementName | devices.GetByID() |
+| SecureBoot.SecureBootCurrentBoot | ⚠️ AMT Limitation | N/A (Secure boot information may be limited) | N/A |
+| SecureBoot.SecureBootEnable | ⚠️ AMT Limitation | N/A (Secure boot information may be limited) | N/A |
+| SerialConsole.ConnectTypesSupported | ⚠️ AMT Limitation | N/A (Serial console configuration may be limited) | N/A |
+| SerialConsole.MaxConcurrentSessions | ⚠️ AMT Limitation | N/A (Serial console configuration may be limited) | N/A |
+| SerialConsole.ServiceEnabled | ⚠️ AMT Limitation | N/A (Serial console configuration may be limited) | N/A |
+| SimpleStorage | ✅ Can be supported | Collection reference to CIM_MediaAccessDevice | devices.GetSimpleStorage() |
+| Storage | ✅ Can be supported | Collection reference to storage subsystems | devices.GetStorage() |
+| SubModel | ⚠️ AMT Limitation | CIM_ComputerSystem.OtherIdentifyingInfo | devices.GetByID() |
+| TrustedModules | ⚠️ AMT Limitation | N/A (TPM module information may be limited) | N/A |
+| USBControllers | ❌ Not applicable | N/A (USB controller details not available) | N/A |
+| VirtualMedia | ✅ Can be supported | AMT virtual media service reference | devices.GetVirtualMedia() |
+| VirtualMediaConfig.ServiceEnabled | ✅ Can be supported | AMT virtual media configuration reference | devices.GetVirtualMediaConfig() |
 | Actions | ✅ Can be supported | Static action references | N/A (Static) |
 | Links.Chassis | ❌ Not applicable | CIM_SystemPackaging.Antecedent | devices.GetByID() |
 | Links.ManagedBy | ✅ Can be supported | CIM_ComputerSystemPackage.SystemElement | devices.GetByID() |
