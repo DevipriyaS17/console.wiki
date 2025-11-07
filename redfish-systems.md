@@ -14,9 +14,9 @@
   - [GET /redfish/v1/Systems/{device-guid}/FirmwareInventory/{firmwareId} - Individual Firmware Item](#get-redfishv1systemsdevice-guidfirmwareinventoryfirmwareid---individual-firmware-item)
   - [GET /redfish/v1/Systems/{device-guid}/Bios - BIOS Configuration Endpoint](#get-redfishv1systemsdevice-guidbios---bios-configuration-endpoint)
   - [PATCH /redfish/v1/Systems/{device-guid}/Bios - BIOS Configuration Update](#patch-redfishv1systemsdevice-guidbios---bios-configuration-update)
-  - [POST /redfish/v1/Systems/{SystemId}/Bios/Actions/Bios.ResetBios - BIOS Reset Action](#post-redfishv1systemssystemidbiosaactionsbiosresetbios---bios-reset-action)
-  - [GET /redfish/v1/Systems/{device-guid}/Oem/Intel/PowerState - Intel OEM Power State](#get-redfishv1systemsdevice-guidoemintelpowepower-state---intel-oem-power-state)
-  - [GET /redfish/v1/Systems/{device-guid}/Oem/Intel/PowerCapabilities - Intel OEM Power Capabilities](#get-redfishv1systemsdevice-guidoemintelpowepower-capabilities---intel-oem-power-capabilities)
+  - [POST /redfish/v1/Systems/{SystemId}/Bios/Actions/Bios.ResetBios - BIOS Reset Action](#post-redfishv1systemssystemidbiosactionsbiosresetbios---bios-reset-action)
+  - [GET /redfish/v1/Systems/{device-guid}/Oem/Intel/PowerState - Intel OEM Power State](#get-redfishv1systemsdevice-guidoemintelpowerstate---intel-oem-power-state)
+  - [GET /redfish/v1/Systems/{device-guid}/Oem/Intel/PowerCapabilities - Intel OEM Power Capabilities](#get-redfishv1systemsdevice-guidoemintelpowercapabilities---intel-oem-power-capabilities)
 - [URIs - Not Supported](#uris---not-supported)
 - [URIs - To be Analysed](#uris---to-be-analysed)
   - [GET /redfish/v1/Systems/{device-guid}/Processors - Processors Collection Endpoint](#get-redfishv1systemsdevice-guidprocessors---processors-collection-endpoint)
@@ -733,9 +733,6 @@ Example error response:
 }
 ```
 
-
-
-
 ## Property Support Summary
 
 This section provides a consolidated view of ComputerSystem properties that have implementation limitations or are not applicable in the Intel AMT environment.
@@ -744,54 +741,55 @@ This section provides a consolidated view of ComputerSystem properties that have
 
 The following properties have limited support due to Intel AMT capabilities or WS-Man CIM implementation constraints:
 
-| Property | CIM Object | Reason for AMT Limitation |
-|:---------|:-----------|:--------------------------|
-| AssetTag | CIM_ComputerSystem.AssetTag | Asset tag information may not be consistently available through AMT |
-| PartNumber | CIM_ComputerSystem.PartNumber | Part number details may be limited in AMT system information |
-| MemorySummary.MemoryMirroring | N/A | Memory mirroring configuration not exposed through AMT CIM classes |
-| Boot.UefiTargetBootSourceOverride | AMT_BootSettingData.UefiTargetBootSourceOverride | UEFI-specific boot targets may have limited AMT support |
-| Boot.BootNext | CIM_BootConfigSetting.BootNext | Next boot target configuration may be restricted in AMT |
-| HostWatchdogTimer.* | N/A | Watchdog timer details and configuration not fully exposed through AMT |
-| IdlePowerSaver.* | N/A | Advanced power saving configurations not available through AMT CIM |
-| IndicatorLED | N/A | LED control capabilities limited in AMT environment |
-| LastResetCause | N/A | Detailed reset cause information not tracked by AMT |
-| LastResetTime | N/A | Reset timestamp information not consistently available |
-| LocationIndicatorActive | N/A | Location indicator control not supported through AMT |
-| OperatingSystem.Type | N/A | Host OS information limited in out-of-band AMT access |
-| OperatingSystem.Version | N/A | Detailed OS version information not available through AMT |
-| PowerCycleDelaySeconds | N/A | Power cycle timing configuration not exposed through AMT |
-| PowerMode | N/A | Advanced power mode settings not available through AMT CIM |
-| PowerOffDelaySeconds | N/A | Power off delay configuration not supported in AMT |
-| PowerOnDelaySeconds | N/A | Power on delay configuration not supported in AMT |
-| PowerRestorePolicy | N/A | Power restore policy settings not exposed through AMT |
-| SKU | CIM_ComputerSystem.ElementName | SKU information may be incomplete through AMT system data |
-| SecureBoot.* | N/A | Secure boot configuration details not available through AMT |
-| SerialConsole.* | N/A | Serial console configuration limited in AMT environment |
-| SubModel | CIM_ComputerSystem.OtherIdentifyingInfo | Sub-model information may be incomplete through AMT |
-| TrustedModules | N/A | TPM module details not fully exposed through basic AMT |
+**Base Path**: `/redfish/v1/Systems/{device-guid}`
+
+| Property | CIM Object | AMT Limitation Reason |
+|:---------|:-----------|:---------------------|
+| AssetTag | CIM_ComputerSystem.AssetTag | Field may be empty or not populated by OEM BIOS |
+| PartNumber | CIM_ComputerSystem.PartNumber | Field may be empty or inconsistently populated |
+| MemorySummary.MemoryMirroring | N/A | Not exposed through standard AMT CIM classes |
+| Boot.UefiTargetBootSourceOverride | AMT_BootSettingData.UefiTargetBootSourceOverride | UEFI paths depend on host OS boot manager |
+| Boot.BootNext | CIM_BootConfigSetting.BootNext | Limited AMT support - may only support persistent override |
+| HostWatchdogTimer.* | N/A | AMT_WatchdogService availability varies by AMT version |
+| IdlePowerSaver.* | N/A | Platform-specific power management not standardized |
+| IndicatorLED | N/A | Hardware-specific CIM classes not consistently available |
+| LastResetCause | N/A | AMT event logging may not capture all scenarios |
+| LastResetTime | N/A | Timestamp logging depends on AMT firmware capabilities |
+| LocationIndicatorActive | N/A | Platform-specific hardware support required |
+| /OperatingSystem.Type | N/A | Limited to basic presence detection out-of-band |
+| /OperatingSystem.Version | N/A | Requires in-band host agent communication |
+| PowerCycleDelaySeconds | N/A | Not exposed through standard power management CIM |
+| PowerMode | N/A | Not standardized across platform implementations |
+| PowerOffDelaySeconds | N/A | Platform-specific feature in CIM_PowerManagementService |
+| PowerOnDelaySeconds | N/A | Requires vendor-specific extensions |
+| PowerRestorePolicy | N/A | Managed by BIOS settings not accessible via AMT |
+| SKU | CIM_ComputerSystem.ElementName | May contain generic name rather than specific SKU |
+| /SecureBoot.* | N/A | UEFI CIM profile implementation varies by platform |
+| SerialConsole.* | N/A | Serial-over-LAN service may be disabled/unsupported |
+| SubModel | CIM_ComputerSystem.OtherIdentifyingInfo | Array may be empty or contain non-standardized data |
+| TrustedModules | N/A | CIM_TPM classes not consistently available |
 
 ### Properties Not Applicable for AMT
 
 The following properties are not applicable for the kind of devices managed by the DMT console in Intel AMT environments:
 
-| Property | CIM Object | Reason for Non-Applicability |
-|:---------|:-----------|:-----------------------------|
-| BootProgress.LastBootTimeSeconds | N/A | Boot progress monitoring not available in out-of-band AMT |
-| BootProgress.LastState | N/A | Real-time boot state tracking not supported through AMT |
-| BootProgress.LastStateTime | N/A | Boot state timestamps not available through AMT |
-| FabricAdapters | N/A | High-speed fabric adapters not relevant for AMT-managed systems |
-| GraphicsControllers | N/A | Graphics controller enumeration not supported through AMT |
-| HostingRoles | N/A | Hosting roles not relevant for individual AMT endpoints |
-| ManufacturingMode | N/A | Manufacturing mode not applicable for deployed AMT systems |
-| Measurements | N/A | TPM measurements not supported in basic AMT implementations |
-| MemoryDomains | N/A | Memory domain topology not available through AMT CIM classes |
-| PCIeDevices | N/A | PCIe device enumeration not supported through AMT |
-| PCIeFunctions | N/A | PCIe function details not available through AMT |
-| Redundancy | N/A | Redundancy configurations not applicable for individual systems |
-| USBControllers | N/A | USB controller enumeration not supported through AMT |
-| Links.Chassis | CIM_SystemPackaging.Antecedent | Chassis relationship not applicable for AMT system management |
-| LowestSupportedVersion | CIM_SoftwareIdentity.MinimumVersion | Minimum version constraints not relevant for AMT firmware |
-| UefiDevicePaths | CIM_SoftwareIdentity.DevicePath | UEFI device paths not exposed through AMT software identity |
+**Base Path**: `/redfish/v1/Systems/{device-guid}`
 
-
-
+| Property | CIM Object | Non-Applicability Reason |
+|:---------|:-----------|:-------------------------|
+| BootProgress.LastBootTimeSeconds | N/A | Requires real-time host OS communication during boot |
+| BootProgress.LastState | N/A | Requires in-band host agent or UEFI firmware integration |
+| BootProgress.LastStateTime | N/A | Requires host OS boot loader integration |
+| /FabricAdapters | N/A | Enterprise features not present in AMT desktop/workstation |
+| /GraphicsControllers | N/A | Requires PCI device discovery not in AMT CIM schema |
+| HostingRoles | N/A | Software abstractions not relevant for hardware AMT |
+| ManufacturingMode | N/A | Factory state not applicable to deployed AMT systems |
+| Measurements | N/A | Requires advanced TPM 2.0 attestation not in basic AMT |
+| /MemoryDomains | N/A | NUMA topology requires advanced CIM classes |
+| /PCIeDevices | N/A | Requires PCI configuration space access not supported |
+| /PCIeFunctions | N/A | Requires advanced PCI CIM classes not available |
+| Redundancy | N/A | Enterprise server features not applicable to single systems |
+| USBControllers | N/A | Requires detailed USB CIM classes not implemented |
+| Links.Chassis | CIM_SystemPackaging.Antecedent | Chassis management not relevant for AMT system focus |
+| /FirmwareInventory/{id}.LowestSupportedVersion | CIM_SoftwareIdentity.MinimumVersion | Downgrade protection not managed through AMT |
+| /FirmwareInventory/{id}.UefiDevicePaths | CIM_SoftwareIdentity.DevicePath | Boot-time data not exposed via out-of-band AMT |
